@@ -2,7 +2,7 @@
 
 TIAGo (Take It And Go) — полнофункциональный мобильный манипулятор PAL Robotics. В этом проекте реализована **виртуальная модель робота** в симуляции Gazebo Classic 11 с полным ROS2-стеком.
 
-> Связь с теорией: [`2_knowledge/ros_architecture.md`](../../2_knowledge/ros_architecture.md) — общая архитектура ROS2, [`2_knowledge/subsystem.md`](../../2_knowledge/subsystem.md) — принцип деления робота на подсистемы.
+> Связь с теорией: [`2_knowledge/ros_architecture.md`](../../../2_knowledge/ros_architecture.md) — общая архитектура ROS2, [`2_knowledge/subsystem.md`](../../../2_knowledge/subsystem.md) — принцип деления робота на подсистемы.
 >
 > Подробная конфигурация проекта (пакеты, команды, аргументы): [`TIAgo_configuration.md`](../TIAgo_configuration.md).
 
@@ -369,5 +369,5 @@ TIAGo поддерживает два режима, которые отлича�
 - [`TIAgo_configuration.md`](../TIAgo_configuration.md) — полная конфигурация: пакеты, команды, аргументы
 - [`AGENTS.md`](../AGENTS.md) — правила работы агентов в проекте
 - [`TIAgo_conf_improv_plan.md`](../TIAgo_conf_improv_plan.md) — план доработки (YOLO, LLM, lifecycle)
-- [`2_knowledge/ros_architecture.md`](../../2_knowledge/ros_architecture.md) — архитектура ROS2
-- [`2_knowledge/subsystem.md`](../../2_knowledge/subsystem.md) — подсистемы робота
+- [`2_knowledge/ros_architecture.md`](../../../2_knowledge/ros_architecture.md) — архитектура ROS2
+- [`2_knowledge/subsystem.md`](../../../2_knowledge/subsystem.md) — подсистемы робота

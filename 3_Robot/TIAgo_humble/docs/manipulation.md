@@ -2,7 +2,7 @@
 
 TIAGo оснащён 7-DOF манипулятором (4 плечо + 3 запястье). MoveIt2 планирует траектории руки с учётом модели робота, столкновений и ограничений суставов.
 
-> Связь с теорией: [`2_knowledge/moveit2_bridge.md`](../../2_knowledge/moveit2_bridge.md) — стек MoveIt2, MoveGroup, планирование.
+> Связь с теорией: [`2_knowledge/moveit2_bridge.md`](../../../2_knowledge/moveit2_bridge.md) — стек MoveIt2, MoveGroup, планирование.
 
 ---
 

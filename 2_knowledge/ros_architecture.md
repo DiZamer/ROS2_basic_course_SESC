@@ -298,3 +298,9 @@ TIAGo — полный пример архитектуры ROS2: 5 подсис�
 - [About DDS and RMW vendors](https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Different-Middleware-Vendors.html)
 - [About Discovery](https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Discovery.html)
 - Вариант материалов lecture-v2 занятия 6 — [`../1_lecture/lecture-v2_content_06_ros_architecture_v1.md`](../1_lecture/lecture-v2_content_06_ros_architecture_v1.md).
+
+## Далее рекомендуется
+
+- [`subsystem.md`](subsystem.md) — деление робота на подсистемы.
+- [`nodes.md`](nodes.md) — работающий узел и его интерфейсы.
+- [`dds_protocol.md`](dds_protocol.md) — путь данных ниже ROS API.

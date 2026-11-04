@@ -2,7 +2,7 @@
 
 LLM bridge принимает текстовую команду, отправляет её в большую языковую модель, получает последовательность ROS2-действий и выполняет их: движения руки через play_motion2, навигация через Nav2, манипуляция через MoveIt2.
 
-> Связь с теорией: [`2_knowledge/llm_bridge.md`](../../2_knowledge/llm_bridge.md) — архитектура LLM bridge, policy layer, safety layer.
+> Связь с теорией: [`2_knowledge/llm_bridge.md`](../../../2_knowledge/llm_bridge.md) — архитектура LLM bridge, policy layer, safety layer.
 >
 > **Статус:** в процессе реализации (пакет `tiago_llm_bridge`).
 

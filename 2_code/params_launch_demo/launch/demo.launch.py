@@ -2,6 +2,7 @@ from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument
 from launch.substitutions import LaunchConfiguration, PathJoinSubstitution
 from launch_ros.actions import Node
+from launch_ros.parameter_descriptions import ParameterValue
 from launch_ros.substitutions import FindPackageShare
 
 
@@ -11,9 +12,9 @@ def generate_launch_description():
         'config', 'params.yaml'
     ])
 
-    rate_override = DeclareLaunchArgument(
-        'publish_rate', default_value='-1.0',
-        description='Override publish_rate from YAML (-1 to use YAML value)'
+    prefix_arg = DeclareLaunchArgument(
+        'message_prefix', default_value='Launch',
+        description='Override message_prefix from YAML'
     )
 
     node = Node(
@@ -21,8 +22,10 @@ def generate_launch_description():
         executable='timed_talker',
         name='timed_talker',
         parameters=[config, {
-            'publish_rate': LaunchConfiguration('publish_rate'),
+            'message_prefix': ParameterValue(
+                LaunchConfiguration('message_prefix'), value_type=str
+            ),
         }]
     )
 
-    return LaunchDescription([rate_override, node])
+    return LaunchDescription([prefix_arg, node])

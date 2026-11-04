@@ -299,3 +299,9 @@ Nav2 и MoveIt2 построены вокруг actions. Подробнее — 
 - [Writing an action server and client (Python)](https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Writing-an-Action-Server-Client/Py.html)
 - [About actions](https://docs.ros.org/en/jazzy/Concepts/Basic/About-Actions.html)
 - [Navigation2 — NavigateToPose action](https://docs.nav2.org/commander_server/index.html)
+
+## Далее рекомендуется
+
+- [`services.md`](services.md) — короткий запрос-ответ и случаи, когда action избыточен.
+- [`topics.md`](topics.md) — поток данных, который action дополняет длительной задачей.
+- [`interfaces.md`](interfaces.md) — как описать собственный `.action` и собрать его.

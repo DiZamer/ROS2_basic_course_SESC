@@ -211,7 +211,7 @@ my_pkg/
 ## Привязка к трем уровням
 
 - **Уровень 1 (лекция)**: преподаватель показывает `ros2 launch`, запускает два узла с параметрами, демонстрирует `--show-args`.
-- **Уровень 2 (самостоятельно)**: эта статья + [практика 06](../2_practice/06_launch.md) — создать launch-файл для pub/sub с YAML.
+- **Уровень 2 (самостоятельно)**: эта статья + [практика 06](../2_practice/_legacy/06_launch.md) — создать launch-файл для pub/sub с YAML.
 - **Уровень 3 (робот TIAGo)**: `tiago_gazebo.launch.py` (22 аргумента), `bringup.launch.py`, `navigation_public_sim.launch.py` — реальные launch-файлы промышленного робота.
 
 ## Типичные ошибки
@@ -228,7 +228,7 @@ my_pkg/
 
 Робот TIAGo использует **56 launch-файлов** и **170+ YAML-конфигов**.
 Основной launch-файл `tiago_gazebo.launch.py` принимает 22 аргумента и через include-дерево запускает все подсистемы.
-В [`3_Robot/TIAgo_humble/docs/launch_params.md`](../../3_Robot/TIAgo_humble/docs/launch_params.md) показана архитектура запуска и примеры YAML-конфигов.
+В [`3_Robot/TIAgo_humble/docs/launch_params.md`](../3_Robot/TIAgo_humble/docs/launch_params.md) показана архитектура запуска и примеры YAML-конфигов.
 
 ## Связанные темы
 
@@ -240,3 +240,9 @@ my_pkg/
 
 - [Creating a launch file](https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Launch/Creating-Launch-Files.html)
 - [Launch file examples](https://docs.ros.org/en/jazzy/How-To-Guides/Launch-file-different-formats.html)
+
+## Далее рекомендуется
+
+- [`parameters.md`](parameters.md) — как передавать YAML-настройки в запускаемые узлы.
+- [`nodes.md`](nodes.md) — что именно запускает launch-файл.
+- [`workspace.md`](workspace.md) — где хранить launch-файлы и как их находит пакет.

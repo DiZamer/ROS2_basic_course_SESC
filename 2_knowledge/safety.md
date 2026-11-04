@@ -244,7 +244,7 @@ ros2 param set /safety_node collision_distance 0.4
 
 TIAGo реализует многоуровневую безопасность: twist_mux с 4 уровнями приоритетов (Nav2 < телеоп < джойстик < E-stop),
 сервис `/emergency_stop`, диагностика батареи.
-В [`3_Robot/TIAgo_humble/docs/safety.md`](../../3_Robot/TIAgo_humble/docs/safety.md) показана архитектура безопасности:
+В [`3_Robot/TIAgo_humble/docs/safety.md`](../3_Robot/TIAgo_humble/docs/safety.md) показана архитектура безопасности:
 twist_mux, E-stop, battery_monitor и патч diagnostic_aggregator.
 
 ## Связанные темы
@@ -259,3 +259,9 @@ twist_mux, E-stop, battery_monitor и патч diagnostic_aggregator.
 - [ROS2 DDS Security](https://docs.ros.org/en/jazzy/Tutorials/Advanced/Security.html)
 - [ROS2 Safety Design patterns](https://design.ros2.org/articles/safety.html)
 - [REP-2003: ROS2 Safety](https://www.ros.org/reps/rep-2003.html)
+
+## Далее рекомендуется
+
+- [`qos.md`](qos.md) — надёжность доставки команд и данных.
+- [`lifecycle.md`](lifecycle.md) — управляемое включение и остановка узлов.
+- [`llm_bridge.md`](llm_bridge.md) — policy layer перед высокоуровневыми командами.

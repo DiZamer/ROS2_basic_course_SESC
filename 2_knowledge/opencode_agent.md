@@ -176,3 +176,9 @@ opencode --help                               # справка
 - [opencode: Permissions](https://opencode.ai/docs/permissions/)
 - [opencode: Config](https://opencode.ai/docs/config/)
 - Вариант материалов lecture-v2 занятия 3 — [`../1_lecture/lecture-v2_content_03_opencode_v1.md`](../1_lecture/lecture-v2_content_03_opencode_v1.md).
+
+## Далее рекомендуется
+
+- [`git.md`](git.md) — фиксация изменений, которые предлагает агент.
+- [`workspace.md`](workspace.md) — границы проекта, которые получает агент.
+- [`docker_devcontainer.md`](docker_devcontainer.md) — безопасная среда для запросов и проверок.

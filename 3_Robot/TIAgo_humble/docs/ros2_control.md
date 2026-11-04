@@ -2,7 +2,7 @@
 
 ros2_control — слой между ROS2-командами и приводами робота (реальными или симулированными). Принимает команды скорости и траектории, передаёт их моторам, публикует состояние суставов и одометрию.
 
-> Связь с теорией: [`2_knowledge/ros2_control.md`](../../2_knowledge/ros2_control.md) — controller_manager, hardware interfaces, цепочка управления.
+> Связь с теорией: [`2_knowledge/ros2_control.md`](../../../2_knowledge/ros2_control.md) — controller_manager, hardware interfaces, цепочка управления.
 
 ---
 

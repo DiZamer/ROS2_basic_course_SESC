@@ -2,7 +2,7 @@
 
 TIAGo использует Navigation2 для автономного перемещения по карте: построение маршрута, объезд препятствий, локализация.
 
-> Связь с теорией: [`2_knowledge/nav2_bridge.md`](../../2_knowledge/nav2_bridge.md) — общее устройство Nav2, action `/navigate_to_pose`, costmap.
+> Связь с теорией: [`2_knowledge/nav2_bridge.md`](../../../2_knowledge/nav2_bridge.md) — общее устройство Nav2, action `/navigate_to_pose`, costmap.
 
 ---
 

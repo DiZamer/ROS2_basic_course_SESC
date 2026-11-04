@@ -128,6 +128,20 @@ my_robot/
 | Имена links/joints не совпадают с конфигом | Контроллер `ros2_control` не находит сустав | Проверить, что имена в URDF и `controllers.yaml` одинаковы |
 | Путают link и joint | Сустав задан как звено или наоборот | Link — жёсткая часть, joint — подвижная связь |
 
+## Команды
+
+```bash
+freecad --version
+ls ~/.local/share/FreeCAD/Mod
+ls ~/.local/share/FreeCAD/Mod/freecad.robotcad 2>/dev/null
+```
+
+- `freecad --version` проверяет установленную версию;
+- `ls ~/.local/share/FreeCAD/Mod` показывает установленные дополнения;
+- второй `ls` проверяет, что RobotCAD находится среди них.
+
+Установка дополнения выполняется через FreeCAD Addon Manager, а не произвольной командой из интернета. После установки перезапустите FreeCAD и проверьте появление верстака RobotCAD.
+
 ## Связанные темы
 
 - URDF/Xacro и как описание читает ROS2 — [`urdf_xacro.md`](urdf_xacro.md).
@@ -143,3 +157,9 @@ my_robot/
 - [FreeCAD: External workbenches](https://wiki.freecad.org/External_workbenches)
 - [URDF и Xacro — ROS2 docs](https://docs.ros.org/en/jazzy/Tutorials/Intermediate/URDF/URDF-Main.html)
 - Вариант материалов lecture-v2 занятия 4 — [`../1_lecture/lecture-v2_content_04_robotcad_v1.md`](../1_lecture/lecture-v2_content_04_robotcad_v1.md).
+
+## Далее рекомендуется
+
+- [`urdf_xacro.md`](urdf_xacro.md) — links, joints и экспорт описания.
+- [`simulation.md`](simulation.md) — первый запуск модели в симуляторе.
+- [`tf2.md`](tf2.md) — координаты звеньев после экспорта.

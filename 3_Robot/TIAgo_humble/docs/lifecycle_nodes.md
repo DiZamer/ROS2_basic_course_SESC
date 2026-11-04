@@ -2,7 +2,7 @@
 
 Lifecycle node имеет состояния (unconfigured, inactive, active, finalized) и переходы между ними. Это гарантирует, что узел полностью готов к работе, прежде чем начнёт принимать данные.
 
-> Связь с теорией: [`2_knowledge/lifecycle.md`](../../2_knowledge/lifecycle.md) — lifecycle node, состояния, переходы.
+> Связь с теорией: [`2_knowledge/lifecycle.md`](../../../2_knowledge/lifecycle.md) — lifecycle node, состояния, переходы.
 
 ---
 

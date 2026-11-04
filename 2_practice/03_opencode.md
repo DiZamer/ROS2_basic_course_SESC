@@ -28,7 +28,7 @@ opencode agent list
 
 ## Шаг 2. Посмотреть права агента
 
-Откройте [`opencode.jsonc`](../../opencode.jsonc) и найдите блок `permission`:
+Откройте [`opencode.jsonc`](../opencode.jsonc) и найдите блок `permission`:
 
 ```jsonc
 "permission": {

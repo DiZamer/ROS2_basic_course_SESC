@@ -253,3 +253,9 @@ ros2 run my_first_pkg timer_node
 - [About Executors](https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Executors.html)
 - [Using callback groups](https://docs.ros.org/en/jazzy/How-To-Guides/Using-callback-groups.html)
 - [rclpy API (Node)](https://docs.ros2.org/latest/api/rclpy/api/node.html)
+
+## Далее рекомендуется
+
+- [`topics.md`](topics.md) — первый межузловой поток данных.
+- [`services.md`](services.md) — короткий запрос и ответ.
+- [`actions.md`](actions.md) — длительная задача с progress и cancel.

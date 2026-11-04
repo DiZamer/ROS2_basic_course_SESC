@@ -175,7 +175,7 @@ timed_talker:
 ## Привязка к трем уровням
 
 - **Уровень 1 (лекция)**: преподаватель показывает `ros2 param list` / `set` / `get`, меняет параметр на лету и демонстрирует изменение поведения.
-- **Уровень 2 (самостоятельно)**: эта статья + [практика 06](../2_practice/06_launch.md) — узел с параметром + YAML + launch.
+- **Уровень 2 (самостоятельно)**: эта статья + [практика 06](../2_practice/_legacy/06_launch.md) — узел с параметром + YAML + launch.
 - **Уровень 3 (робот TIAGo)**: 170 YAML-файлов в `3_Robot/TIAgo_humble/ros2_ws/src/*/config/`. `nav2_params.yaml`, `arm_controller.yaml`, `camera_params.yaml`.
 
 ## Типичные ошибки
@@ -192,7 +192,7 @@ timed_talker:
 
 TIAGo использует **170+ YAML-конфигов** для настройки всех подсистем: `nav_public_sim.yaml` (Nav2),
 `arm_controller.yaml` (манипуляция), `twist_mux.yaml` (безопасность).
-В [`3_Robot/TIAgo_humble/docs/launch_params.md`](../../3_Robot/TIAgo_humble/docs/launch_params.md) показаны основные конфиги
+В [`3_Robot/TIAgo_humble/docs/launch_params.md`](../3_Robot/TIAgo_humble/docs/launch_params.md) показаны основные конфиги
 и команды `ros2 param` для работы с параметрами на лету.
 
 ## Связанные темы
@@ -206,3 +206,9 @@ TIAGo использует **170+ YAML-конфигов** для настрой�
 
 - [Understanding ROS2 Parameters](https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Parameters/Understanding-ROS2-Parameters.html)
 - [Using parameters in a class (Python)](https://docs.ros.org/en/jazzy/Tutorials/Beginner-Client-Libraries/Using-Parameters-In-A-Class-Python.html)
+
+## Далее рекомендуется
+
+- [`launch.md`](launch.md) — передача YAML-параметров при запуске.
+- [`workspace.md`](workspace.md) — где хранить конфигурацию пакета.
+- [`nodes.md`](nodes.md) — узел, который объявляет и читает параметры.

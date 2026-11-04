@@ -106,7 +106,7 @@ ros2 launch tiago_moveit_config move_group.launch.py
 ### Пример в реальном роботе
 
 TIAGo оснащён 7-DOF манипулятором, MoveIt2 планирует траектории с учётом модели, столкновений и ограничений суставов.
-В [`3_Robot/TIAgo_humble/docs/manipulation.md`](../../3_Robot/TIAgo_humble/docs/manipulation.md) показана конфигурация
+В [`3_Robot/TIAgo_humble/docs/manipulation.md`](../3_Robot/TIAgo_humble/docs/manipulation.md) показана конфигурация
 move_group, OMPL-планировщики, kinematics.yaml и play_motion2 с 10 предзаписанными движениями.
 
 ## Связанные темы
@@ -120,3 +120,9 @@ move_group, OMPL-планировщики, kinematics.yaml и play_motion2 с 10
 
 - [MoveIt2 Documentation](https://moveit.picknik.ai/main/index.html)
 - [MoveIt2 Tutorials](https://moveit.picknik.ai/main/doc/tutorials/tutorials.html)
+
+## Далее рекомендуется
+
+- [`urdf_xacro.md`](urdf_xacro.md) — модель руки, links и joints для планировщика.
+- [`ros2_control.md`](ros2_control.md) — передача траектории контроллерам приводов.
+- [`tf2.md`](tf2.md) — координаты звеньев и целевой pose.

@@ -133,3 +133,9 @@ TIAGo использует `RMW_IMPLEMENTATION=rmw_cyclonedds_cpp` — CycloneDD
 - [REP-2000: DDS/RMW vendors](https://www.ros.org/reps/rep-2000.html)
 - [rmw_fastrtps_cpp docs (Jazzy)](https://docs.ros.org/en/jazzy/p/rmw_fastrtps_cpp/)
 - [rmw_cyclonedds_cpp docs (Jazzy)](https://docs.ros.org/en/jazzy/p/rmw_cyclonedds_cpp/)
+
+## Далее рекомендуется
+
+- [`dds_protocol.md`](dds_protocol.md) — что происходит ниже RMW.
+- [`discovery.md`](discovery.md) — обнаружение участников до обмена.
+- [`ros_architecture.md`](ros_architecture.md) — место RMW в общей модели ROS 2.

@@ -2,7 +2,7 @@
 
 Launch-файлы TIAGo — это Python-скрипты, которые запускают десятки узлов, задают им параметры, аргументы и включают/отключают подсистемы через булевы флаги.
 
-> Связь с теорией: [`2_knowledge/launch.md`](../../2_knowledge/launch.md) — launch-файлы, [`2_knowledge/parameters.md`](../../2_knowledge/parameters.md) — параметры и YAML.
+> Связь с теорией: [`2_knowledge/launch.md`](../../../2_knowledge/launch.md) — launch-файлы, [`2_knowledge/parameters.md`](../../../2_knowledge/parameters.md) — параметры и YAML.
 
 ---
 

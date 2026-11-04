@@ -17,6 +17,8 @@
   </material>
 
   <!-- Base link (main box) -->
+  <link name="base_footprint"/>
+
   <link name="base_link">
     <visual>
       <geometry>
@@ -35,6 +37,12 @@
                iyy="0.08" iyz="0.0" izz="0.10"/>
     </inertial>
   </link>
+
+  <joint name="base_footprint_joint" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 ${wheel_radius}" rpy="0 0 0"/>
+  </joint>
 
   <!-- Drive wheels -->
   <xacro:macro name="wheel" params="name x_offset y_offset">
@@ -169,7 +177,7 @@
       <odom_topic>odom</odom_topic>
       <tf_topic>tf</tf_topic>
       <frame_id>odom</frame_id>
-      <child_frame_id>base_link</child_frame_id>
+      <child_frame_id>base_footprint</child_frame_id>
     </plugin>
   </gazebo>
 

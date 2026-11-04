@@ -90,8 +90,25 @@ diff_drive_controller:
 
 TIAGo использует `ros2_control` через `controller_manager` с контроллерами: `DiffDriveController` (база),
 `arm_controller` (7-DOF рука), `torso_controller`, `gripper_controller`.
-В [`3_Robot/TIAgo_humble/docs/ros2_control.md`](../../3_Robot/TIAgo_humble/docs/ros2_control.md) показана
+В [`3_Robot/TIAgo_humble/docs/ros2_control.md`](../3_Robot/TIAgo_humble/docs/ros2_control.md) показана
 архитектура ros2_control, YAML-конфиги и Hardware Interfaces симуляции Gazebo.
+
+## Команды
+
+```bash
+ros2 control list_hardware_interfaces
+ros2 control list_controllers
+ros2 control list_controller_types
+ros2 param list /controller_manager
+ros2 param get /controller_manager update_rate
+```
+
+- `list_hardware_interfaces` показывает доступные аппаратные интерфейсы и их состояние;
+- `list_controllers` показывает загруженные контроллеры и их статус;
+- `list_controller_types` перечисляет доступные типы контроллеров;
+- `param list` и `param get` проверяют настройки `controller_manager`.
+
+Команды выполняются в контейнере, где запущен `controller_manager`. Для реального робота не переключайте контроллеры без разрешения и понимания последствий.
 
 ## Связанные темы
 
@@ -104,3 +121,9 @@ TIAGo использует `ros2_control` через `controller_manager` с к�
 
 - [ros2_control Documentation (Jazzy)](https://control.ros.org/jazzy/index.html)
 - [ros2_controllers](https://control.ros.org/jazzy/doc/ros2_controllers/doc/controllers_index.html)
+
+## Далее рекомендуется
+
+- [`simulation.md`](simulation.md) — физическая симуляция и подключение приводов.
+- [`urdf_xacro.md`](urdf_xacro.md) — joints и hardware interfaces модели.
+- [`moveit2_bridge.md`](moveit2_bridge.md) — планирование траекторий для контроллеров.

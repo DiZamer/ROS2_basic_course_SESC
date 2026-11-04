@@ -227,3 +227,9 @@ ros2 run my_service_pkg add_two_ints_client
 - [Understanding services](https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Services/Understanding-ROS2-Services.html)
 - [Writing a simple service and client (Python)](https://docs.ros.org/en/jazzy/Tutorials/Beginner-Client-Libraries/Writing-A-Simple-Py-Service-And-Client.html)
 - [About services](https://docs.ros.org/en/jazzy/Concepts/Basic/About-Services.html)
+
+## Далее рекомендуется
+
+- [`actions.md`](actions.md) — длительная задача с feedback и отменой.
+- [`topics.md`](topics.md) — поток данных, который service не заменяет.
+- [`interfaces.md`](interfaces.md) — собственный `.srv` и его сборка.

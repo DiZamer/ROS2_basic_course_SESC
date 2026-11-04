@@ -60,7 +60,7 @@ def generate_launch_description():
         arguments=[
             '-name', 'simple_robot',
             '-topic', 'robot_description',
-            '-z', '0.1',
+            '-z', '0.0',
         ],
     )
 

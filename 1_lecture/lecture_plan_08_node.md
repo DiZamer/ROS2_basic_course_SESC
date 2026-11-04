@@ -127,7 +127,7 @@ def main(args=None):
 - `twist_mux` — выбирает команду скорости по приоритету;
 - `robot_state_publisher` — публикует `/robot_description` и TF.
 
-Карта подсистем и полный список — [`3_Robot/TIAgo_humble/docs/tiago_architecture.md`](../../3_Robot/TIAgo_humble/docs/tiago_architecture.md).
+Карта подсистем и полный список — [`3_Robot/TIAgo_humble/docs/tiago_architecture.md`](../3_Robot/TIAgo_humble/docs/tiago_architecture.md).
 
 ### Смелые тесты
 
@@ -197,7 +197,7 @@ rqt_graph
 
 Если контейнер TIAgo не запускается:
 
-- Показать схему подсистем и список узлов из [`3_Robot/TIAgo_humble/docs/tiago_architecture.md`](../../3_Robot/TIAgo_humble/docs/tiago_architecture.md) как текст.
+- Показать схему подсистем и список узлов из [`3_Robot/TIAgo_humble/docs/tiago_architecture.md`](../3_Robot/TIAgo_humble/docs/tiago_architecture.md) как текст.
 - Показать фрагмент `ros2 node info`-вывода типового узла TIAgo как пример.
 - Выполнить практику уровня 2 в контейнере уровня 2 (создать узел и показать `spin()`).
 
@@ -215,9 +215,9 @@ rqt_graph
 - База знаний — [`../2_knowledge/nodes.md`](../2_knowledge/nodes.md).
 - Практика — [`../2_practice/08_node.md`](../2_practice/08_node.md).
 - Демонстрация — [`../1_demo/demo_08_node.md`](../1_demo/demo_08_node.md).
-- Слайды — [`../1_slides/lecture_08_node.md`](../1_slides/lecture_08_node.md).
+- Слайды — [`../1_slides/lecture-v2_slides_08_node_v1.md`](../1_slides/lecture-v2_slides_08_node_v1.md).
 - Домашнее задание — [`../2_homework/hw_08_node.md`](../2_homework/hw_08_node.md).
-- Архитектура TIAgo — [`3_Robot/TIAgo_humble/docs/tiago_architecture.md`](../../3_Robot/TIAgo_humble/docs/tiago_architecture.md).
+- Архитектура TIAgo — [`3_Robot/TIAgo_humble/docs/tiago_architecture.md`](../3_Robot/TIAgo_humble/docs/tiago_architecture.md).
 - Предыдущее занятие 7 — [`lecture_plan_07_workspace.md`](lecture_plan_07_workspace.md).
 - Следующее занятие 9 «Topic, publisher, subscriber» — [`lectures_content.md`](lectures_content.md), тема 9.
 - Источники: [Understanding ROS 2 nodes](https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Nodes/Understanding-ROS2-Nodes.html), [About Executors](https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Executors.html), [Using callback groups](https://docs.ros.org/en/jazzy/How-To-Guides/Using-callback-groups.html), [rclpy API](https://docs.ros2.org/latest/api/rclpy/).

@@ -135,7 +135,7 @@ Action в TIAgo — ядро навигации и манипуляции:
 | `/follow_path` | `nav2_msgs/action/FollowPath` | Текущая точка пути |
 | MoveIt2 planning | `moveit_msgs` | Прогресс траектории |
 
-`/navigate_to_pose` — самый наглядный: goal — точка на карте, feedback — дистанция, отмена — остановка. Подробнее — [`3_Robot/TIAgo_humble/docs/navigation.md`](../../3_Robot/TIAgo_humble/docs/navigation.md).
+`/navigate_to_pose` — самый наглядный: goal — точка на карте, feedback — дистанция, отмена — остановка. Подробнее — [`3_Robot/TIAgo_humble/docs/navigation.md`](../3_Robot/TIAgo_humble/docs/navigation.md).
 
 ### Смелые тесты
 
@@ -216,7 +216,7 @@ ros2 action send_goal /navigate_to_pose nav2_msgs/action/NavigateToPose \
 
 Если контейнер TIAgo не запускается:
 
-- Показать таблицу actions TIAgo и схему навигации из [`3_Robot/TIAgo_humble/docs/navigation.md`](../../3_Robot/TIAgo_humble/docs/navigation.md) как текст.
+- Показать таблицу actions TIAgo и схему навигации из [`3_Robot/TIAgo_humble/docs/navigation.md`](../3_Robot/TIAgo_humble/docs/navigation.md) как текст.
 - Показать типовой вывод `ros2 action send_goal /navigate_to_pose ... --feedback` как пример.
 - Полностью выполнить практику уровня 2 и продемонстрировать `ros2 action send_goal --feedback` на `fibonacci`.
 - Выполнить тест 2 («внутренности action») в контейнере уровня 2 — он не требует симуляции.
@@ -235,9 +235,9 @@ ros2 action send_goal /navigate_to_pose nav2_msgs/action/NavigateToPose \
 - База знаний — [`../2_knowledge/actions.md`](../2_knowledge/actions.md).
 - Практика — [`../2_practice/11_action.md`](../2_practice/11_action.md).
 - Демонстрация — [`../1_demo/demo_11_action.md`](../1_demo/demo_11_action.md).
-- Слайды — [`../1_slides/lecture_11_action.md`](../1_slides/lecture_11_action.md).
+- Слайды — [`../1_slides/lecture-v2_slides_11_action_v1.md`](../1_slides/lecture-v2_slides_11_action_v1.md).
 - Домашнее задание — [`../2_homework/hw_11_action.md`](../2_homework/hw_11_action.md).
 - Зачёт 1 — [`exam_01.md`](exam_01.md).
-- Архитектура TIAgo — [`3_Robot/TIAgo_humble/docs/navigation.md`](../../3_Robot/TIAgo_humble/docs/navigation.md) и [`3_Robot/TIAgo_humble/docs/tiago_architecture.md`](../../3_Robot/TIAgo_humble/docs/tiago_architecture.md).
+- Архитектура TIAgo — [`3_Robot/TIAgo_humble/docs/navigation.md`](../3_Robot/TIAgo_humble/docs/navigation.md) и [`3_Robot/TIAgo_humble/docs/tiago_architecture.md`](../3_Robot/TIAgo_humble/docs/tiago_architecture.md).
 - Предыдущее занятие 10 — [`lecture_plan_10_service.md`](lecture_plan_10_service.md).
 - Источники: [Writing an action server and client (Python)](https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Writing-an-Action-Server-Client/Py.html), [Understanding actions](https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Actions/Understanding-ROS2-Actions.html), [Navigation2 docs](https://docs.nav2.org/).

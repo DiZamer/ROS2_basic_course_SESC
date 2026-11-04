@@ -209,7 +209,8 @@ if [ "$DRY_RUN" -eq 0 ]; then
   info "конфиг       : $CONFIG"
 fi
 
-COMMON=(-c "$CONFIG" --browser-path "$CHROME" --html)
+COMMON=(-c "$CONFIG" --browser-path "$CHROME" --html \
+  --theme-set "$SCRIPT_DIR/theme/course.css" --allow-local-files)
 
 # ---------- конвертация ----------
 ok=0

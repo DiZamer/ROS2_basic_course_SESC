@@ -121,7 +121,7 @@ def callback(self, msg):
 | `/cmd_vel` | `geometry_msgs/msg/Twist` | Nav2 / teleop | `twist_mux` → привод |
 | `/joint_states` | `sensor_msgs/msg/JointState` | `joint_state_broadcaster` | `robot_state_publisher` |
 
-Путь команды скорости: Nav2 публикует в `/cmd_vel` → `velocity_smoother` → `twist_mux` (выбирает источник по приоритету) → `/cmd_vel_unstamped` → `DiffDriveController`. Карта подсистем — [`3_Robot/TIAgo_humble/docs/tiago_architecture.md`](../../3_Robot/TIAgo_humble/docs/tiago_architecture.md).
+Путь команды скорости: Nav2 публикует в `/cmd_vel` → `velocity_smoother` → `twist_mux` (выбирает источник по приоритету) → `/cmd_vel_unstamped` → `DiffDriveController`. Карта подсистем — [`3_Robot/TIAgo_humble/docs/tiago_architecture.md`](../3_Robot/TIAgo_humble/docs/tiago_architecture.md).
 
 ### Смелые тесты
 
@@ -161,7 +161,7 @@ ros2 topic list | grep cmd_vel       # входы twist_mux
 - Ожидаемый результат: побеждает источник с более высоким приоритетом; `rqt_graph` показывает `twist_mux` между издателями и `/cmd_vel`.
 - Осторожно: только в симуляции, не на реальном ровере без инструктора.
 
-Приоритеты `twist_mux`: Nav2 (0, низкий) < teleop (1) < joy (2) < emergency_stop (3, высокий). Подробнее — [`3_Robot/TIAgo_humble/docs/tiago_architecture.md`](../../3_Robot/TIAgo_humble/docs/tiago_architecture.md).
+Приоритеты `twist_mux`: Nav2 (0, низкий) < teleop (1) < joy (2) < emergency_stop (3, высокий). Подробнее — [`3_Robot/TIAgo_humble/docs/tiago_architecture.md`](../3_Robot/TIAgo_humble/docs/tiago_architecture.md).
 
 ## Домашнее задание
 
@@ -183,7 +183,7 @@ ros2 topic list | grep cmd_vel       # входы twist_mux
 
 Если контейнер TIAgo не запускается:
 
-- Показать таблицу topics TIAgo (`/cmd_vel`, `/odom`, `/scan`) и схему `twist_mux` из [`3_Robot/TIAgo_humble/docs/tiago_architecture.md`](../../3_Robot/TIAgo_humble/docs/tiago_architecture.md) как текст.
+- Показать таблицу topics TIAgo (`/cmd_vel`, `/odom`, `/scan`) и схему `twist_mux` из [`3_Robot/TIAgo_humble/docs/tiago_architecture.md`](../3_Robot/TIAgo_humble/docs/tiago_architecture.md) как текст.
 - Показать типовой вывод `ros2 topic info /cmd_vel --verbose` как пример.
 - Полностью выполнить практику уровня 2 и показать `ros2 topic pub` на `talker`/`listener`.
 
@@ -201,9 +201,9 @@ ros2 topic list | grep cmd_vel       # входы twist_mux
 - База знаний — [`../2_knowledge/topics.md`](../2_knowledge/topics.md).
 - Практика — [`../2_practice/09_topic.md`](../2_practice/09_topic.md).
 - Демонстрация — [`../1_demo/demo_09_topics.md`](../1_demo/demo_09_topics.md).
-- Слайды — [`../1_slides/lecture_09_topic.md`](../1_slides/lecture_09_topic.md).
+- Слайды — [`../1_slides/lecture-v2_slides_09_topic_v1.md`](../1_slides/lecture-v2_slides_09_topic_v1.md).
 - Домашнее задание — [`../2_homework/hw_09_topic.md`](../2_homework/hw_09_topic.md).
-- Архитектура TIAgo — [`3_Robot/TIAgo_humble/docs/tiago_architecture.md`](../../3_Robot/TIAgo_humble/docs/tiago_architecture.md).
+- Архитектура TIAgo — [`3_Robot/TIAgo_humble/docs/tiago_architecture.md`](../3_Robot/TIAgo_humble/docs/tiago_architecture.md).
 - Предыдущее занятие 8 — [`lecture_plan_08_node.md`](lecture_plan_08_node.md).
 - Следующее занятие 10 «Service и client» — [`lectures_content.md`](lectures_content.md), тема 10.
 - Источники: [Understanding ROS 2 topics](https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Topics/Understanding-ROS2-Topics.html), [Writing a simple publisher and subscriber (Python)](https://docs.ros.org/en/jazzy/Tutorials/Beginner-Client-Libraries/Writing-A-Simple-Py-Publisher-And-Subscriber.html), [About Topics](https://docs.ros.org/en/jazzy/Concepts/Basic/About-Topics.html), [About QoS settings](https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Quality-of-Service-Settings.html).

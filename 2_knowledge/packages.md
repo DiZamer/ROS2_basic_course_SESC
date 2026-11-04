@@ -258,3 +258,9 @@ Workspace TIAgo — готовый пример всех типов пакето
 - [Creating a package](https://docs.ros.org/en/jazzy/Tutorials/Beginner-Client-Libraries/Creating-Your-First-ROS2-Package.html)
 - [ament documentation](https://docs.ros.org/en/jazzy/How-To-Guides/Ament-CMake-Python-Documentation.html)
 - [Package.xml reference](https://docs.ros.org/en/jazzy/How-To-Guides/Ament-CMake-Python-Documentation.html)
+
+## Далее рекомендуется
+
+- [`workspace.md`](workspace.md) — место пакета внутри `src` и overlay.
+- [`colcon.md`](colcon.md) — сборка пакета с учётом зависимостей.
+- [`interfaces.md`](interfaces.md) — отдельный пакет для `.msg`, `.srv` и `.action`.

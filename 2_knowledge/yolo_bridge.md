@@ -102,8 +102,27 @@ class YoloNode(Node):
 
 В TIAGo пакет `tiago_yolo` (планируется) будет принимать видеопоток с RGB-D камеры через `/camera/image_raw`,
 запускать детекцию YOLO и публиковать результаты в `/detections`.
-В [`3_Robot/TIAgo_humble/docs/perception.md`](../../3_Robot/TIAgo_humble/docs/perception.md) описана архитектура
+В [`3_Robot/TIAgo_humble/docs/perception.md`](../3_Robot/TIAgo_humble/docs/perception.md) описана архитектура
 восприятия TIAGo и интеграция YOLO с ROS2.
+
+## Команды
+
+Имена topics и узла зависят от конфигурации. Команды показывают типовой порядок проверки.
+
+```bash
+ros2 topic list -t | grep -E 'image|detections'
+ros2 topic hz /camera/image_raw
+ros2 topic echo /detections --once
+ros2 param list /yolo_node
+ros2 node info /yolo_node
+```
+
+- `topic list -t` подтверждает наличие потока изображения и типа результатов;
+- `topic hz` проверяет, что кадры действительно поступают;
+- `topic echo --once` показывает одно сообщение с детекциями;
+- `param list` и `node info` помогают найти модель, порог уверенности и подписки узла.
+
+Не публикуйте команды движения на основе одного непроверенного detection. Сначала проверьте тип, timestamp и frame результата.
 
 ## Связанные темы
 
@@ -117,3 +136,9 @@ class YoloNode(Node):
 - [vision_msgs](https://github.com/ros-perception/vision_msgs)
 - [cv_bridge](https://github.com/ros-perception/vision_opencv)
 - [Ultralytics YOLO](https://docs.ultralytics.com/)
+
+## Далее рекомендуется
+
+- [`sensors.md`](sensors.md) — источник изображения и его ограничения.
+- [`safety.md`](safety.md) — граница между perception и управлением.
+- [`llm_bridge.md`](llm_bridge.md) — передача распознанных фактов планировщику.

@@ -12,6 +12,10 @@ node_modules/
 *.bmp
 *.ico
 
+# Ассеты презентаций: PNG-скриншоты должны попадать в Git
+!1_slides/assets/
+!1_slides/assets/**/*.png
+
 # --- Презентации ---
 *.ppt
 *.pptx
@@ -94,6 +98,9 @@ Thumbs.db
 *~
 .vscode/
 .idea/
+
+# --- FreeCAD AppImage (локальный инструмент, не коммитится) ---
+FreeCAD*.AppImage
 
 # --- Служебные и внутренние документы проекта (не для GitHub) ---
 AGENTS.md

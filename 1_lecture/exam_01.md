@@ -129,11 +129,11 @@
 - Задания 1, 2, 4 выполняются устно на схеме — они не требуют работающего контейнера.
 - Задание 5 — разобрать по шагам команды `ros2 pkg create`, `colcon build`, `ros2 run` и показать ожидаемый результат.
 - Демонстрация — показать структуру `~/my_robot/` и `diary.md`, схему узлов и интерфейсов (topic `/sensor_data`, service `/sensor_enable`, action `/mission`) как текст; привести фрагменты кода из [`../2_homework/`](../2_homework/).
-- Если робот TIAgo не запускается, использовать его как архитектурный кейс (см. [`../../3_Robot/TIAgo_humble/docs/`](../../3_Robot/TIAgo_humble/docs/)).
+- Если робот TIAgo не запускается, использовать его как архитектурный кейс (см. [`../../3_Robot/TIAgo_humble/docs/`](../3_Robot/TIAgo_humble/docs/)).
 
 ## Ссылки
 
 - Задания и охват тем — [`lectures_content.md`](lectures_content.md), раздел «Задания для зачётов».
 - База знаний — [`../2_knowledge/`](../2_knowledge/) (темы 6–11).
 - Домашние задания — [`../2_homework/`](../2_homework/) (`hw_06`–`hw_11`).
-- Кейс робота — [`3_Robot/TIAgo_humble/docs/tiago_architecture.md`](../../3_Robot/TIAgo_humble/docs/tiago_architecture.md).
+- Кейс робота — [`3_Robot/TIAgo_humble/docs/tiago_architecture.md`](../3_Robot/TIAgo_humble/docs/tiago_architecture.md).

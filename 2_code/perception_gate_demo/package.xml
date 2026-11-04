@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>perception_gate_demo</name>
+  <version>0.0.1</version>
+  <description>Reference package: policy gate between perception facts and robot actions</description>
+  <maintainer email="student@example.com">Student</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_python</buildtool_depend>
+
+  <depend>rclpy</depend>
+  <depend>std_msgs</depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

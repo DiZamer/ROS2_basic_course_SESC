@@ -164,3 +164,9 @@ i2cdetect -l     # список шин I2C, если утилита и шина 
 - [Raspberry Pi — документация компьютера (GPIO/I2C/SPI)](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html)
 - [ROS2 Concepts — общая архитектура (для перехода к занятию 9)](https://docs.ros.org/en/jazzy/Concepts.html)
 - Вариант материалов lecture-v2 занятия 5 — [`../1_lecture/lecture-v2_content_05_sensors_v1.md`](../1_lecture/lecture-v2_content_05_sensors_v1.md).
+
+## Далее рекомендуется
+
+- [`topics.md`](topics.md) — публикация сенсорных данных в ROS 2.
+- [`tf2.md`](tf2.md) — координатный frame сенсора.
+- [`nav2_bridge.md`](nav2_bridge.md) — использование `/scan` и `/odom` в навигации.

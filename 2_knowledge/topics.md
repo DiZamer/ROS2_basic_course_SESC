@@ -228,3 +228,9 @@ ros2 topic pub /chatter std_msgs/msg/String "data: 'Hello'" --rate 10
 - [Writing a simple publisher and subscriber (Python)](https://docs.ros.org/en/jazzy/Tutorials/Beginner-Client-Libraries/Writing-A-Simple-Py-Publisher-And-Subscriber.html)
 - [About QoS settings](https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Quality-of-Service-Settings.html)
 - [About Names](https://docs.ros.org/en/jazzy/Concepts/Basic/About-Names.html)
+
+## Далее рекомендуется
+
+- [`services.md`](services.md) — когда нужен короткий запрос-ответ.
+- [`actions.md`](actions.md) — длительная задача с progress и cancel.
+- [`qos.md`](qos.md) — совместимость доставки publisher и subscriber.

@@ -140,3 +140,9 @@ Workspace TIAgo (`ros2_ws/`) собирается одной командой `c
 
 - [Using colcon](https://docs.ros.org/en/jazzy/Tutorials/Beginner-Client-Libraries/Colcon-Tutorial.html)
 - [colcon documentation](https://colcon.readthedocs.io/)
+
+## Далее рекомендуется
+
+- [`workspace.md`](workspace.md) — структура `src`, `build`, `install` и overlay.
+- [`packages.md`](packages.md) — manifest, build type и зависимости пакета.
+- [`nodes.md`](nodes.md) — запуск первого узла после успешной сборки.

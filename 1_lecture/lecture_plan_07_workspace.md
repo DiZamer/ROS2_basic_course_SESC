@@ -195,7 +195,7 @@ colcon build --packages-select tiago_description
 
 Если контейнер TIAgo не запускается:
 
-- Показать структуру `ros2_ws/src/` как текст (список папок и типов пакетов из [`3_Robot/TIAgo_humble/docs/tiago_architecture.md`](../../3_Robot/TIAgo_humble/docs/tiago_architecture.md)).
+- Показать структуру `ros2_ws/src/` как текст (список папок и типов пакетов из [`3_Robot/TIAgo_humble/docs/tiago_architecture.md`](../3_Robot/TIAgo_humble/docs/tiago_architecture.md)).
 - Показать `tiago.repos` — откуда берутся пакеты.
 - Показать `package.xml` мета-пакета `tiago_robot` и пустой `CMakeLists.txt` как текст.
 - Выполнить план Б практики в контейнере уровня 2 (создать workspace и пакет там).
@@ -217,6 +217,6 @@ colcon build --packages-select tiago_description
 - Практика — [`../2_practice/07_workspace.md`](../2_practice/07_workspace.md).
 - Демонстрация — [`../1_demo/demo_07_workspace.md`](../1_demo/demo_07_workspace.md).
 - Домашнее задание — [`../2_homework/hw_07_workspace.md`](../2_homework/hw_07_workspace.md).
-- Архитектура TIAgo — [`3_Robot/TIAgo_humble/docs/tiago_architecture.md`](../../3_Robot/TIAgo_humble/docs/tiago_architecture.md).
+- Архитектура TIAgo — [`3_Robot/TIAgo_humble/docs/tiago_architecture.md`](../3_Robot/TIAgo_humble/docs/tiago_architecture.md).
 - Следующее занятие 8 «Node, Executor и callbacks» — [`lectures_content.md`](lectures_content.md), тема 8.
 - Источники: [Creating a workspace](https://docs.ros.org/en/jazzy/Tutorials/Beginner-Client-Libraries/Creating-A-Workspace/Creating-A-Workspace.html), [Creating a package](https://docs.ros.org/en/jazzy/Tutorials/Beginner-Client-Libraries/Creating-Your-First-ROS2-Package.html), [Using colcon](https://docs.ros.org/en/jazzy/Tutorials/Beginner-Client-Libraries/Colcon-Tutorial.html), [colcon docs](https://colcon.readthedocs.io/).

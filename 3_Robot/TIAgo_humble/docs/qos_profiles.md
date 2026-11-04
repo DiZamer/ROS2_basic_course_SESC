@@ -2,7 +2,7 @@
 
 Каждый топик в TIAGo использует свои настройки QoS (Quality of Service). Неправильный QoS приводит к тому, что publisher и subscriber не соединяются, или данные теряются там, где потеря недопустима.
 
-> Связь с теорией: [`2_knowledge/qos.md`](../../2_knowledge/qos.md) — reliability, durability, history, depth.
+> Связь с теорией: [`2_knowledge/qos.md`](../../../2_knowledge/qos.md) — reliability, durability, history, depth.
 
 ---
 

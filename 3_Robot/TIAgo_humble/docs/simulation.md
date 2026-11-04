@@ -2,7 +2,7 @@
 
 TIAGo работает в симуляции Gazebo Classic 11. Модель робота описана в URDF/Xacro, физический движок Gazebo считает динамику, публикует сенсоры и принимает команды управления через `ros2_control`.
 
-> Связь с теорией: [`2_knowledge/simulation.md`](../../2_knowledge/simulation.md) — simulation-first подход, Gazebo, URDF.
+> Связь с теорией: [`2_knowledge/simulation.md`](../../../2_knowledge/simulation.md) — simulation-first подход, Gazebo, URDF.
 
 ---
 

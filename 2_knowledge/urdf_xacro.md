@@ -131,7 +131,7 @@ flowchart LR
 
 Модель TIAGo генерируется из `tiago.urdf.xacro` с параметризацией: 6 вариантов базы (pmb2, omni_base),
 3 типа эндекторов (pal-gripper, pal-hey5, robotiq), 5 моделей сенсоров.
-В [`3_Robot/TIAgo_humble/docs/robot_model.md`](../../3_Robot/TIAgo_humble/docs/robot_model.md) показана структура URDF,
+В [`3_Robot/TIAgo_humble/docs/robot_model.md`](../3_Robot/TIAgo_humble/docs/robot_model.md) показана структура URDF,
 аргументы Xacro и список всех link/joint.
 
 ## Связанные темы
@@ -145,3 +145,9 @@ flowchart LR
 
 - [URDF + Xacro](https://docs.ros.org/en/jazzy/Tutorials/Intermediate/URDF/URDF-Main.html)
 - [urdf_tutorial](https://docs.ros.org/en/jazzy/p/urdf_tutorial/)
+
+## Далее рекомендуется
+
+- [`robotcad.md`](robotcad.md) — создание модели и экспорт URDF.
+- [`tf2.md`](tf2.md) — координаты звеньев и дерево transforms.
+- [`simulation.md`](simulation.md) — загрузка модели в Gazebo.

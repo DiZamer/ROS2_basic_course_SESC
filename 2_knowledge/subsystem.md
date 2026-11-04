@@ -193,7 +193,7 @@ ros2 node list | grep perception
 восприятие (YOLO, LiDAR, камера), координация (twist_mux, ros2_control), сенсоры/симуляция (Gazebo).
 Семь подсистем курса накладываются на эти слои: Simulation — это Gazebo и сенсоры, Navigation и Manipulation — слой планирования,
 Perception — восприятие, Mobile Base — ros2_control и приводы, Safety — twist_mux и E-stop, LLM Bridge — пользовательский слой.
-В [`3_Robot/TIAgo_humble/docs/tiago_architecture.md`](../../3_Robot/TIAgo_humble/docs/tiago_architecture.md) показана
+В [`3_Robot/TIAgo_humble/docs/tiago_architecture.md`](../3_Robot/TIAgo_humble/docs/tiago_architecture.md) показана
 карта подсистем с цветовой маркировкой.
 
 ## Связанные темы
@@ -211,3 +211,9 @@ Perception — восприятие, Mobile Base — ros2_control и приво�
 - [Design patterns in ROS2 (OSRF)](https://osrf.github.io/ros2multirobotbook/ros2_design_patterns.html)
 - [ROS2 medkit: migration guide (SOVD entity model)](https://selfpatch.github.io/ros2_medkit/tutorials/migration-to-manifest.html)
 - [ROS2 architecture patterns that scale](https://thomasthelliez.com/blog/ros-2-architecture-patterns-that-scale/)
+
+## Далее рекомендуется
+
+- [`ros_architecture.md`](ros_architecture.md) — общая карта ROS 2.
+- [`nodes.md`](nodes.md) — компоненты внутри подсистем.
+- [`nav2_bridge.md`](nav2_bridge.md) — пример большой подсистемы навигации.

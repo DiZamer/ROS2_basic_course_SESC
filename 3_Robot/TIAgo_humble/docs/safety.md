@@ -2,7 +2,7 @@
 
 Несколько уровней защиты: аппаратный E-stop, приоритеты команд скорости (twist_mux), мониторинг батареи, watchdog контроллеров.
 
-> Связь с теорией: [`2_knowledge/safety.md`](../../2_knowledge/safety.md) — safety layer, E-stop, watchdog, DDS Security.
+> Связь с теорией: [`2_knowledge/safety.md`](../../../2_knowledge/safety.md) — safety layer, E-stop, watchdog, DDS Security.
 
 ---
 
@@ -96,6 +96,6 @@ TIAGo использует `twist_mux` из официального набор�
 
 ## Ссылки
 
-- [twist_mux конфигурация](../ros2_ws/src/tiago_robot/tiago_bringup/config/twist_mux.yaml)
+- [twist_mux конфигурация](../ros2_ws/src/tiago_robot/tiago_bringup/config/twist_mux/twist_mux_topics.yaml)
 - [patch_twist_mux.py](../ros2_ws/patch_twist_mux.py)
 - [TIAgo_configuration.md — twist_mux](../TIAgo_configuration.md#4-архитектура-ros2)

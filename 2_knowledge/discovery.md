@@ -182,3 +182,9 @@ sudo tcpdump -i any -X udp port 7400
 - [About the Domain ID (ROS2 Jazzy)](https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Domain-ID.html)
 - [Fast DDS DiscoveryProtocol enum](https://docs.ros.org/en/ros2_packages/rolling/api/fastdds/generated/enum_namespaceeprosima_1_1fastdds_1_1rtps_1a4d4132a2201ed41211057887af366bb9.html)
 - [rmw_discovery_options_s API](https://docs.ros.org/en/ros2_packages/jazzy/api/rmw/generated/structrmw__discovery__options__s.html)
+
+## Далее рекомендуется
+
+- [`ros_architecture.md`](ros_architecture.md) — узлы, ROS Graph и интерфейсы.
+- [`dds_protocol.md`](dds_protocol.md) — транспорт, который включается после обнаружения.
+- [`robots_communication.md`](robots_communication.md) — `ROS_DOMAIN_ID` и изоляция групп роботов.

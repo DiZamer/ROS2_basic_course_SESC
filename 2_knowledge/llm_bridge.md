@@ -307,8 +307,27 @@ flowchart LR
 В TIAGo пакет `tiago_llm_bridge` (в разработке) принимает текстовую команду через сервис `/llm_command`,
 отправляет её в OpenAI API и выполняет полученные действия: предзаписанные движения через play_motion2,
 навигацию через Nav2, манипуляцию через MoveIt2.
-В [`3_Robot/TIAgo_humble/docs/llm_bridge.md`](../../3_Robot/TIAgo_humble/docs/llm_bridge.md) показана архитектура bridge
+В [`3_Robot/TIAgo_humble/docs/llm_bridge.md`](../3_Robot/TIAgo_humble/docs/llm_bridge.md) показана архитектура bridge
 и список разрешённых движений play_motion2 как safety envelope.
+
+## Команды
+
+Имена узла и topics зависят от реализации bridge. Команды ниже предполагают узел `/llm_bridge`; замените имя на фактическое.
+
+```bash
+ros2 node list
+ros2 node info /llm_bridge
+ros2 param list /llm_bridge
+ros2 param get /llm_bridge model_name
+ros2 topic list -t
+ros2 action list -t
+```
+
+- `node list` и `node info` показывают, запущен ли bridge и какие интерфейсы он объявил;
+- `param list` и `param get` проверяют настройки модели и режима;
+- `topic list -t` и `action list -t` помогают убедиться, что bridge публикует команды и отправляет goals через ожидаемые типы.
+
+Перед изменением параметра прочитайте его описание и убедитесь, что bridge работает в тестовой среде.
 
 ## Связанные темы
 
@@ -323,3 +342,9 @@ flowchart LR
 
 - [ROS2 Behavior Trees](https://navigation.ros.org/behavior_trees/index.html)
 - [MCP Specification](https://modelcontextprotocol.io/)
+
+## Далее рекомендуется
+
+- [`yolo_bridge.md`](yolo_bridge.md) — восприятие как источник фактов для планировщика.
+- [`safety.md`](safety.md) — policy layer, watchdog и граница безопасности.
+- [`actions.md`](actions.md) — высокоуровневые задачи, которые bridge отправляет роботу.

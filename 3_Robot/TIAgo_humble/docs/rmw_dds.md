@@ -2,7 +2,7 @@
 
 TIAGo использует Cyclone DDS в качестве RMW-реализации (ROS Middleware). DDS отвечает за обнаружение узлов, сериализацию и передачу данных по сети.
 
-> Связь с теорией: [`2_knowledge/rmw.md`](../../2_knowledge/rmw.md) — RMW как адаптер, [`2_knowledge/dds_protocol.md`](../../2_knowledge/dds_protocol.md) — DDS протокол, [`2_knowledge/discovery.md`](../../2_knowledge/discovery.md) — discovery.
+> Связь с теорией: [`2_knowledge/rmw.md`](../../../2_knowledge/rmw.md) — RMW как адаптер, [`2_knowledge/dds_protocol.md`](../../../2_knowledge/dds_protocol.md) — DDS протокол, [`2_knowledge/discovery.md`](../../../2_knowledge/discovery.md) — discovery.
 
 ---
 

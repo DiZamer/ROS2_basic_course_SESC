@@ -121,8 +121,25 @@ sub = self.create_subscription(String, '/test', callback, QoSProfile(
 В TIAGo каждый топик использует свои QoS-настройки: `/scan` — BEST_EFFORT (лазер можно терять),
 `/cmd_vel` — RELIABLE (нельзя терять команды скорости),
 `/camera/image_raw` — BEST_EFFORT (потоковое видео).
-В [`3_Robot/TIAgo_humble/docs/qos_profiles.md`](../../3_Robot/TIAgo_humble/docs/qos_profiles.md) описаны профили QoS
+В [`3_Robot/TIAgo_humble/docs/qos_profiles.md`](../3_Robot/TIAgo_humble/docs/qos_profiles.md) описаны профили QoS
 для всех ключевых топиков TIAGo.
+
+## Команды
+
+```bash
+ros2 topic info /scan --verbose
+ros2 topic echo /scan --qos-reliability best_effort --once
+ros2 topic echo /scan --qos-durability volatile --once
+ros2 topic hz /scan
+ros2 doctor --report
+```
+
+- `topic info --verbose` показывает QoS-профили publisher и subscriber;
+- `topic echo --qos-reliability` и `--qos-durability` задают политики CLI-подписчика;
+- `topic hz` оценивает фактическую частоту поступления данных;
+- `doctor --report` собирает сведения о среде и middleware.
+
+Если CLI не получает сообщения, сначала сравните QoS endpoints, а затем проверяйте сеть и domain.
 
 ## Связанные темы
 
@@ -134,3 +151,9 @@ sub = self.create_subscription(String, '/test', callback, QoSProfile(
 
 - [About QoS settings](https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Quality-of-Service-Settings.html)
 - [DDS QoS specification](https://www.omg.org/spec/DDS/1.4/PDF)
+
+## Далее рекомендуется
+
+- [`lifecycle.md`](lifecycle.md) — управляемые состояния узла и активация драйверов.
+- [`topics.md`](topics.md) — совместимость publisher и subscriber.
+- [`dds_protocol.md`](dds_protocol.md) — как QoS связан с реализацией middleware.

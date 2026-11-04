@@ -205,3 +205,9 @@ ls ~/ros2_ws
 - [Linux Journey](https://linuxjourney.com/)
 - [OpenSSH](https://www.openssh.com/)
 - [Ubuntu: OpenSSH Server](https://ubuntu.com/server/docs/openssh-server)
+
+## Далее рекомендуется
+
+- [`docker_devcontainer.md`](docker_devcontainer.md) — воспроизводимая среда курса.
+- [`git.md`](git.md) — история изменений проекта.
+- [`home_setup.md`](home_setup.md) — настройка рабочего окружения дома.

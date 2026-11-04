@@ -120,7 +120,7 @@ ros2 launch nav2_bringup navigation_launch.py \
 ### Пример в реальном роботе
 
 TIAGo использует Nav2 для автономной навигации: `planner_server` (NavfnPlanner), `controller_server` (DWB), `amcl`.
-В [`3_Robot/TIAgo_humble/docs/navigation.md`](../../3_Robot/TIAgo_humble/docs/navigation.md) показана архитектура Nav2
+В [`3_Robot/TIAgo_humble/docs/navigation.md`](../3_Robot/TIAgo_humble/docs/navigation.md) показана архитектура Nav2
 в TIAGo: costmaps, velocity_smoother, два источника одометрии (DiffDriveController / DLO).
 Action `/navigate_to_pose` — основной интерфейс для отправки робота в точку.
 
@@ -136,3 +136,9 @@ Action `/navigate_to_pose` — основной интерфейс для отп
 - [Nav2 Documentation](https://docs.nav2.org/)
 - [Nav2 Getting Started](https://docs.nav2.org/getting_started/index.html)
 - [Nav2 Concepts](https://docs.nav2.org/concepts/index.html)
+
+## Далее рекомендуется
+
+- [`tf2.md`](tf2.md) — `map`, `odom`, `base_link` и дерево координат.
+- [`sensors.md`](sensors.md) — `/scan`, `/odom` и данные для costmap.
+- [`actions.md`](actions.md) — `/navigate_to_pose`, feedback и отмена цели.

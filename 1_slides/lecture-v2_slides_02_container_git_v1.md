@@ -1,6 +1,7 @@
 ---
 marp: true
-theme: default
+theme: course
+class: legacy
 paginate: true
 size: 16:9
 title: "Занятие 2: Контейнеризация и Git — lecture-v2"
@@ -8,16 +9,6 @@ description: "Ясная лекция с наглядными моделями �
 footer: 'ROS2 • Занятие 2 • lecture-v2 • лекция 40 мин из 120'
 ---
 
-<style>
-section { font-family: Inter, "Segoe UI", Arial, sans-serif; color:#172033; padding:46px 60px; border-top:7px solid #1d4ed8; font-size:23px; }
-h1,h2,h3 { color:#1e40af; } h1{font-size:47px} h2{font-size:34px} h3{font-size:22px;margin:0 0 8px}
-strong{color:#1d4ed8} code{color:#173b7a;background:#edf3ff;padding:2px 6px;border-radius:4px} pre{font-size:18px;line-height:1.28}
-.lead{display:flex;flex-direction:column;justify-content:center;background:linear-gradient(135deg,#eff6ff,#fff 70%)}
-.tag{display:inline-block;background:#dbeafe;color:#1e3a8a;padding:6px 13px;border-radius:18px;font-size:15px;margin:4px}
-.row{display:flex;align-items:center;justify-content:center;gap:12px;margin:23px 0}.box{flex:1;border:2px solid #60a5fa;background:#f8fbff;border-radius:11px;padding:15px;text-align:center;font-weight:700}.arrow{color:#2563eb;font-size:26px;font-weight:800}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:18px 0}.card{border:1px solid #bfdbfe;background:#f8fbff;border-radius:11px;padding:14px 18px}.muted{color:#5b6b82;font-size:17px}.call{border-left:6px solid #16a34a;background:#f0fdf4;padding:12px 16px;margin-top:13px}.warning{border-left:6px solid #dc2626;background:#fef2f2;padding:12px 16px;margin-top:13px}
-.state{display:flex;align-items:center;gap:8px;margin:22px 0}.statebox{flex:1;border:2px solid #3b82f6;border-radius:10px;padding:16px;text-align:center;background:white}.cmd{color:#1d4ed8;font-size:16px;font-weight:700;white-space:nowrap}.small{font-size:17px} table{font-size:17px}th{background:#1e40af;color:white}td,th{padding:7px 10px}section::after{color:#94a3b8}
-</style>
 
 <!-- _class: lead -->
 <!-- _paginate: false -->

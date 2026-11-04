@@ -106,17 +106,17 @@ ROS2 не устанавливается на хост. Хост использ�
 | 10. Service и client | запрос-ответ, `ros2 service` | `2_knowledge/services.md`, `2_practice/10_service.md`, `1_demo/demo_10_services.md` | `/emergency_stop` | `hw_10_service.md` — service в своей модели |
 | 11. Action server и client | goal/feedback/cancel/result | `2_knowledge/actions.md`, `2_practice/11_action.md` | `/navigate_to_pose` | `hw_11_action.md` — action в своей модели |
 | 12. Зачёт 1 | — | — | — | сдача наработок |
-| 13. Собственные интерфейсы | `.msg`/`.srv`/`.action`, `ros2 interface` | `2_knowledge/interfaces.md`, `2_practice/13_interfaces.md` | `pal_msgs`, `nav2_msgs`, `moveit_msgs` | `hw_13_interfaces.md` — интерфейсы своей модели |
-| 14. Parameters и launch | declare/get, YAML, `ros2 param`; Python launch, `ros2 launch` | `2_knowledge/parameters.md`, `launch.md`, `2_practice/14_parameters_launch.md` | `tiago_controller_configuration/`, `nav2_params.yaml`, `tiago_bringup/launch/` | `hw_14_parameters_launch.md` — параметры и launch своей модели |
-| 15. tf2 | дерево координат, `tf2_echo`, `view_frames` | `2_knowledge/tf2.md`, `2_practice/15_tf2.md`, `1_demo/demo_15_tf2.md` | `map→odom→base_link→lidar` | `hw_15_tf2.md` — tf-дерево своей модели |
-| 16. QoS и Lifecycle | reliability/durability/history + состояния узла | `2_knowledge/qos.md`, `lifecycle.md`, `2_practice/16_qos_lifecycle.md` | QoS `/scan`, lifecycle драйверов | `hw_16_qos_lifecycle.md` — QoS для сенсоров своей модели |
-| 17. Simulation-first: URDF/rviz2 | URDF/Xacro, `robot_state_publisher`, `rviz2` | `2_knowledge/urdf_xacro.md`, `simulation.md`, `2_practice/17_urdf.md` | `tiago_description/` | `hw_17_urdf.md` — URDF своей модели |
-| 18. Simulation-first: Gazebo/ros2_control | Gazebo, `diff_drive_controller`, plugin | `2_knowledge/simulation.md`, `ros2_control.md`, `2_practice/18_gazebo_control.md` | `tiago_gazebo/`, `ros2_control` | `hw_18_gazebo_control.md` — симуляция своей модели |
-| 19. Мост к Nav2: карта, SLAM, локализация | карта, `slam_toolbox`, `amcl`, `map→odom` | `2_knowledge/nav2_bridge.md`, `2_practice/19_nav2_slam.md`, `1_demo/demo_19_nav2_slam.md` | `pmb2_navigation/`, `pal_maps/` | `hw_19_nav2_slam.md` — карта своей модели |
-| 20. Мост к Nav2: costmaps, planner, controller, `/navigate_to_pose` | costmap, planner, controller, goal | `2_knowledge/nav2_bridge.md`, `2_practice/20_nav2_navigate.md`, `1_demo/demo_20_nav2_navigate.md` | `pmb2_navigation/`, `nav2_params.yaml` | `hw_20_nav2_navigate.md` — навигация своей модели |
-| 21. Мост к MoveIt2 | планирование, planning scene, `move_group` | `2_knowledge/moveit2_bridge.md`, `2_practice/21_moveit2.md`, `1_demo/demo_21_moveit2.md` | `tiago_moveit_config/` | `hw_21_moveit2.md` — манипуляция своей модели |
-| 22. Мост к YOLO и LLM bridge | `/detections`, policy/safety layer | `2_knowledge/yolo_bridge.md`, `llm_bridge.md`, `safety.md`, `2_practice/22_yolo_llm.md`, `1_demo/demo_22_yolo_perception.md`, `1_demo/demo_22_llm_bridge_safety.md` | `tiago_yolo`, `tiago_llm_bridge` (планируется) | `hw_22_yolo_llm.md` — perception/behavior своей модели |
-| 23. Мини-проект | интеграция узлов, запуск системы | `2_practice/23_mini_project.md`, `2_code/mini_project/` | сопоставление с архитектурой TIAgo | `hw_23_mini_project.md` — собрать модель в систему |
+| 13. Собственные интерфейсы | `.msg`/`.srv`/`.action`, `ros2 interface` | `2_knowledge/interfaces.md`, `2_practice/practice-v2_13_interfaces_v1.md` | `pal_msgs`, `nav2_msgs`, `moveit_msgs` | `homework-v2_13_interfaces_v1.md` — интерфейсы своей модели |
+| 14. Parameters и launch | declare/get, YAML, `ros2 param`; Python launch, `ros2 launch` | `2_knowledge/parameters.md`, `launch.md`, `2_practice/practice-v2_14_parameters_launch_v1.md` | `tiago_controller_configuration/`, `nav2_params.yaml`, `tiago_bringup/launch/` | `homework-v2_14_parameters_launch_v1.md` — параметры и launch своей модели |
+| 15. tf2 | дерево координат, `tf2_echo`, `view_frames` | `2_knowledge/tf2.md`, `2_practice/practice-v2_15_tf2_v1.md`, `1_demo/demo_15_tf2.md` | `map→odom→base_link→lidar` | `homework-v2_15_tf2_v1.md` — tf-дерево своей модели |
+| 16. QoS и Lifecycle | reliability/durability/history + состояния узла | `2_knowledge/qos.md`, `lifecycle.md`, `2_practice/practice-v2_16_qos_lifecycle_v1.md` | QoS `/scan`, lifecycle драйверов | `homework-v2_16_qos_lifecycle_v1.md` — QoS для сенсоров своей модели |
+| 17. Simulation-first: URDF/rviz2 | URDF/Xacro, `robot_state_publisher`, `rviz2` | `2_knowledge/urdf_xacro.md`, `simulation.md`, `2_practice/practice-v2_17_urdf_rviz_v1.md` | `tiago_description/` | `homework-v2_17_urdf_rviz_v1.md` — URDF своей модели |
+| 18. Simulation-first: Gazebo/ros2_control | Gazebo, `diff_drive_controller`, plugin | `2_knowledge/simulation.md`, `ros2_control.md`, `2_practice/practice-v2_18_gazebo_control_v1.md` | `tiago_gazebo/`, `ros2_control` | `homework-v2_18_gazebo_control_v1.md` — симуляция своей модели |
+| 19. Мост к Nav2: карта, SLAM, локализация | карта, `slam_toolbox`, `amcl`, `map→odom` | `2_knowledge/nav2_bridge.md`, `2_practice/practice-v2_19_nav2_slam_v1.md`, `1_demo/demo_19_nav2_slam.md` | `pmb2_navigation/`, `pal_maps/` | `homework-v2_19_nav2_slam_v1.md` — карта своей модели |
+| 20. Мост к Nav2: costmaps, planner, controller, `/navigate_to_pose` | costmap, planner, controller, goal | `2_knowledge/nav2_bridge.md`, `2_practice/practice-v2_20_nav2_navigate_v1.md`, `1_demo/demo_20_nav2_navigate.md` | `pmb2_navigation/`, `nav2_params.yaml` | `homework-v2_20_nav2_navigate_v1.md` — навигация своей модели |
+| 21. Мост к MoveIt2 | планирование, planning scene, `move_group` | `2_knowledge/moveit2_bridge.md`, `2_practice/practice-v2_21_moveit2_v1.md`, `1_demo/demo_21_moveit2.md` | `tiago_moveit_config/` | `homework-v2_21_moveit2_v1.md` — манипуляция своей модели |
+| 22. Мост к YOLO и LLM bridge | `/detections`, policy/safety layer | `2_knowledge/yolo_bridge.md`, `llm_bridge.md`, `safety.md`, `2_practice/practice-v2_22_yolo_llm_v1.md`, `1_demo/demo_22_yolo_perception.md`, `1_demo/demo_22_llm_bridge_safety.md` | `tiago_yolo`, `tiago_llm_bridge` (планируется) | `homework-v2_22_yolo_llm_v1.md` — perception/behavior своей модели |
+| 23. Мини-проект | интеграция узлов, запуск системы | `2_practice/practice-v2_23_mini_project_v1.md`, `2_code/mini_project/` | сопоставление с архитектурой TIAgo | `homework-v2_23_mini_project_v1.md` — собрать модель в систему |
 | 24. Зачёт 2 | — | — | — | демонстрация своей модели |
 
 ## Предлагаемый календарь на 30 занятий
@@ -451,10 +451,11 @@ ROS2 не устанавливается на хост. Хост использ�
 - Фрагменты кода: `.msg` (3-4 строки), `.srv` (два блока), `.action` (три блока).
 - CLI-команды: `ros2 interface list`, `ros2 interface show`, `ros2 interface package`, `ros2 pkg create`.
 - Источники: [About ROS 2 interfaces](https://docs.ros.org/en/jazzy/Concepts/About-ROS-Interfaces.html), [Creating custom interfaces (msg and srv)](https://docs.ros.org/en/jazzy/Tutorials/Beginner-Client-Libraries/Custom-ROS2-Interfaces.html), [Creating an action](https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Creating-an-Action.html).
-- Уровень 2: `2_knowledge/interfaces.md`, `2_practice/13_interfaces.md`.
+- Уровень 2: `2_knowledge/interfaces.md`, `2_practice/practice-v2_13_interfaces_v1.md`.
 - Уровень 3: пользовательские интерфейсы в `pal_msgs/`, `nav2_msgs/`, `moveit_msgs/` — готовые примеры собственных типов.
 - Типичные ошибки: не добавили файл в сборку (`CMakeLists.txt`/`package.xml`), несовпадение имён полей, не пересобрали после изменения интерфейса.
 - ДЗ: определить собственные `.msg`/`.srv`/`.action` для своей модели (сообщение датчика, сервис команды, действие манипуляции).
+- Расширенный комплект lecture-v2: [содержание](lecture-v2_content_13_interfaces_v1.md), [план](lecture-v2_plan_13_interfaces_v1.md), [слайды](../1_slides/lecture-v2_slides_13_interfaces_v1.md), [практика](../2_practice/practice-v2_13_interfaces_v1.md), [ДЗ](../2_homework/homework-v2_13_interfaces_v1.md), [сценарий](../1_slides/lecture-v2_speach_13_interfaces_v1.md).
 
 ### Тема 14. Parameters и launch
 
@@ -469,7 +470,7 @@ ROS2 не устанавливается на хост. Хост использ�
 - Фрагменты кода: узел с параметром `publish_rate`, YAML-файл, launch-файл, запускающий pub и sub.
 - CLI-команды: `ros2 param list`, `ros2 param get`, `ros2 param set`, `ros2 param dump`, `ros2 launch <pkg> <file> --show-args`.
 - Источники: [Using parameters](https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Parameters/Understanding-ROS2-Parameters.html), [Creating a launch file](https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Launch/Creating-Launch-Files.html), [Launch tutorials](https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Launch/Launch-Main.html).
-- Уровень 2: `2_knowledge/parameters.md`, `launch.md`, `2_practice/14_parameters_launch.md`.
+- Уровень 2: `2_knowledge/parameters.md`, `launch.md`, `2_practice/practice-v2_14_parameters_launch_v1.md`.
 - Уровень 3: конфиги `tiago_controller_configuration/`, `nav2_params.yaml`; `tiago_bringup/launch/` (главный `tiago_gazebo.launch.py`).
 - Смелые тесты (уровень 3, в симуляции):
   - «Изменение параметра на лету»:
@@ -484,6 +485,7 @@ ROS2 не устанавливается на хост. Хост использ�
     - Ожидаемый результат: узлы поднялись, затем завершились, затем поднялись снова.
 - Типичные ошибки: параметр не объявлен (не виден в `ros2 param list`), путь к YAML неверный, launch-файл не установлен в `setup.py`, забыт `source setup.bash`.
 - ДЗ: параметры и launch своей модели (запуск нескольких узлов с конфигом).
+- Расширенный комплект lecture-v2: [содержание](lecture-v2_content_14_parameters_launch_v1.md), [план](lecture-v2_plan_14_parameters_launch_v1.md), [слайды](../1_slides/lecture-v2_slides_14_parameters_launch_v1.md), [практика](../2_practice/practice-v2_14_parameters_launch_v1.md), [ДЗ](../2_homework/homework-v2_14_parameters_launch_v1.md), [сценарий](../1_slides/lecture-v2_speach_14_parameters_launch_v1.md).
 
 ### Тема 15. tf2 и дерево координат
 
@@ -496,7 +498,7 @@ ROS2 не устанавливается на хост. Хост использ�
 - Фрагменты кода: static transform broadcaster, слушатель.
 - CLI-команды: `ros2 run tf2_ros tf2_echo`, `ros2 run tf2_tools view_frames`.
 - Источники: [tf2 Introduction](https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Tf2/Tf2-Main.html).
-- Уровень 2: `2_knowledge/tf2.md`, `2_practice/15_tf2.md`, `1_demo/demo_15_tf2.md`.
+- Уровень 2: `2_knowledge/tf2.md`, `2_practice/practice-v2_15_tf2_v1.md`, `1_demo/demo_15_tf2.md`.
 - Уровень 3: `map`, `odom`, `base_link`, `base_footprint`, `lidar_link`, `camera_link`, `arm_*_link`, `gripper_link`.
 - Смелые тесты (уровень 3, в симуляции):
   - «Сломать tf»:
@@ -507,6 +509,7 @@ ROS2 не устанавливается на хост. Хост использ�
     - Осторожно: ломает навигацию — только в симуляции.
 - Типичные ошибки: разное время (timestamp) у transform-ов, неправильное имя frame, transform не опубликован.
 - ДЗ: tf-дерево своей модели.
+- Расширенный комплект lecture-v2: [содержание](lecture-v2_content_15_tf2_v1.md), [план](lecture-v2_plan_15_tf2_v1.md), [слайды](../1_slides/lecture-v2_slides_15_tf2_v1.md), [практика](../2_practice/practice-v2_15_tf2_v1.md), [ДЗ](../2_homework/homework-v2_15_tf2_v1.md), [сценарий](../1_slides/lecture-v2_speach_15_tf2_v1.md).
 
 ### Тема 16. QoS и Lifecycle
 
@@ -520,7 +523,7 @@ ROS2 не устанавливается на хост. Хост использ�
 - Фрагменты кода: publisher с QoS; lifecycle node с переходами.
 - CLI-команды: `ros2 topic echo --qos-reliability best_effort`, `ros2 lifecycle list`, `ros2 lifecycle set`.
 - Источники: [About QoS](https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Quality-of-Service-Settings.html), [Managed nodes](https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Managing-Nodes/Managed-Nodes.html).
-- Уровень 2: `2_knowledge/qos.md`, `lifecycle.md`, `2_practice/16_qos_lifecycle.md`.
+- Уровень 2: `2_knowledge/qos.md`, `lifecycle.md`, `2_practice/practice-v2_16_qos_lifecycle_v1.md`.
 - Уровень 3: QoS `/scan`/`/cmd_vel`/`/camera`/`/odom`; lifecycle драйверов и hardware nodes.
 - Смелые тесты (уровень 3, в симуляции):
   - «Заглушить `/scan` несовместимым QoS»:
@@ -536,6 +539,7 @@ ROS2 не устанавливается на хост. Хост использ�
     - Осторожно: не на реальном железе.
 - Типичные ошибки: pub и sub не соединяются из-за разных QoS, best effort для важных команд, переход lifecycle в неверном порядке.
 - ДЗ: QoS для сенсоров своей модели.
+- Расширенный комплект lecture-v2: [содержание](lecture-v2_content_16_qos_lifecycle_v1.md), [план](lecture-v2_plan_16_qos_lifecycle_v1.md), [слайды](../1_slides/lecture-v2_slides_16_qos_lifecycle_v1.md), [практика](../2_practice/practice-v2_16_qos_lifecycle_v1.md), [ДЗ](../2_homework/homework-v2_16_qos_lifecycle_v1.md), [сценарий](../1_slides/lecture-v2_speach_16_qos_lifecycle_v1.md).
 
 ### Тема 17. Simulation-first: URDF/Xacro и `rviz2`
 
@@ -549,10 +553,11 @@ ROS2 не устанавливается на хост. Хост использ�
 - Фрагменты кода: URDF/Xacro платформы с колёсами.
 - CLI-команды: `ros2 launch <description> display.launch.py`, `rviz2`.
 - Источники: [URDF](http://wiki.ros.org/urdf), [URDF tutorials](http://wiki.ros.org/urdf/Tutorials).
-- Уровень 2: `2_knowledge/urdf_xacro.md`, `simulation.md`, `2_practice/17_urdf.md`.
+- Уровень 2: `2_knowledge/urdf_xacro.md`, `simulation.md`, `2_practice/practice-v2_17_urdf_rviz_v1.md`.
 - Уровень 3: `tiago_description/urdf/`, `tiago_description/meshes/`; план Б — URDF в `rviz2` без Gazebo.
 - Типичные ошибки: не совпадают имена links/joints, нет mass/inertia, не запущен `robot_state_publisher`.
 - ДЗ: URDF своей модели в `rviz2`.
+- Расширенный комплект lecture-v2: [содержание](lecture-v2_content_17_urdf_rviz_v1.md), [план](lecture-v2_plan_17_urdf_rviz_v1.md), [слайды](../1_slides/lecture-v2_slides_17_urdf_rviz_v1.md), [практика](../2_practice/practice-v2_17_urdf_rviz_v1.md), [ДЗ](../2_homework/homework-v2_17_urdf_rviz_v1.md), [сценарий](../1_slides/lecture-v2_speach_17_urdf_rviz_v1.md).
 
 ### Тема 18. Simulation-first: Gazebo/Ignition и `ros2_control`
 
@@ -565,10 +570,11 @@ ROS2 не устанавливается на хост. Хост использ�
 - Фрагменты кода: YAML `diff_drive_controller`, gazebo plugin.
 - CLI-команды: `ros2 launch <pkg> gazebo.launch.py`, `ros2 control list_controllers`.
 - Источники: [Gazebo](https://gazebosim.org/docs), [ros2_control](https://control.ros.org/).
-- Уровень 2: `2_knowledge/simulation.md`, `ros2_control.md`, `2_practice/18_gazebo_control.md`.
+- Уровень 2: `2_knowledge/simulation.md`, `ros2_control.md`, `2_practice/practice-v2_18_gazebo_control_v1.md`.
 - Уровень 3: `tiago_gazebo/`, `tiago_controller_configuration/`, `controller_manager`.
 - Типичные ошибки: забыли `gazebo_ros2_control` plugin, не совпадают joint names, неправильные массы (робот «улетает»).
 - ДЗ: симуляция своей модели в Gazebo с управлением.
+- Расширенный комплект lecture-v2: [содержание](lecture-v2_content_18_gazebo_control_v1.md), [план](lecture-v2_plan_18_gazebo_control_v1.md), [слайды](../1_slides/lecture-v2_slides_18_gazebo_control_v1.md), [практика](../2_practice/practice-v2_18_gazebo_control_v1.md), [ДЗ](../2_homework/homework-v2_18_gazebo_control_v1.md), [сценарий](../1_slides/lecture-v2_speach_18_gazebo_control_v1.md).
 
 ### Тема 19. Мост к Nav2: карта, SLAM, локализация
 
@@ -583,7 +589,7 @@ ROS2 не устанавливается на хост. Хост использ�
 - Фрагменты кода: YAML-конфиг SLAM, запуск `slam_toolbox`.
 - CLI-команды: `ros2 launch <nav_bringup> slam.launch.py` (имя уточнить в `pmb2_navigation/`), `ros2 run nav2_map_server map_saver_cli -f ~/map`, `rviz2`.
 - Источники: [Nav2 SLAM](https://docs.nav2.org/tutorials/docs/navigation2_with_slam.html), [slam_toolbox](https://github.com/SteveMacenski/slam_toolbox), [robot_localization](https://docs.ros.org/en/jazzy/p/robot_localization/).
-- Уровень 2: `2_knowledge/nav2_bridge.md`, `2_practice/19_nav2_slam.md`, `1_demo/demo_19_nav2_slam.md`.
+- Уровень 2: `2_knowledge/nav2_bridge.md`, `2_practice/practice-v2_19_nav2_slam_v1.md`, `1_demo/demo_19_nav2_slam.md`.
 - Уровень 3: `pmb2_navigation/`, `slam_toolbox`, `pal_maps/` (готовые карты), `amcl`.
 - Смелые тесты (уровень 3, в симуляции):
   - «Построение карты вручную»:
@@ -594,6 +600,7 @@ ROS2 не устанавливается на хост. Хост использ�
     - Осторожно: только в симуляции.
 - Типичные ошибки: нет `/scan` или `/odom`, неправильное tf-дерево, забыли `slam_toolbox`, карта пустая (робот не двигался).
 - ДЗ: карта своей модели.
+- Расширенный комплект lecture-v2: [содержание](lecture-v2_content_19_nav2_slam_v1.md), [план](lecture-v2_plan_19_nav2_slam_v1.md), [слайды](../1_slides/lecture-v2_slides_19_nav2_slam_v1.md), [практика](../2_practice/practice-v2_19_nav2_slam_v1.md), [ДЗ](../2_homework/homework-v2_19_nav2_slam_v1.md), [сценарий](../1_slides/lecture-v2_speach_19_nav2_slam_v1.md).
 
 ### Тема 20. Мост к Nav2: costmaps, planner, controller, `/navigate_to_pose`
 
@@ -608,7 +615,7 @@ ROS2 не устанавливается на хост. Хост использ�
 - Фрагменты кода: action client для `/navigate_to_pose` (10 строк).
 - CLI-команды: `ros2 action send_goal /navigate_to_pose nav2_msgs/action/NavigateToPose "..." --feedback`.
 - Источники: [Nav2 Concepts](https://docs.nav2.org/concepts/index.html), [Nav2 Getting Started](https://docs.nav2.org/getting_started/index.html).
-- Уровень 2: `2_knowledge/nav2_bridge.md`, `2_practice/20_nav2_navigate.md`, `1_demo/demo_20_nav2_navigate.md`.
+- Уровень 2: `2_knowledge/nav2_bridge.md`, `2_practice/practice-v2_20_nav2_navigate_v1.md`, `1_demo/demo_20_nav2_navigate.md`.
 - Уровень 3: `pmb2_navigation/`, `nav2_params.yaml` (planner/controller/costmaps).
 - Смелые тесты (уровень 3, в симуляции):
   - «Goal, feedback, cancel»:
@@ -628,6 +635,7 @@ ROS2 не устанавливается на хост. Хост использ�
     - Осторожно: ломает навигацию — только в симуляции.
 - Типичные ошибки: нет карты, goal вне карты, отмена не обработана.
 - ДЗ: навигация своей модели.
+- Расширенный комплект lecture-v2: [содержание](lecture-v2_content_20_nav2_navigate_v1.md), [план](lecture-v2_plan_20_nav2_navigate_v1.md), [слайды](../1_slides/lecture-v2_slides_20_nav2_navigate_v1.md), [практика](../2_practice/practice-v2_20_nav2_navigate_v1.md), [ДЗ](../2_homework/homework-v2_20_nav2_navigate_v1.md), [сценарий](../1_slides/lecture-v2_speach_20_nav2_navigate_v1.md).
 
 ### Тема 21. Мост к MoveIt2
 
@@ -640,7 +648,7 @@ ROS2 не устанавливается на хост. Хост использ�
   4. Интерфейс: `move_group` action server.
 - Фрагменты кода: `MoveGroupInterface` для позиции схвата (5-7 строк).
 - Источники: [MoveIt2 Documentation](https://moveit.picknik.ai/main/index.html).
-- Уровень 2: `2_knowledge/moveit2_bridge.md`, `2_practice/21_moveit2.md`, `1_demo/demo_21_moveit2.md`.
+- Уровень 2: `2_knowledge/moveit2_bridge.md`, `2_practice/practice-v2_21_moveit2_v1.md`, `1_demo/demo_21_moveit2.md`.
 - Уровень 3: `tiago_moveit_config/`, контроллеры `ros2_control`.
 - Смелые тесты (уровень 3, в симуляции):
   - «Цель вне рабочей области»:
@@ -656,6 +664,7 @@ ROS2 не устанавливается на хост. Хост использ�
     - Осторожно: не на реальном железе.
 - Типичные ошибки: цель вне рабочей области, self-collision, забыли запустить `move_group`.
 - ДЗ: манипуляция своей модели.
+- Расширенный комплект lecture-v2: [содержание](lecture-v2_content_21_moveit2_v1.md), [план](lecture-v2_plan_21_moveit2_v1.md), [слайды](../1_slides/lecture-v2_slides_21_moveit2_v1.md), [практика](../2_practice/practice-v2_21_moveit2_v1.md), [ДЗ](../2_homework/homework-v2_21_moveit2_v1.md), [сценарий](../1_slides/lecture-v2_speach_21_moveit2_v1.md).
 
 ### Тема 22. Восприятие и поведение: YOLO и LLM bridge
 
@@ -668,7 +677,7 @@ ROS2 не устанавливается на хост. Хост использ�
 - Фрагменты кода: фрагмент YOLO-узла (подписка на image, публикация detections); схема pipeline LLM bridge.
 - CLI-команды: `ros2 topic echo /detections`.
 - Источники: [vision_msgs](https://github.com/ros-perception/vision_msgs), [cv_bridge](https://github.com/ros-perception/vision_opencv), [Nav2 Behavior Trees](https://docs.nav2.org/behavior_trees/index.html), [MCP Specification](https://modelcontextprotocol.io/).
-- Уровень 2: `2_knowledge/yolo_bridge.md`, `llm_bridge.md`, `safety.md`, `2_practice/22_yolo_llm.md`, `1_demo/demo_22_yolo_perception.md`, `1_demo/demo_22_llm_bridge_safety.md`.
+- Уровень 2: `2_knowledge/yolo_bridge.md`, `llm_bridge.md`, `safety.md`, `2_practice/practice-v2_22_yolo_llm_v1.md`, `1_demo/demo_22_yolo_perception.md`, `1_demo/demo_22_llm_bridge_safety.md`.
 - Уровень 3: `tiago_yolo` и `tiago_llm_bridge` — планируются; камера уже публикует `/head_front_camera/rgb/image_raw`.
 - Смелые тесты (уровень 3, в симуляции):
   - «Заглушить камеру»:
@@ -678,6 +687,7 @@ ROS2 не устанавливается на хост. Хост использ�
     - Возврат в норму: перезапустить узел камеры.
 - Типичные ошибки: LLM генерирует непредусмотренную команду, нет валидации через policy layer, YOLO-модель не загружена.
 - ДЗ: perception/behavior своей модели.
+- Расширенный комплект lecture-v2: [содержание](lecture-v2_content_22_yolo_llm_v1.md), [план](lecture-v2_plan_22_yolo_llm_v1.md), [слайды](../1_slides/lecture-v2_slides_22_yolo_llm_v1.md), [практика](../2_practice/practice-v2_22_yolo_llm_v1.md), [ДЗ](../2_homework/homework-v2_22_yolo_llm_v1.md), [сценарий](../1_slides/lecture-v2_speach_22_yolo_llm_v1.md).
 
 ### Тема 23. Мини-проект: связать узлы в систему
 
@@ -688,7 +698,7 @@ ROS2 не устанавливается на хост. Хост использ�
   1. Мини-проект — publisher, subscriber, service, action, parameters, launch, tf2 в одном сценарии.
   2. Сценарий: робот публикует данные датчика, service-узел обрабатывает запрос, action-узел выполняет длительную задачу, launch запускает всё вместе.
   3. Проверка: `ros2 topic echo`, `ros2 service call`, `ros2 action send_goal`, `rqt_graph`.
-- Уровень 2: `2_practice/23_mini_project.md`, `2_code/mini_project/`.
+- Уровень 2: `2_practice/practice-v2_23_mini_project_v1.md`, `2_code/mini_project/`.
 - Уровень 3: сопоставить свой мини-проект с архитектурой TIAgo — где publisher, где service, где action, где launch.
 - Смелые тесты (уровень 3):
   - «Остановить один узел системы»:
@@ -698,6 +708,7 @@ ROS2 не устанавливается на хост. Хост использ�
     - Возврат в норму: перезапустить систему через launch.
 - Типичные ошибки: забыли `spin()` в одном из узлов, несовпадение имён topics, конфликт namespace.
 - ДЗ: собрать всю модель в систему перед зачётом 2.
+- Расширенный комплект lecture-v2: [содержание](lecture-v2_content_23_mini_project_v1.md), [план](lecture-v2_plan_23_mini_project_v1.md), [слайды](../1_slides/lecture-v2_slides_23_mini_project_v1.md), [практика](../2_practice/practice-v2_23_mini_project_v1.md), [ДЗ](../2_homework/homework-v2_23_mini_project_v1.md), [сценарий](../1_slides/lecture-v2_speach_23_mini_project_v1.md).
 
 ## Задания для зачётов
 
@@ -885,7 +896,7 @@ RobotCAD — верстак (workbench) FreeCAD для создания опис
 - Первые три темы фиксированы: Ubuntu, Docker/Dev Container, opencode.
 - Parameters и launch объединены в тему 14; Nav2 разделена на темы 19 и 20; MoveIt2 — одно занятие (21). Итого занятий 13-23 — одиннадцать.
 - Каждая тема делится на уровни 1, 2, 3 и ДЗ; ДЗ образует сквозную цепочку к собственной виртуальной модели робота.
-- Практики, ДЗ и демонстрации нумеруются по номеру занятия (`2_practice/NN_*.md`, `2_homework/hw_NN_*.md`, `1_demo/demo_NN_*`); знания (`2_knowledge/`) остаются тематическими.
+- Практики, ДЗ и демонстрации нумеруются по номеру занятия (`2_practice/practice-v2_NN_*.md`, `2_homework/homework-v2_NN_*.md`, `1_demo/demo_NN_*`); знания (`2_knowledge/`) остаются тематическими. Старые `NN_*`, `hw_NN_*` и `lecture_NN_*` — архив.
 - В занятиях, где применимо к TIAgo, уровень 3 дополнен смелыми тестами (цель, команды, ожидаемый результат, сбой и возврат в норму).
 - Три механизма связи (topic, service, action) собраны до зачёта 1; интерфейсы, конфигурация, симуляция, навигация, манипуляция и восприятие — до зачёта 2.
 - Добавлена тема собственных интерфейсов; мини-проект выделен в отдельное занятие.
@@ -904,5 +915,5 @@ RobotCAD — верстак (workbench) FreeCAD для создания опис
 3. Патч `.devcontainer/Dockerfile` (Gazebo, Nav2, `slam-toolbox`, MoveIt2, `ros2_control`, `cv-bridge` и др.) и проверка пересборкой — до этапа «Симуляция» (занятия 17-18); см. `ROADMAP.md`, раздел «TODO (отложенные задачи)».
 4. Реальный URL репозитория для `git clone` — вставить, когда репозиторий сформирован.
 
-Решено: нумерация по номерам занятий введена (`2_practice/NN_*.md`, `2_homework/hw_NN_*.md`, `1_demo/demo_NN_*`, `1_slides/lecture_NN_*`); инструкция `2_knowledge/home_setup.md` и `2_homework/hw_02_setup.md` созданы; зачётные материалы — `1_lecture/exam_01.md` (и `exam_02.md` на этапе 3); календарь и маршрут синхронизированы в `COURSE_ARCHITECTURE.md` и `README.md`.
+Решено: нумерация по номерам занятий введена (`2_practice/practice-v2_NN_*.md`, `2_homework/homework-v2_NN_*.md`, `1_demo/demo_NN_*`, `1_slides/lecture-v2_slides_NN_*`); инструкция `2_knowledge/home_setup.md` и `2_homework/homework-v2_02_container_git_v1.md` созданы; зачётные материалы — `1_lecture/exam_01.md` и `1_lecture/exam_02.md` (занятие 24, этап 2); календарь и маршрут синхронизированы в `COURSE_ARCHITECTURE.md` и `README.md`.
 

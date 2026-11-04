@@ -2,7 +2,7 @@
 
 URDF (Unified Robot Description Format) — формат описания геометрии, суставов и масс робота. Xacro — макро-язык, который делает URDF компактным и параметризуемым.
 
-> Связь с теорией: [`2_knowledge/urdf_xacro.md`](../../2_knowledge/urdf_xacro.md) — links, joints, Xacro-макросы.
+> Связь с теорией: [`2_knowledge/urdf_xacro.md`](../../../2_knowledge/urdf_xacro.md) — links, joints, Xacro-макросы.
 
 ---
 

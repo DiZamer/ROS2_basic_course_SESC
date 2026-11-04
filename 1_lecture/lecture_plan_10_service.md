@@ -124,7 +124,7 @@ Service в TIAgo — это команды с подтверждением:
 | `/controller_manager/list_controllers` | `controller_manager_msgs/srv/ListControllers` | Список контроллеров приводов |
 | `/controller_manager/switch_controller` | `controller_manager_msgs/srv/SwitchController` | Включить/выключить контроллеры |
 
-`/emergency_stop` поднимает приоритет в `twist_mux` до максимума (3) — робот не едет ни при каких обстоятельствах. Подробнее — [`3_Robot/TIAgo_humble/docs/safety.md`](../../3_Robot/TIAgo_humble/docs/safety.md).
+`/emergency_stop` поднимает приоритет в `twist_mux` до максимума (3) — робот не едет ни при каких обстоятельствах. Подробнее — [`3_Robot/TIAgo_humble/docs/safety.md`](../3_Robot/TIAgo_humble/docs/safety.md).
 
 > Примечание: имя `/reset_motors` из ранней спецификации в текущей сборке TIAgo отсутствует; реальный сброс приводов выполняется через `controller_manager` (`switch_controller`). В демонстрации используем подтверждённый `/emergency_stop`.
 
@@ -205,7 +205,7 @@ ros2 topic pub /cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.0}, angular: {z:
 
 Если контейнер TIAgo не запускается:
 
-- Показать таблицу services TIAgo и схему E-stop из [`3_Robot/TIAgo_humble/docs/safety.md`](../../3_Robot/TIAgo_humble/docs/safety.md) как текст.
+- Показать таблицу services TIAgo и схему E-stop из [`3_Robot/TIAgo_humble/docs/safety.md`](../3_Robot/TIAgo_humble/docs/safety.md) как текст.
 - Показать типовой вывод `ros2 service call /emergency_stop std_srvs/srv/Trigger "{}"` как пример.
 - Полностью выполнить практику уровня 2 и продемонстрировать `ros2 service call` на `add_two_ints`.
 - Выполнить тест 2 («несуществующий server») в контейнере уровня 2 — он не требует симуляции.
@@ -224,9 +224,9 @@ ros2 topic pub /cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.0}, angular: {z:
 - База знаний — [`../2_knowledge/services.md`](../2_knowledge/services.md).
 - Практика — [`../2_practice/10_service.md`](../2_practice/10_service.md).
 - Демонстрация — [`../1_demo/demo_10_services.md`](../1_demo/demo_10_services.md).
-- Слайды — [`../1_slides/lecture_10_service.md`](../1_slides/lecture_10_service.md).
+- Слайды — [`../1_slides/lecture-v2_slides_10_service_v1.md`](../1_slides/lecture-v2_slides_10_service_v1.md).
 - Домашнее задание — [`../2_homework/hw_10_service.md`](../2_homework/hw_10_service.md).
-- Архитектура TIAgo — [`3_Robot/TIAgo_humble/docs/safety.md`](../../3_Robot/TIAgo_humble/docs/safety.md) и [`3_Robot/TIAgo_humble/docs/tiago_architecture.md`](../../3_Robot/TIAgo_humble/docs/tiago_architecture.md).
+- Архитектура TIAgo — [`3_Robot/TIAgo_humble/docs/safety.md`](../3_Robot/TIAgo_humble/docs/safety.md) и [`3_Robot/TIAgo_humble/docs/tiago_architecture.md`](../3_Robot/TIAgo_humble/docs/tiago_architecture.md).
 - Предыдущее занятие 9 — [`lecture_plan_09_topic.md`](lecture_plan_09_topic.md).
 - Следующее занятие 11 «Action server и action client» — [`lectures_content.md`](lectures_content.md), тема 11.
 - Источники: [Understanding ROS 2 services](https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Services/Understanding-ROS2-Services.html), [Writing a simple service and client (Python)](https://docs.ros.org/en/jazzy/Tutorials/Beginner-Client-Libraries/Writing-A-Simple-Py-Service-And-Client.html), [About services](https://docs.ros.org/en/jazzy/Concepts/Basic/About-Services.html).

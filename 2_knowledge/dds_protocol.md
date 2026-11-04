@@ -178,3 +178,9 @@ ROS_DOMAIN_ID в симуляции TIAGo.
 - [Fast DDS documentation: Port calculation](https://fast-rtps.docs.eprosima.com/en/2.10.x/fastdds/transport/listening_locators.html)
 - [OMG DDS Standard](https://www.omg.org/spec/DDS/)
 - [REP-2000: DDS/RMW vendors per distro](https://www.ros.org/reps/rep-2000.html)
+
+## Далее рекомендуется
+
+- [`rmw.md`](rmw.md) — адаптер между ROS API и выбранной реализацией middleware.
+- [`discovery.md`](discovery.md) — как участники находят друг друга до обмена данными.
+- [`ros_architecture.md`](ros_architecture.md) — место DDS и RMW в общей архитектуре ROS 2.

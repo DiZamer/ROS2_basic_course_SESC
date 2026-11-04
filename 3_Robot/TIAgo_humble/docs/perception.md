@@ -2,7 +2,7 @@
 
 YOLO-узел подписывается на видеопоток с головной камеры TIAGo, прогоняет кадр через YOLOv8 и публикует найденные объекты в `/detections`.
 
-> Связь с теорией: [`2_knowledge/yolo_bridge.md`](../../2_knowledge/yolo_bridge.md) — YOLO как ROS2-узел, граница perception/control.
+> Связь с теорией: [`2_knowledge/yolo_bridge.md`](../../../2_knowledge/yolo_bridge.md) — YOLO как ROS2-узел, граница perception/control.
 >
 > **Статус:** в процессе реализации (пакет `tiago_yolo`).
 

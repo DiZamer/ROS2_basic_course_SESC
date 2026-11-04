@@ -10,14 +10,14 @@
 
 ## Соглашение об именах
 
-Имя файла: `hw_NN_<тема>.md`, где `NN` — номер занятия (двузначный, `01`–`30`).
+Текущее имя файла: `homework-v2_NN_<тема>_v1.md`, где `NN` — номер занятия (двузначный, `01`–`30`).
 
 Примеры:
 
-- `hw_09_topic.md` — ДЗ к занятию 9 «Topic, publisher, subscriber»;
-- `hw_17_urdf.md` — ДЗ к занятию 17 «Simulation-first: URDF/rviz2».
+- `homework-v2_09_topic_v1.md` — ДЗ к занятию 9 «Topic, publisher, subscriber»;
+- `homework-v2_17_urdf_rviz_v1.md` — ДЗ к занятию 17 «Simulation-first: URDF/rviz2».
 
-Знания (`2_knowledge/`) остаются тематическими, без номера. Нумеруются только практики (`2_practice/NN_*.md`), демонстрации (`1_demo/demo_NN_*.md`) и домашние задания (`2_homework/hw_NN_*.md`).
+Старые файлы `hw_NN_<тема>.md` для занятий 1–11 остаются архивом. Знания (`2_knowledge/`) остаются тематическими, без номера. Нумеруются только практики (`practice-v2_NN_*.md`), демонстрации (`demo_NN_*.md`) и домашние задания (`homework-v2_NN_*.md`).
 
 ## Правила домашних заданий
 
@@ -34,46 +34,47 @@
 
 | Занятие | Тема | Файл ДЗ | Что ДЗ добавляет в модель робота |
 | --- | --- | --- | --- |
-| 1 | Ubuntu и командная строка | `hw_01_ubuntu.md` | Подготовка окружения: терминал, навигация, SSH-ключи (основа, ещё не элемент модели) |
-| 2 | Контейнеризация и Git: Docker, Dev Container, версионирование | `hw_02_setup.md` | Рабочий devcontainer дома — среда, в которой дальше строится модель |
-| 3 | Агентная инженерия с opencode | `hw_03_opencode.md` | Инструмент-ускоритель для работы над моделью (первый запрос) |
-| 4 | Проект робота и URDF в RobotCAD | `hw_04_robotcad.md` | Первый набросок модели: платформа + колёса |
-| 5 | Датчики: виртуальные и реальные сенсоры | `hw_05_sensors.md` | Список сенсоров модели: данные и частота |
-| 6 | Что такое ROS2: архитектура, ROS Graph, middleware | `hw_06_ros_architecture.md` | Идея модели и перечень узлов с интерфейсами |
-| 7 | Workspace, package и сборка через `colcon` | `hw_07_workspace.md` | Workspace и первый пакет модели |
-| 8 | Node, Executor и callbacks | `hw_08_node.md` | Первый узел модели |
-| 9 | Topic, publisher, subscriber и message types | `hw_09_topic.md` | Обмен данными: publisher/subscriber модели |
-| 10 | Service и client | `hw_10_service.md` | Service-интерфейс модели |
-| 11 | Action server и action client | `hw_11_action.md` | Action-интерфейс модели |
+| 1 | Ubuntu и командная строка | [homework-v2_01](homework-v2_01_ubuntu_v1.md) | Подготовка окружения: терминал, навигация, SSH-ключи (основа, ещё не элемент модели) |
+| 2 | Контейнеризация и Git: Docker, Dev Container, версионирование | [homework-v2_02](homework-v2_02_container_git_v1.md) | Рабочий devcontainer дома — среда, в которой дальше строится модель |
+| 3 | Агентная инженерия с opencode | [homework-v2_03](homework-v2_03_opencode_v1.md) | Инструмент-ускоритель для работы над моделью (первый запрос) |
+| 4 | Проект робота и URDF в RobotCAD | [homework-v2_04](homework-v2_04_robotcad_v1.md) | Первый набросок модели: платформа + колёса |
+| 5 | Датчики: виртуальные и реальные сенсоры | [homework-v2_05](homework-v2_05_sensors_v1.md) | Список сенсоров модели: данные и частота |
+| 6 | Что такое ROS2: архитектура, ROS Graph, middleware | [homework-v2_06](homework-v2_06_ros_architecture_v1.md) | Идея модели и перечень узлов с интерфейсами |
+| 7 | Workspace, package и сборка через `colcon` | [homework-v2_07](homework-v2_07_workspace_v1.md) | Workspace и первый пакет модели |
+| 8 | Node, Executor и callbacks | [homework-v2_08](homework-v2_08_node_v1.md) | Первый узел модели |
+| 9 | Topic, publisher, subscriber и message types | [homework-v2_09](homework-v2_09_topic_v1.md) | Обмен данными: publisher/subscriber модели |
+| 10 | Service и client | [homework-v2_10](homework-v2_10_service_v1.md) | Service-интерфейс модели |
+| 11 | Action server и action client | [homework-v2_11](homework-v2_11_action_v1.md) | Action-интерфейс модели |
 | 12 | Зачёт 1 (этап 1) | — | Зачётных ДЗ нет: подготовка и сдача наработок |
-| 13 | Собственные интерфейсы: `.msg`, `.srv`, `.action` | `hw_13_interfaces.md` | Собственные `.msg`/`.srv`/`.action` модели |
-| 14 | Parameters и launch | `hw_14_parameters_launch.md` | Параметры и launch-файл модели |
-| 15 | tf2 и дерево координат | `hw_15_tf2.md` | tf-дерево модели |
-| 16 | QoS и Lifecycle | `hw_16_qos_lifecycle.md` | QoS-настройки сенсоров модели |
-| 17 | Simulation-first: URDF/Xacro и `rviz2` | `hw_17_urdf.md` | URDF/Xacro модели в `rviz2` |
-| 18 | Simulation-first: Gazebo/Ignition и `ros2_control` | `hw_18_gazebo_control.md` | Симуляция модели и управление приводами |
-| 19 | Мост к Nav2: карта, SLAM, локализация | `hw_19_nav2_slam.md` | Карта и SLAM для модели |
-| 20 | Мост к Nav2: costmaps, planner, controller | `hw_20_nav2_navigate.md` | Навигация Nav2 для модели |
-| 21 | Мост к MoveIt2 | `hw_21_moveit2.md` | Манипуляция модели через MoveIt2 |
-| 22 | Восприятие и поведение: YOLO и LLM bridge | `hw_22_yolo_llm.md` | Восприятие и поведение модели |
-| 23 | Мини-проект: связать узлы в систему | `hw_23_mini_project.md` | Сборка модели в единую систему |
-| 24 | Зачёт 2 (этап 2) | — | Зачётных ДЗ нет: демонстрация собственной модели |
-| 25 | MentorPi M1: архитектура ровера | `hw_25_mentorpi_architecture.md` | Схема связи ровера с ROS2-средой |
-| 26 | MentorPi M1: лидар, RGBD-камера, сбор данных | `hw_26_mentorpi_sensors.md` | Запись и разбор bag с данными ровера |
-| 27 | MentorPi M1: навигация на реальном ровере | `hw_27_mentorpi_navigation.md` | Карта своей комнаты и маршрут |
-| 28 | MaxArm: архитектура манипулятора | `hw_28_maxarm_architecture.md` | Описание интерфейсов управления MaxArm |
-| 29 | MaxArm: камера распознавания, работа с объектами | `hw_29_maxarm_vision.md` | Сценарий «распознать и переместить» |
-| 30 | Итоговое занятие: комплексная задача | `hw_30_final_project.md` | Итоговый отчёт и демонстрация |
+| 13 | Собственные интерфейсы: `.msg`, `.srv`, `.action` | [homework-v2_13](homework-v2_13_interfaces_v1.md) | Собственные `.msg`/`.srv`/`.action` модели |
+| 14 | Parameters и launch | [homework-v2_14](homework-v2_14_parameters_launch_v1.md) | Параметры и launch-файл модели |
+| 15 | tf2 и дерево координат | [homework-v2_15](homework-v2_15_tf2_v1.md) | tf-дерево модели |
+| 16 | QoS и Lifecycle | [homework-v2_16](homework-v2_16_qos_lifecycle_v1.md) | QoS-настройки сенсоров модели |
+| 17 | Simulation-first: URDF/Xacro и `rviz2` | [homework-v2_17](homework-v2_17_urdf_rviz_v1.md) | URDF/Xacro модели в `rviz2` |
+| 18 | Simulation-first: Gazebo/Ignition и `ros2_control` | [homework-v2_18](homework-v2_18_gazebo_control_v1.md) | Симуляция модели и управление приводами |
+| 19 | Мост к Nav2: карта, SLAM, локализация | [homework-v2_19](homework-v2_19_nav2_slam_v1.md) | Карта и SLAM для модели |
+| 20 | Мост к Nav2: costmaps, planner, controller | [homework-v2_20](homework-v2_20_nav2_navigate_v1.md) | Навигация Nav2 для модели |
+| 21 | Мост к MoveIt2 | [homework-v2_21](homework-v2_21_moveit2_v1.md) | Манипуляция модели через MoveIt2 |
+| 22 | Восприятие и поведение: YOLO и LLM bridge | [homework-v2_22](homework-v2_22_yolo_llm_v1.md) | Восприятие и поведение модели |
+| 23 | Мини-проект: связать узлы в систему | [homework-v2_23](homework-v2_23_mini_project_v1.md) | Сборка модели в единую систему |
+| 24 | Зачёт 2 (этап 2) | [exam_02](../1_lecture/exam_02.md) | Зачётных ДЗ нет: демонстрация собственной модели |
+| 25 | MentorPi M1: архитектура ровера | планируется: `homework-v2_25_mentorpi_architecture_v1.md` | Схема связи ровера с ROS2-средой |
+| 26 | MentorPi M1: лидар, RGBD-камера, сбор данных | планируется: `homework-v2_26_mentorpi_sensors_v1.md` | Запись и разбор bag с данными ровера |
+| 27 | MentorPi M1: навигация на реальном ровере | планируется: `homework-v2_27_mentorpi_navigation_v1.md` | Карта своей комнаты и маршрут |
+| 28 | MaxArm: архитектура манипулятора | планируется: `homework-v2_28_maxarm_architecture_v1.md` | Описание интерфейсов управления MaxArm |
+| 29 | MaxArm: камера распознавания, работа с объектами | планируется: `homework-v2_29_maxarm_vision_v1.md` | Сценарий «распознать и переместить» |
+| 30 | Итоговое занятие: комплексная задача | планируется: `homework-v2_30_final_project_v1.md` | Итоговый отчёт и демонстрация |
 
-Темы и порядок занятий — источник истины [`1_lecture/lectures_content.md`](../1_lecture/lectures_content.md). ДЗ занятий 25–30 — из предварительного плана этапа 3 (реальные роботы); имена файлов могут уточняться при подготовке `3_Robot/MentorPi_M1/` и `3_Robot/MaxArm/`.
+Темы и порядок занятий — источник истины [`1_lecture/lectures_content.md`](../1_lecture/lectures_content.md). Строки «планируется» — целевые имена будущих файлов, а не ссылки: материалов занятий 24–30 пока нет. ДЗ занятий 25–30 относятся к предварительному плану этапа 3; имена могут уточняться при подготовке `3_Robot/MentorPi_M1/` и `3_Robot/MaxArm/`.
 
 ## Расширенные комплекты lecture-v2
 
-Для занятий 1 и 3–5 подготовлены альтернативные расширенные комплекты. Они не заменяют базовые `hw_NN_*.md`; каждый вариант содержит своё содержание, план, слайды, практику и ДЗ.
+Для занятий 1–11 и 13–23 подготовлен текущий комплект `homework-v2_NN_<тема>_v1.md`. Файлы `hw_01_*.md`–`hw_11_*.md` сохранены как архив прежней версии. Новые комплекты должны следовать схеме `homework-v2_NN_<тема>_v1.md`, пока в документации не зафиксировано иное.
 
 | Занятие | Комплект lecture-v2 |
 | --- | --- |
 | 1 · Ubuntu и командная строка | [Домашняя работа](homework-v2_01_ubuntu_v1.md) |
+| 2 · Контейнеризация и Git | [Домашняя работа](homework-v2_02_container_git_v1.md) |
 | 3 · Агентная инженерия с OpenCode | [Домашняя работа](homework-v2_03_opencode_v1.md) |
 | 4 · RobotCAD | [Домашняя работа](homework-v2_04_robotcad_v1.md) |
 | 5 · Сенсоры | [Домашняя работа](homework-v2_05_sensors_v1.md) |
@@ -83,12 +84,17 @@
 | 9 · Topic и сообщения | [Домашняя работа](homework-v2_09_topic_v1.md) |
 | 10 · Service | [Домашняя работа](homework-v2_10_service_v1.md) |
 | 11 · Action | [Домашняя работа](homework-v2_11_action_v1.md) |
-| 6 · Архитектура ROS 2 | [Домашняя работа](homework-v2_06_ros_architecture_v1.md) |
-| 7 · Workspace и package | [Домашняя работа](homework-v2_07_workspace_v1.md) |
-| 8 · Node и callbacks | [Домашняя работа](homework-v2_08_node_v1.md) |
-| 9 · Topic и сообщения | [Домашняя работа](homework-v2_09_topic_v1.md) |
-| 10 · Service | [Домашняя работа](homework-v2_10_service_v1.md) |
-| 11 · Action | [Домашняя работа](homework-v2_11_action_v1.md) |
+| 13 · Собственные интерфейсы | [Домашняя работа](homework-v2_13_interfaces_v1.md) |
+| 14 · Parameters и launch | [Домашняя работа](homework-v2_14_parameters_launch_v1.md) |
+| 15 · tf2 | [Домашняя работа](homework-v2_15_tf2_v1.md) |
+| 16 · QoS и Lifecycle | [Домашняя работа](homework-v2_16_qos_lifecycle_v1.md) |
+| 17 · URDF/Xacro и rviz2 | [Домашняя работа](homework-v2_17_urdf_rviz_v1.md) |
+| 18 · Gazebo и ros2_control | [Домашняя работа](homework-v2_18_gazebo_control_v1.md) |
+| 19 · Карта и SLAM | [Домашняя работа](homework-v2_19_nav2_slam_v1.md) |
+| 20 · Nav2 и навигация | [Домашняя работа](homework-v2_20_nav2_navigate_v1.md) |
+| 21 · MoveIt2 | [Домашняя работа](homework-v2_21_moveit2_v1.md) |
+| 22 · YOLO и LLM bridge | [Домашняя работа](homework-v2_22_yolo_llm_v1.md) |
+| 23 · Мини-проект | [Домашняя работа](homework-v2_23_mini_project_v1.md) |
 
 ## Ссылки
 

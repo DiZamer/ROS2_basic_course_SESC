@@ -151,3 +151,9 @@ TIAGo использует такой же workspace: `ros2_ws/` с `src/`, `bui
 
 - [Creating a workspace](https://docs.ros.org/en/jazzy/Tutorials/Beginner-Client-Libraries/Creating-A-Workspace/Creating-A-Workspace.html)
 - [ROS2 Jazzy Installation](https://docs.ros.org/en/jazzy/Installation.html)
+
+## Далее рекомендуется
+
+- [`packages.md`](packages.md) — устройство пакета внутри `src`.
+- [`colcon.md`](colcon.md) — сборка workspace и overlay.
+- [`nodes.md`](nodes.md) — первый запускаемый компонент.

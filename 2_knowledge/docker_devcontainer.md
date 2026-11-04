@@ -123,3 +123,9 @@ RUN echo "source /opt/ros/jazzy/setup.bash" >> ~/.bashrc
 - [Docker volumes](https://docs.docker.com/storage/volumes/) — тома и хранение данных.
 - [Developing inside a Container](https://code.visualstudio.com/docs/devcontainers/containers) — Dev Containers в VS Code.
 - [Dev Container spec](https://containers.dev/) — спецификация `devcontainer.json`.
+
+## Далее рекомендуется
+
+- [`git.md`](git.md) — история проекта и правила `.gitignore`.
+- [`workspace.md`](workspace.md) — где хранить исходники внутри подключённой папки.
+- [`home_setup.md`](home_setup.md) — воспроизведение окружения дома.

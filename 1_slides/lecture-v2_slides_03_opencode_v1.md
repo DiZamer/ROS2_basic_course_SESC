@@ -1,6 +1,7 @@
 ---
 marp: true
-theme: default
+theme: course
+class: legacy
 paginate: true
 size: 16:9
 title: "Занятие 3: агентная инженерия с OpenCode — lecture-v2"
@@ -8,15 +9,6 @@ description: "Запрос, контекст, инструменты и пров
 footer: 'ROS2 • Занятие 3 • lecture-v2 • лекция 40 мин из 120'
 ---
 
-<style>
-section { font-family: Inter, "Segoe UI", Arial, sans-serif; color:#172033; padding:46px 60px; border-top:7px solid #1d4ed8; font-size:23px; }
-h1,h2,h3{color:#1e40af}h1{font-size:47px}h2{font-size:34px}h3{font-size:22px;margin:0 0 8px}
-strong{color:#1d4ed8}code{color:#173b7a;background:#edf3ff;padding:2px 6px;border-radius:4px}pre{font-size:18px;line-height:1.3}
-.lead{display:flex;flex-direction:column;justify-content:center;background:linear-gradient(135deg,#eff6ff,#fff 70%)}
-.tag{display:inline-block;background:#dbeafe;color:#1e3a8a;padding:6px 13px;border-radius:18px;font-size:15px;margin:4px}
-.row{display:flex;align-items:center;justify-content:center;gap:12px;margin:22px 0}.box{flex:1;border:2px solid #60a5fa;background:#f8fbff;border-radius:11px;padding:15px;text-align:center;font-weight:700}.arrow{color:#2563eb;font-size:26px;font-weight:800}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:18px 0}.card{border:1px solid #bfdbfe;background:#f8fbff;border-radius:11px;padding:14px 18px}.muted{color:#5b6b82;font-size:17px}.call{border-left:6px solid #16a34a;background:#f0fdf4;padding:12px 16px;margin-top:13px}.warn{border-left:6px solid #dc2626;background:#fef2f2;padding:12px 16px;margin-top:13px}.small{font-size:17px}section::after{color:#94a3b8}
-</style>
 
 <!-- _class: lead -->
 <!-- _paginate: false -->
@@ -43,7 +35,7 @@ strong{color:#1d4ed8}code{color:#173b7a;background:#edf3ff;padding:2px 6px;borde
 
 Агент похож на стажёра: быстро читает материалы и выполняет поручение.
 
-<div class="grid"><div class="card"><h3>Что помогает</h3>`AGENTS.md` объясняет правила проекта; точный запрос задаёт ожидаемый результат.</div><div class="card"><h3>Что остаётся студенту</h3>Проверить факты, команды и изменения по источникам.</div></div>
+<div class="grid"><div class="card"><h3>Что помогает</h3><code>AGENTS.md</code> объясняет правила проекта; точный запрос задаёт ожидаемый результат.</div><div class="card"><h3>Что остаётся студенту</h3>Проверить факты, команды и изменения по источникам.</div></div>
 
 Аналогия ограничена: модель не понимает мир как человек и может уверенно ошибаться.
 
@@ -106,7 +98,7 @@ opencode --help
 
 ## Ответ агента — гипотеза, пока не найден источник
 
-<div class="grid"><div class="card"><h3>Ответ</h3>«Пакет tiago_description содержит описание геометрии робота».</div><div class="card"><h3>Проверка</h3>Открой README и дерево `tiago_description`; найди соответствующее описание.</div></div>
+<div class="grid"><div class="card"><h3>Ответ</h3>«Пакет tiago_description содержит описание геометрии робота».</div><div class="card"><h3>Проверка</h3>Открой README и дерево <code>tiago_description</code>; найди соответствующее описание.</div></div>
 
 Попроси путь к файлу и сверь утверждение вручную.
 
@@ -114,7 +106,7 @@ opencode --help
 
 ## Не отправляй секреты в prompt
 
-<div class="grid"><div class="card"><h3>Не вставлять</h3>Приватные SSH-ключи, пароли, токены, `.env`.</div><div class="card"><h3>Можно использовать</h3>Обезличенную конфигурацию или тестовый пример без доступа к реальным системам.</div></div>
+<div class="grid"><div class="card"><h3>Не вставлять</h3>Приватные SSH-ключи, пароли, токены, <code>.env</code>.</div><div class="card"><h3>Можно использовать</h3>Обезличенную конфигурацию или тестовый пример без доступа к реальным системам.</div></div>
 
 <div class="warn">Запрос «не меняй файлы» полезен, но проверь permissions и работай в безопасной папке.</div>
 

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="180 20 820 480" role="img" aria-labelledby="title desc">
+  <title id="title">Transform между parent и child</title>
+  <desc id="desc">Системы координат parent и child, сдвиг и поворот.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1d4ed8"/>
+    </marker>
+    <style>
+      .frame { fill: none; stroke-width: 4; }
+      .axis-x { stroke: #dc2626; stroke-width: 4; marker-end: url(#arrow-red); }
+      .axis-y { stroke: #16a34a; stroke-width: 4; marker-end: url(#arrow-green); }
+      .label { font-family: Inter, Arial, sans-serif; fill: #172033; font-size: 32px; font-weight: 700; }
+      .small { font-family: Inter, Arial, sans-serif; fill: #5b6b82; font-size: 22px; }
+      .transform { stroke: #1d4ed8; stroke-width: 4; stroke-dasharray: 10 8; marker-end: url(#arrow); }
+      .transform-label { font-family: Inter, Arial, sans-serif; fill: #1d4ed8; font-size: 22px; font-weight: 700; }
+    </style>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+  </defs>
+
+  <rect x="180" y="20" width="820" height="480" rx="18" fill="#ffffff" stroke="#dbeafe" stroke-width="2"/>
+
+  <g transform="translate(240 300)">
+    <line class="axis-x" x1="0" y1="0" x2="120" y2="0"/>
+    <line class="axis-y" x1="0" y1="0" x2="0" y2="-100"/>
+    <circle cx="0" cy="0" r="7" fill="#172033"/>
+    <text class="label" x="-20" y="42">parent</text>
+    <text class="small" x="125" y="6">x</text>
+    <text class="small" x="6" y="-110">y</text>
+  </g>
+
+  <g transform="translate(820 230)">
+    <line class="axis-x" x1="0" y1="0" x2="120" y2="0"/>
+    <line class="axis-y" x1="0" y1="0" x2="0" y2="-100"/>
+    <circle cx="0" cy="0" r="7" fill="#172033"/>
+    <text class="label" x="-20" y="42">child</text>
+    <text class="small" x="125" y="6">x</text>
+    <text class="small" x="6" y="-110">y</text>
+  </g>
+
+  <line class="transform" x1="320" y1="250" x2="770" y2="210"/>
+  <text class="transform-label" x="420" y="190">x, y, z + roll, pitch, yaw</text>
+
+</svg>

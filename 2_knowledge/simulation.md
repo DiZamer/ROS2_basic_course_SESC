@@ -71,7 +71,7 @@ ros2 launch tiago_gazebo tiago_gazebo.launch.py is_public_sim:=True
 ### Пример в реальном роботе
 
 TIAGo симулируется в Gazebo Classic 11 с 80+ моделями PAL Robotics, кастомными плагинами и двумя режимами симуляции (public/private).
-В [`3_Robot/TIAgo_humble/docs/simulation.md`](../../3_Robot/TIAgo_humble/docs/simulation.md) описана конфигурация Gazebo,
+В [`3_Robot/TIAgo_humble/docs/simulation.md`](../3_Robot/TIAgo_humble/docs/simulation.md) описана конфигурация Gazebo,
 спавн робота, миры (pal_office, pal_kitchen) и GUI через noVNC.
 
 ## Связанные темы
@@ -85,3 +85,9 @@ TIAGo симулируется в Gazebo Classic 11 с 80+ моделями PAL 
 
 - [Gazebo Documentation](https://gazebosim.org/docs)
 - [Using Gazebo with ROS2](https://docs.ros.org/en/jazzy/Tutorials/Advanced/Simulators/Gazebo/Gazebo.html)
+
+## Далее рекомендуется
+
+- [`urdf_xacro.md`](urdf_xacro.md) — модель, которую загружает симулятор.
+- [`ros2_control.md`](ros2_control.md) — контроллеры и аппаратные интерфейсы.
+- [`sensors.md`](sensors.md) — виртуальные сенсоры и их данные.

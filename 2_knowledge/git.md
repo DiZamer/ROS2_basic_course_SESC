@@ -150,3 +150,9 @@ id_ed25519
 - [gitignore](https://git-scm.com/docs/gitignore) — правила исключения файлов.
 - [GitHub Docs](https://docs.github.com/) — работа с удалёнными репозиториями и PR.
 - [Removing sensitive data from a repository](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository) — что делать, если секрет уже попал в историю.
+
+## Далее рекомендуется
+
+- [`docker_devcontainer.md`](docker_devcontainer.md) — воспроизводимая среда проекта.
+- [`workspace.md`](workspace.md) — какие каталоги хранить в репозитории.
+- [`home_setup.md`](home_setup.md) — настройка личного окружения и первого коммита.

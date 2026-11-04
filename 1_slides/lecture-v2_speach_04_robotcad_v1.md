@@ -1,6 +1,6 @@
 # Сценарий выступления к занятию 4 — проект робота и RobotCAD
 
-> Презентация: [`lecture-v2_slides_04_robotcad_v1.md`](lecture-v2_slides_04_robotcad_v1.md). Уровень 1 — лекция 40 минут. Текст каждого слайда — ориентировочно около 300 слов. Печатный формат: A4, Arial 10 pt.
+> Презентация: [`lecture-v2_slides_04_robotcad_v1.md`](lecture-v2_slides_04_robotcad_v1.md). Уровень 1 — лекция 40 минут. Этот сценарий создан по прежнему ориентиру около 300 слов на слайд; действующий объём указан в [`CONTENT_TEMPLATES.md`](../CONTENT_TEMPLATES.md). Печатный формат: A4, Arial 10 pt.
 
 ## Слайд 1 — Проект робота и RobotCAD
 

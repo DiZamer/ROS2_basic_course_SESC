@@ -265,7 +265,7 @@ ros2 action send_goal /fibonacci example_interfaces/action/Fibonacci "{order: 10
 
 ## Где это в роботе
 
-В TIAgo action — ядро навигации и манипуляции. Пример — `/navigate_to_pose` (`nav2_msgs/action/NavigateToPose`): goal — точка на карте, feedback — оставшееся расстояние, отмена — остановка робота. Разбор — в кейсе уровня 3 занятия 11 и [`3_Robot/TIAgo_humble/docs/navigation.md`](../../3_Robot/TIAgo_humble/docs/navigation.md).
+В TIAgo action — ядро навигации и манипуляции. Пример — `/navigate_to_pose` (`nav2_msgs/action/NavigateToPose`): goal — точка на карте, feedback — оставшееся расстояние, отмена — остановка робота. Разбор — в кейсе уровня 3 занятия 11 и [`3_Robot/TIAgo_humble/docs/navigation.md`](../3_Robot/TIAgo_humble/docs/navigation.md).
 
 ## Ссылки
 

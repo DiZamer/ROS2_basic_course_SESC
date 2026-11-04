@@ -232,7 +232,7 @@ ros2 launch tiago_gazebo tiago_gazebo.launch.py is_public_sim:=True navigation:=
 ### Пример в реальном роботе
 
 Для multi-robot сценариев с TIAGo каждый робот запускается с уникальным ROS_DOMAIN_ID.
-В [`3_Robot/TIAgo_humble/docs/rmw_dds.md`](../../3_Robot/TIAgo_humble/docs/rmw_dds.md) показан пример с двумя экземплярами
+В [`3_Robot/TIAgo_humble/docs/rmw_dds.md`](../3_Robot/TIAgo_humble/docs/rmw_dds.md) показан пример с двумя экземплярами
 симуляции TIAGo, изолированными через домены 56 и 57.
 
 ## Связанные темы
@@ -249,3 +249,9 @@ ros2 launch tiago_gazebo tiago_gazebo.launch.py is_public_sim:=True navigation:=
 - [Fast DDS Discovery Server tutorial (ROS2 Jazzy)](https://docs.ros.org/en/jazzy/Tutorials/Advanced/Discovery-Server/Discovery-Server.html)
 - [Fast DDS Port documentation](https://fast-rtps.docs.eprosima.com/en/2.10.x/fastdds/transport/listening_locators.html)
 - [ROS2 multi-robot book (OSRF)](https://osrf.github.io/ros2multirobotbook/)
+
+## Далее рекомендуется
+
+- [`discovery.md`](discovery.md) — как участники находят друг друга.
+- [`rmw.md`](rmw.md) — выбор middleware для групп роботов.
+- [`dds_protocol.md`](dds_protocol.md) — транспорт и сетевые ограничения.

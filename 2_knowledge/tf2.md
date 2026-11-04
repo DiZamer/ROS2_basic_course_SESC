@@ -157,7 +157,7 @@ ros2 topic echo /tf
 ## Привязка к трем уровням
 
 - **Уровень 1 (лекция)**: преподаватель показывает схему дерева `map → odom → base_link → ...`, запускает `view_frames`, объясняет почему навигация невозможна без tf2.
-- **Уровень 2 (самостоятельно)**: эта статья + [практика 07](../2_practice/07_tf2.md) — static transform broadcaster + listener.
+- **Уровень 2 (самостоятельно)**: эта статья + [практика 07](../2_practice/_legacy/07_tf2.md) — static transform broadcaster + listener.
 - **Уровень 3 (робот TIAGo)**: tf2-дерево из 20+ frames: `map → odom → base_footprint → base_link → chassis_link → lidar_link, camera_link, left_wheel_link, right_wheel_link, arm_1_link ... arm_7_link, gripper_link`.
 
 ## Типичные ошибки
@@ -174,7 +174,7 @@ ros2 topic echo /tf
 
 TF-дерево TIAGo включает ~25 фреймов: `map → odom → base_footprint → base_link → arm_1_link → ... → arm_7_link → gripper_link`,
 а также `base_laser_link`, `camera_link`, `torso_lift_link`.
-В [`3_Robot/TIAgo_humble/docs/tf_frames.md`](../../3_Robot/TIAgo_humble/docs/tf_frames.md) показано полное дерево TF
+В [`3_Robot/TIAgo_humble/docs/tf_frames.md`](../3_Robot/TIAgo_humble/docs/tf_frames.md) показано полное дерево TF
 с командами `view_frames` и `tf2_echo`.
 
 ## Связанные темы
@@ -188,3 +188,9 @@ TF-дерево TIAGo включает ~25 фреймов: `map → odom → bas
 - [tf2 Introduction](https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Tf2/Tf2-Main.html)
 - [Writing a tf2 static broadcaster (Python)](https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Tf2/Writing-A-Tf2-Static-Broadcaster-Py.html)
 - [Writing a tf2 listener (Python)](https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Tf2/Writing-A-Tf2-Listener-Py.html)
+
+## Далее рекомендуется
+
+- [`urdf_xacro.md`](urdf_xacro.md) — источник статических transforms звеньев.
+- [`nav2_bridge.md`](nav2_bridge.md) — `map → odom → base_link` в навигации.
+- [`sensors.md`](sensors.md) — frame сенсора и привязка измерений.

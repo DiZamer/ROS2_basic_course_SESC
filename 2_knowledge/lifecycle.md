@@ -140,7 +140,7 @@ ros2 lifecycle set /managed_node shutdown
 
 Все узлы Nav2 в TIAGo — lifecycle nodes: `planner_server`, `controller_server`, `bt_navigator`, `amcl`.
 Ими управляет `lifecycle_manager`, который активирует их в строгом порядке.
-В [`3_Robot/TIAgo_humble/docs/lifecycle_nodes.md`](../../3_Robot/TIAgo_humble/docs/lifecycle_nodes.md) показана цепочка активации
+В [`3_Robot/TIAgo_humble/docs/lifecycle_nodes.md`](../3_Robot/TIAgo_humble/docs/lifecycle_nodes.md) показана цепочка активации
 и bond (heartbeat) для контроля жизни узлов.
 
 ## Связанные темы
@@ -153,3 +153,9 @@ ros2 lifecycle set /managed_node shutdown
 
 - [Managed nodes (lifecycle)](https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Managing-Nodes/Managed-Nodes.html)
 - [About managed nodes](https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Managed-Nodes.html)
+
+## Далее рекомендуется
+
+- [`qos.md`](qos.md) — настройки доставки для управляемого узла.
+- [`nodes.md`](nodes.md) — базовый жизненный цикл обычного node.
+- [`ros2_control.md`](ros2_control.md) — управление приводами и состояния контроллеров.

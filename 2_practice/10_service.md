@@ -218,7 +218,7 @@ ros2 service find example_interfaces/srv/AddTwoInts
 
 ## Где это в роботе
 
-В TIAgo service используется для команд с подтверждением. Пример — аварийная остановка: `ros2 service call /emergency_stop std_srvs/srv/Trigger "{}"` останавливает робота. Разбор — в кейсе уровня 3 занятия 10 и [`3_Robot/TIAgo_humble/docs/safety.md`](../../3_Robot/TIAgo_humble/docs/safety.md).
+В TIAgo service используется для команд с подтверждением. Пример — аварийная остановка: `ros2 service call /emergency_stop std_srvs/srv/Trigger "{}"` останавливает робота. Разбор — в кейсе уровня 3 занятия 10 и [`3_Robot/TIAgo_humble/docs/safety.md`](../3_Robot/TIAgo_humble/docs/safety.md).
 
 ## Ссылки
 
