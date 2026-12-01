@@ -25,7 +25,7 @@ freecad
 ### Ubuntu X11 + NVIDIA dGPU (преподаватель)
 
 ```bash
-./scripts/devcontainer-mode.sh teacher
+bash scripts/devcontainer-mode.sh teacher
 # Rebuild Container
 freecad
 ```

@@ -240,10 +240,10 @@ Gazebo и RViz появятся в браузере на странице noVNC.
 Профили лежат в `.devcontainer/profiles/` и переключаются скриптом из корня проекта:
 
 ```bash
-./scripts/devcontainer-mode.sh students   # ученики, VNC
-./scripts/devcontainer-mode.sh teacher    # Ubuntu X11 + NVIDIA dGPU
-./scripts/devcontainer-mode.sh windows    # Windows + VcXsrv
-./scripts/devcontainer-mode.sh status
+bash scripts/devcontainer-mode.sh students   # ученики, VNC
+bash scripts/devcontainer-mode.sh teacher    # Ubuntu X11 + NVIDIA dGPU
+bash scripts/devcontainer-mode.sh windows    # Windows + VcXsrv
+bash scripts/devcontainer-mode.sh status
 ```
 
 После переключения выполните **Dev Containers: Rebuild Container**.
@@ -401,7 +401,7 @@ docker ps                       # на хосте: проброшены 6080-608
 #### Ubuntu + NVIDIA dGPU
 
 ```bash
-./scripts/devcontainer-mode.sh teacher
+bash scripts/devcontainer-mode.sh teacher
 # В VS Code: Dev Containers: Rebuild Container
 ```
 
@@ -425,7 +425,7 @@ ros2 launch tiago_gazebo tiago_gazebo.launch.py is_public_sim:=True
 Возврат к режиму учеников:
 
 ```bash
-./scripts/devcontainer-mode.sh students
+bash scripts/devcontainer-mode.sh students
 # Rebuild Container
 ```
 

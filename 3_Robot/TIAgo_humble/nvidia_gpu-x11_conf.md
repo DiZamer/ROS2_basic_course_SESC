@@ -5,7 +5,7 @@
 По умолчанию активен **VNC-профиль для учеников**. Режим NVIDIA включается скриптом:
 
 ```bash
-./scripts/devcontainer-mode.sh teacher
+bash scripts/devcontainer-mode.sh teacher
 ```
 
 Затем в VS Code: **Dev Containers: Rebuild Container**.
@@ -13,7 +13,7 @@
 Вернуться к ученикам:
 
 ```bash
-./scripts/devcontainer-mode.sh students
+bash scripts/devcontainer-mode.sh students
 # Rebuild Container
 ```
 
@@ -144,7 +144,7 @@ glxinfo -B
 Если `Mesa Intel`:
 
 - приложение не подхватило PRIME offload;
-- проверьте, что профиль активен: `./scripts/devcontainer-mode.sh status`.
+- проверьте, что профиль активен: `bash scripts/devcontainer-mode.sh status`.
 
 ### 4. Проверка GUI
 
@@ -182,4 +182,4 @@ nvidia-smi
 
 - [`README.md`](README.md) — запуск TIAGo.
 - [`../../start_options_and_GUI.md`](../../start_options_and_GUI.md) — все режимы GUI.
-- [`../../scripts/devcontainer-mode.sh`](../../scripts/devcontainer-mode.sh) — переключение профилей.
+- [`../.bash scripts/devcontainer-mode.sh`](../.bash scripts/devcontainer-mode.sh) — переключение профилей.

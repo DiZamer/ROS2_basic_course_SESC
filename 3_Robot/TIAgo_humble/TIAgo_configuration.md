@@ -920,7 +920,7 @@ config = get_pal_configuration(
 Работает на всех ОС без установки X11-сервера.
 
 ```bash
-./scripts/devcontainer-mode.sh students
+bash scripts/devcontainer-mode.sh students
 # Rebuild Container
 
 # В контейнере:
@@ -935,7 +935,7 @@ ros2 launch tiago_gazebo tiago_gazebo.launch.py is_public_sim:=True
 ### Режим преподавателя: Ubuntu X11 + NVIDIA
 
 ```bash
-./scripts/devcontainer-mode.sh teacher
+bash scripts/devcontainer-mode.sh teacher
 # Rebuild Container
 
 glxinfo -B | grep -E 'OpenGL vendor|OpenGL renderer'

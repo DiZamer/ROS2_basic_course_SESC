@@ -227,6 +227,35 @@ Acquire::Retries "5";
 
 ---
 
+## 2026-12-01 — WSL: Xvfb/x11vnc не стартуют, Permission denied у скриптов
+
+**Симптомы.**
+```
+_XSERVTransmkdir: ERROR: euid != 0, directory /tmp/.X11-unix will not be created
+Failed to connect to localhost:5900: [Errno 111] Connection refused
+rviz2: could not connect to display :99
+```
+и `Permission denied` при `./scripts/devcontainer-mode.sh`.
+
+**Причина.**
+- В WSL/контейнере отсутствовал `/tmp/.X11-unix`; Xvfb не может создать его от пользователя `ubuntu`.
+- `start_gui.sh` запускал websockify сразу после x11vnc, не дожидаясь открытия порта 5900.
+- ZIP-архив и WSL `/mnt/c` теряют execute-бит у `scripts/*.sh`.
+
+**Исправление.**
+- `start_gui.sh` создаёт `/tmp/.X11-unix` с правами 1777.
+- Добавлены ожидания готовности Xvfb (`xdpyinfo`) и портов x11vnc/noVNC (`netstat`).
+- Логи: `/tmp/xvfb-99.log`, `/tmp/x11vnc-99.log`, `/tmp/websockify-99.log`.
+- В оба Dockerfile добавлено создание `/tmp/.X11-unix` от root.
+- Документация переведена на `bash scripts/...`; добавлен раздел про Permission denied.
+- `gui_check.sh` проверяет X11-сокет, порт 5900 и noVNC.
+
+**Проверено.** В контейнере удалён `/tmp/.X11-unix`; `start_gui.sh` создал каталог, поднял Xvfb/x11vnc/noVNC; `gui_check.sh` прошёл; повторный запуск не создаёт дубли.
+
+**Статус.** Требует **Rebuild Container** и обновления рабочей копии.
+
+---
+
 ## Дальнейшие шаги
 
 1. **Rebuild Container** — применить `ros-humble-moveit-ros-perception` из Dockerfile.

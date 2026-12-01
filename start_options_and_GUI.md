@@ -19,11 +19,11 @@ VS Code Dev Containers читает **только** `.devcontainer/devcontainer
 Активный конфиг переключается скриптом:
 
 ```bash
-./scripts/devcontainer-mode.sh students   # версия для учеников
-./scripts/devcontainer-mode.sh teacher    # Ubuntu X11 + NVIDIA dGPU
-./scripts/devcontainer-mode.sh windows    # Windows + VcXsrv
-./scripts/devcontainer-mode.sh status     # текущий режим
-./scripts/devcontainer-mode.sh check      # проверка, что активен students
+bash scripts/devcontainer-mode.sh students   # версия для учеников
+bash scripts/devcontainer-mode.sh teacher    # Ubuntu X11 + NVIDIA dGPU
+bash scripts/devcontainer-mode.sh windows    # Windows + VcXsrv
+bash scripts/devcontainer-mode.sh status     # текущий режим
+bash scripts/devcontainer-mode.sh check      # проверка, что активен students
 ```
 
 После переключения выполните **Dev Containers: Rebuild Container**.
@@ -36,14 +36,14 @@ VS Code Dev Containers читает **только** `.devcontainer/devcontainer
 Перед `git push` выполните:
 
 ```bash
-./scripts/devcontainer-mode.sh students
+bash scripts/devcontainer-mode.sh students
 git status
 ```
 
 Для защиты от случайного push установите хук один раз:
 
 ```bash
-./scripts/install-git-hooks.sh
+bash scripts/install-git-hooks.sh
 ```
 
 ---
@@ -123,7 +123,7 @@ docker run --rm --gpus all nvidia/cuda:12.8.0-runtime-ubuntu22.04 nvidia-smi
 ### Включение
 
 ```bash
-./scripts/devcontainer-mode.sh teacher
+bash scripts/devcontainer-mode.sh teacher
 ```
 
 Затем в VS Code: **Dev Containers: Rebuild Container**.
@@ -181,7 +181,7 @@ nvidia-smi
 ### Возврат к режиму учеников
 
 ```bash
-./scripts/devcontainer-mode.sh students
+bash scripts/devcontainer-mode.sh students
 ```
 
 И снова **Rebuild Container**.
@@ -257,7 +257,7 @@ rviz2
 TIAgo использует ту же схему профилей в `3_Robot/TIAgo_humble/.devcontainer/profiles/`:
 
 ```bash
-./scripts/devcontainer-mode.sh teacher
+bash scripts/devcontainer-mode.sh teacher
 # Rebuild Container из папки TIAgo_humble
 ```
 
@@ -275,7 +275,7 @@ start_gui.sh
 DISPLAY=:99 freecad
 
 # Ubuntu X11 + NVIDIA
-./scripts/devcontainer-mode.sh teacher
+bash scripts/devcontainer-mode.sh teacher
 # Rebuild Container
 freecad
 
@@ -319,12 +319,60 @@ xdpyinfo | head -n 3
 xwininfo -root -tree | head
 ```
 
+### Если `start_gui.sh` не запускается
+
+Сначала проверьте, что скрипт вообще исполняется:
+
+```bash
+bash start_gui.sh
+```
+
+Если `./scripts/devcontainer-mode.sh` выдаёт `Permission denied`, это потеря execute-бита (ZIP-архив или WSL `/mnt/c`). Запускайте через `bash`:
+
+```bash
+bash scripts/devcontainer-mode.sh status
+bash scripts/devcontainer-mode.sh students
+```
+
+`start_gui.sh` теперь сам создаёт `/tmp/.X11-unix` и ждёт готовности Xvfb, x11vnc и noVNC. Логи:
+
+```bash
+tail -n 50 /tmp/xvfb-99.log
+tail -n 50 /tmp/x11vnc-99.log
+tail -n 50 /tmp/websockify-99.log
+```
+
+Если в логе Xvfb:
+
+```text
+_XSERVTransmkdir: ERROR: euid != 0
+```
+
+значит контейнер собран со старым `start_gui.sh` или каталог не создался. Пересоберите контейнер; вручную:
+
+```bash
+mkdir -p /tmp/.X11-unix && chmod 1777 /tmp/.X11-unix
+```
+
+Если в логе websockify:
+
+```text
+Failed to connect to localhost:5900: Connection refused
+```
+
+x11vnc не поднялся. Смотрите `/tmp/x11vnc-99.log`; новый `start_gui.sh` не запускает websockify, пока порт 5900 не откроется.
+
 ### Типичные ошибки
 
 | Ошибка | Причина | Исправление |
 | --- | --- | --- |
 | `cannot open display :N` | Нет доступа к X-серверу | `xhost +local:` на хосте, проверить `echo $DISPLAY` |
 | `cannot open display host.docker.internal:0` | VcXsrv не запущен / access control | Запустить XLaunch, включить `Disable access control` |
+| `Permission denied` при `./scripts/...` | Нет execute-бита (ZIP, WSL `/mnt/c`) | `bash scripts/devcontainer-mode.sh ...` |
+| `_XSERVTransmkdir: euid != 0` | Нет `/tmp/.X11-unix` | Rebuild с новым `start_gui.sh`; вручную `mkdir -p /tmp/.X11-unix && chmod 1777 /tmp/.X11-unix` |
+| `rviz2 could not connect to display :99` | `start_gui.sh` не запущен | Сначала `start_gui.sh`, затем `rviz2` в другом терминале |
+| `Failed to connect to localhost:5900` | x11vnc не поднялся | Смотреть `/tmp/x11vnc-99.log`; Rebuild с новым `start_gui.sh` |
+| `code 404` в websockify | favicon/статика браузера | Не критично, если WebSocket подключается |
 | `glxinfo` показывает `llvmpipe` | Нет GPU/PRIME env | Проверить `--gpus all`, `NVIDIA_DRIVER_CAPABILITIES=all`, `__NV_PRIME_RENDER_OFFLOAD=1` |
 | `glxinfo` показывает `Mesa Intel` | Используется встроенная графика | Проверить `__GLX_VENDOR_LIBRARY_NAME=nvidia` |
 | Окно не появляется в браузере | `start_gui.sh` не запущен | Запустить `start_gui.sh`, открыть `http://localhost:6080` |
@@ -338,12 +386,12 @@ xwininfo -root -tree | head
 
 ```bash
 # Ученики, VNC
-./scripts/devcontainer-mode.sh students
+bash scripts/devcontainer-mode.sh students
 start_gui.sh
 DISPLAY=:99 rviz2
 
 # Преподаватель, Ubuntu X11 + NVIDIA
-./scripts/devcontainer-mode.sh teacher
+bash scripts/devcontainer-mode.sh teacher
 # Rebuild Container
 rviz2
 nvidia-smi
@@ -359,7 +407,7 @@ freecad
 freecad_check.sh
 
 # Перед push
-./scripts/devcontainer-mode.sh students
-./scripts/devcontainer-mode.sh check
+bash scripts/devcontainer-mode.sh students
+bash scripts/devcontainer-mode.sh check
 git status
 ```

@@ -45,14 +45,40 @@
 
 | Терминал | Как открыть | Приглашение | Что запускать |
 | --- | --- | --- | --- |
-| **Хост Ubuntu** | GNOME Terminal (`Ctrl+Alt+T`) вне VS Code | `dizamer@lenleger:~/Coding/...` | `./scripts/devcontainer-mode.sh ...`, `git`, `nvidia-smi`, `echo $DISPLAY` |
+| **Хост Ubuntu** | GNOME Terminal (`Ctrl+Alt+T`) вне VS Code | `dizamer@lenleger:~/Coding/...` | `bash scripts/devcontainer-mode.sh ...`, `git`, `nvidia-smi`, `echo $DISPLAY` |
 | **Контейнер** | VS Code → Terminal → New Terminal | `ubuntu@<container-id>:/workspaces/...` | `start_gui.sh`, `rviz2`, `ros2`, `freecad`, `gui_check.sh` |
 
-Скрипты `./scripts/devcontainer-mode.sh` запускаются **в терминале хоста**, не в контейнере: они меняют `.devcontainer/devcontainer.json` и проверяют GPU/DISPLAY хоста. После переключения нажмите в VS Code **Dev Containers: Rebuild Container**.
+Скрипты `scripts/devcontainer-mode.sh` запускаются **в терминале хоста**, не в контейнере: они меняют `.devcontainer/devcontainer.json` и проверяют GPU/DISPLAY хоста. Запускайте их через `bash` (см. ниже). После переключения нажмите в VS Code **Dev Containers: Rebuild Container**.
 
 `start_gui.sh` запускается **в контейнере** и работает в foreground. Не вводите следующие команды в тот же терминал — он занят. Откройте второй и третий терминалы контейнера через `Terminal → New Terminal` или `Ctrl+Shift+5`.
 
 Windows: терминал хоста — PowerShell в папке проекта; команды вида `.\scripts\windows-devcontainer-mode.ps1 vcxsrv`.
+
+### Если скрипт не запускается: Permission denied
+
+Если `./scripts/devcontainer-mode.sh` выдаёт:
+
+```text
+Permission denied
+```
+
+запускайте через `bash` — execute-бит не нужен:
+
+```bash
+bash scripts/devcontainer-mode.sh status
+bash scripts/devcontainer-mode.sh teacher
+bash scripts/devcontainer-mode.sh students
+```
+
+Причина: ZIP-архив с GitHub и WSL-путь `/mnt/c/...` часто теряют Unix execute-бит. `chmod +x` помогает только на нормальной Linux-ФС (например, в домашней папке WSL), но не всегда на `/mnt/c`.
+
+Для `start_gui.sh` в workspace тоже можно использовать:
+
+```bash
+bash start_gui.sh
+```
+
+Обычно `start_gui.sh` уже установлен в `/usr/local/bin` с правильными правами.
 
 ## Быстрый старт
 
@@ -110,16 +136,16 @@ DISPLAY=:100 ros2 run turtlesim turtlesim_node
 **Терминал хоста Ubuntu, из корня проекта:**
 
 ```bash
-./scripts/devcontainer-mode.sh students   # ученики, VNC
-./scripts/devcontainer-mode.sh teacher    # Ubuntu X11 + NVIDIA dGPU
-./scripts/devcontainer-mode.sh windows    # Windows + VcXsrv
-./scripts/devcontainer-mode.sh status
+bash scripts/devcontainer-mode.sh students   # ученики, VNC
+bash scripts/devcontainer-mode.sh teacher    # Ubuntu X11 + NVIDIA dGPU
+bash scripts/devcontainer-mode.sh windows    # Windows + VcXsrv
+bash scripts/devcontainer-mode.sh status
 ```
 
 Если вы находитесь в папке `scripts`:
 
 ```bash
-./devcontainer-mode.sh teacher
+bash devcontainer-mode.sh teacher
 ```
 
 Запись `devcontainer-mode.sh teacher` без `./` не работает: Linux не ищет текущую папку в `PATH`.
@@ -130,7 +156,7 @@ DISPLAY=:100 ros2 run turtlesim turtlesim_node
 
 После любого переключения:
 
-1. На хосте выполните `./scripts/devcontainer-mode.sh status`.
+1. На хосте выполните `bash scripts/devcontainer-mode.sh status`.
 2. В VS Code: **Dev Containers: Rebuild Container**.
 3. Откройте **новый** терминал контейнера: `Terminal → New Terminal`. Старые терминалы могут сохранить прежние переменные окружения.
 
@@ -139,7 +165,7 @@ DISPLAY=:100 ros2 run turtlesim turtlesim_node
 **Хост Ubuntu:**
 
 ```bash
-./scripts/devcontainer-mode.sh students
+bash scripts/devcontainer-mode.sh students
 ```
 
 VS Code: **Rebuild Container**.
@@ -163,7 +189,7 @@ DISPLAY=:99 rviz2
 **Хост Ubuntu:**
 
 ```bash
-./scripts/devcontainer-mode.sh teacher
+bash scripts/devcontainer-mode.sh teacher
 ```
 
 VS Code: **Rebuild Container**.
@@ -217,7 +243,7 @@ freecad
 **Хост Ubuntu:**
 
 ```bash
-./scripts/devcontainer-mode.sh students
+bash scripts/devcontainer-mode.sh students
 ```
 
 VS Code: **Rebuild Container**. После этого снова используйте `start_gui.sh`.
@@ -260,8 +286,13 @@ colcon build
 | `Package '...' not found` после переименования папки проекта | Абсолютные пути в `build/install` устарели | `cd 2_code && rm -rf build install log && colcon build` |
 | Пакет не найден после правок | Пакет не пересобран | `cd 2_code && colcon build`, затем новый терминал |
 | `ros2: command not found` | Контейнер не активен | Открыть проект в Dev Container |
-| `devcontainer-mode.sh: команда не найдена` | Запуск без пути и `./` | Из корня: `./scripts/devcontainer-mode.sh teacher` |
-| `Error: nvidia-smi not found` | Скрипт запущен внутри контейнера | Выйти в терминал Ubuntu и запустить `./scripts/devcontainer-mode.sh teacher` |
+| `Permission denied` при `./scripts/...` | Нет execute-бита (ZIP, WSL `/mnt/c`) | `bash scripts/devcontainer-mode.sh ...` |
+| `devcontainer-mode.sh: команда не найдена` | Запуск без пути и `./` | Из корня: `bash scripts/devcontainer-mode.sh teacher` |
+| `Error: nvidia-smi not found` | Скрипт запущен внутри контейнера | Выйти в терминал Ubuntu и запустить `bash scripts/devcontainer-mode.sh teacher` |
+| `_XSERVTransmkdir: euid != 0` | Нет `/tmp/.X11-unix` | Rebuild с новым `start_gui.sh`; вручную: `mkdir -p /tmp/.X11-unix && chmod 1777 /tmp/.X11-unix` |
+| `rviz2 could not connect to display :99` | `start_gui.sh` ещё не запущен | Сначала `start_gui.sh`, потом `rviz2` в другом терминале |
+| `Failed to connect to localhost:5900` | x11vnc не поднялся | Смотреть `/tmp/x11vnc-99.log`; Rebuild с новым `start_gui.sh` |
+| `code 404` в websockify | Браузер запрашивает favicon/статику | Не критично, если WebSocket подключается |
 | `rviz2`/`turtlesim` не появляются | Команды введены в терминал, где работает `start_gui.sh` | Оставить `start_gui.sh` в Терминале 1, запускать приложения в Терминалах 2 и 3 |
 | `cannot open display :99` в teacher/windows | Использован старый `DISPLAY` или не сделан Rebuild | Открыть новый терминал контейнера; в teacher/windows не задавать `DISPLAY=:99` |
 
