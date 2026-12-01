@@ -34,21 +34,38 @@
 
 | Среда | Контейнер | Состав |
 | --- | --- | --- |
-| **Уровень 2** | общий Dev Container в `.devcontainer/` | ROS2 Jazzy, Ubuntu 24.04, `colcon`, примеры кода из `2_code/`, Gazebo/Ignition, FreeCAD 1.1.3 + RobotCAD v9.6.0 для темы CAD/URDF |
+| **Уровень 2** | общий Dev Container в `.devcontainer/` | ROS2 Jazzy, Ubuntu 24.04, `colcon`, примеры кода из `2_code/`, Gazebo/Ignition, FreeCAD 1.1.3 + RobotCAD main (v12.10.6) для темы CAD/URDF |
 | **Уровень 3** | контейнер `3_Robot/TIAgo_humble/` | ROS2 Humble, Ubuntu 22.04, Gazebo Classic 11, Nav2, MoveIt2, workspace робота |
 
 Домашние задания выполняются дома в devcontainer: ROS2 Jazzy для заданий уровня 2 и TIAGo в ROS2 Humble для заданий уровня 3.
 
+### Где выполнять команды: хост и контейнер
+
+В курсе два разных терминала. Не путайте их.
+
+| Терминал | Как открыть | Приглашение | Что запускать |
+| --- | --- | --- | --- |
+| **Хост Ubuntu** | GNOME Terminal (`Ctrl+Alt+T`) вне VS Code | `dizamer@lenleger:~/Coding/...` | `./scripts/devcontainer-mode.sh ...`, `git`, `nvidia-smi`, `echo $DISPLAY` |
+| **Контейнер** | VS Code → Terminal → New Terminal | `ubuntu@<container-id>:/workspaces/...` | `start_gui.sh`, `rviz2`, `ros2`, `freecad`, `gui_check.sh` |
+
+Скрипты `./scripts/devcontainer-mode.sh` запускаются **в терминале хоста**, не в контейнере: они меняют `.devcontainer/devcontainer.json` и проверяют GPU/DISPLAY хоста. После переключения нажмите в VS Code **Dev Containers: Rebuild Container**.
+
+`start_gui.sh` запускается **в контейнере** и работает в foreground. Не вводите следующие команды в тот же терминал — он занят. Откройте второй и третий терминалы контейнера через `Terminal → New Terminal` или `Ctrl+Shift+5`.
+
+Windows: терминал хоста — PowerShell в папке проекта; команды вида `.\scripts\windows-devcontainer-mode.ps1 vcxsrv`.
+
 ## Быстрый старт
 
 ```bash
-# 1. Склонировать проект
+# --- Терминал хоста Ubuntu ---
 git clone <адрес репозитория>
 cd ROS2_basic_course_SESC
 
-# 2. Открыть проект в VS Code с Dev Containers
-# 3. Пересобрать контейнер при первом запуске
-# 4. Проверить окружение (внутри контейнера)
+# --- VS Code ---
+# 2. Открыть проект в Dev Containers
+# 3. Dev Containers: Rebuild Container
+
+# --- Терминал контейнера (VS Code) ---
 ros2 --help
 ros2 run demo_nodes_cpp talker
 ```
@@ -67,13 +84,30 @@ start_gui.sh
 
 Пример: два экрана (`rviz2` + `turtlesim`):
 
+**Терминал 1 — контейнер** (оставить работать):
+
 ```bash
 start_gui.sh --displays 2
-DISPLAY=:99  rviz2
+```
+
+**Терминал 2 — контейнер**:
+
+```bash
+DISPLAY=:99 rviz2
+```
+
+**Терминал 3 — контейнер**:
+
+```bash
 DISPLAY=:100 ros2 run turtlesim turtlesim_node
 ```
 
-Режимы переключаются скриптом:
+**Браузер на хосте**:
+
+- `http://localhost:6080` — rviz2
+- `http://localhost:6081` — turtlesim
+
+**Терминал хоста Ubuntu, из корня проекта:**
 
 ```bash
 ./scripts/devcontainer-mode.sh students   # ученики, VNC
@@ -82,10 +116,116 @@ DISPLAY=:100 ros2 run turtlesim turtlesim_node
 ./scripts/devcontainer-mode.sh status
 ```
 
-После переключения выполните **Dev Containers: Rebuild Container**. Перед `git push` верните режим учеников:
+Если вы находитесь в папке `scripts`:
+
+```bash
+./devcontainer-mode.sh teacher
+```
+
+Запись `devcontainer-mode.sh teacher` без `./` не работает: Linux не ищет текущую папку в `PATH`.
+
+После переключения **на хосте** выполните в VS Code **Dev Containers: Rebuild Container**. Проверка `nvidia-smi` относится к хосту; внутри студенческого VNC-контейнера её нет.
+
+### После переключения режима
+
+После любого переключения:
+
+1. На хосте выполните `./scripts/devcontainer-mode.sh status`.
+2. В VS Code: **Dev Containers: Rebuild Container**.
+3. Откройте **новый** терминал контейнера: `Terminal → New Terminal`. Старые терминалы могут сохранить прежние переменные окружения.
+
+#### Режим students — VNC
+
+**Хост Ubuntu:**
 
 ```bash
 ./scripts/devcontainer-mode.sh students
+```
+
+VS Code: **Rebuild Container**.
+
+**Терминал 1 контейнера:**
+
+```bash
+start_gui.sh
+```
+
+**Терминал 2 контейнера:**
+
+```bash
+DISPLAY=:99 rviz2
+```
+
+Браузер на хосте: `http://localhost:6080`.
+
+#### Режим teacher — Ubuntu X11 + NVIDIA
+
+**Хост Ubuntu:**
+
+```bash
+./scripts/devcontainer-mode.sh teacher
+```
+
+VS Code: **Rebuild Container**.
+
+**Терминал контейнера:**
+
+```bash
+nvidia-smi
+glxinfo -B | grep -E 'OpenGL vendor|OpenGL renderer'
+rviz2
+ros2 launch gazebo_demo gazebo.launch.py
+freecad_check.sh
+freecad
+```
+
+Ожидаемо: `OpenGL vendor string: NVIDIA Corporation`, RTX 5060, окна на хосте.
+
+Важно: `start_gui.sh` здесь не нужен. `DISPLAY` уже указывает на X-сервер хоста. Не используйте `DISPLAY=:99` — виртуальный дисплей VNC в teacher-режиме не запущен.
+
+#### Режим windows — Windows + VcXsrv
+
+**PowerShell на Windows, из корня проекта:**
+
+```powershell
+.\scripts\windows-devcontainer-mode.ps1 vcxsrv
+```
+
+Запустите VcXsrv через XLaunch:
+
+- `Multiple windows`
+- `Display number: -1`
+- `Start no client`
+- `Disable access control`
+
+VS Code: **Rebuild Container**.
+
+**Терминал контейнера:**
+
+```bash
+xdpyinfo | head -n 3
+rviz2
+ros2 launch gazebo_demo gazebo.launch.py
+freecad_check.sh
+freecad
+```
+
+Важно: `DISPLAY=host.docker.internal:0` уже задан. `start_gui.sh` не нужен.
+
+#### Возврат в students
+
+**Хост Ubuntu:**
+
+```bash
+./scripts/devcontainer-mode.sh students
+```
+
+VS Code: **Rebuild Container**. После этого снова используйте `start_gui.sh`.
+
+Для TIAgo команды те же, но открывайте папку `3_Robot/TIAgo_humble` и запускайте `tiago_gazebo`:
+
+```bash
+ros2 launch tiago_gazebo tiago_gazebo.launch.py is_public_sim:=True rviz:=False
 ```
 
 Все режимы, профили, GPU-настройка и типичные ошибки — [`start_options_and_GUI.md`](start_options_and_GUI.md). FreeCAD/RobotCAD уже установлены в main-контейнере: запуск `freecad`, проверка `freecad_check.sh`; подробности — [`RobotCAD_readme.md`](RobotCAD_readme.md). Детали по TIAGo (уровень 3) — в [`3_Robot/TIAgo_humble/README.md`](3_Robot/TIAgo_humble/README.md).
@@ -120,6 +260,10 @@ colcon build
 | `Package '...' not found` после переименования папки проекта | Абсолютные пути в `build/install` устарели | `cd 2_code && rm -rf build install log && colcon build` |
 | Пакет не найден после правок | Пакет не пересобран | `cd 2_code && colcon build`, затем новый терминал |
 | `ros2: command not found` | Контейнер не активен | Открыть проект в Dev Container |
+| `devcontainer-mode.sh: команда не найдена` | Запуск без пути и `./` | Из корня: `./scripts/devcontainer-mode.sh teacher` |
+| `Error: nvidia-smi not found` | Скрипт запущен внутри контейнера | Выйти в терминал Ubuntu и запустить `./scripts/devcontainer-mode.sh teacher` |
+| `rviz2`/`turtlesim` не появляются | Команды введены в терминал, где работает `start_gui.sh` | Оставить `start_gui.sh` в Терминале 1, запускать приложения в Терминалах 2 и 3 |
+| `cannot open display :99` в teacher/windows | Использован старый `DISPLAY` или не сделан Rebuild | Открыть новый терминал контейнера; в teacher/windows не задавать `DISPLAY=:99` |
 
 ## Структура проекта
 

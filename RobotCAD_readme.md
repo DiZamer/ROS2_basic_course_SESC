@@ -5,7 +5,7 @@
 В main-контейнере уровня 2 (ROS2 Jazzy) предустановлены:
 
 - **FreeCAD 1.1.3** — официальный Linux AppImage, распакован в `/opt/freecad`;
-- **RobotCAD v9.6.0** — addon в `~/.local/share/FreeCAD/Mod/freecad.robotcad`;
+- **RobotCAD main (commit `d2e3a3b`, v12.10.6)** — addon в `~/.local/share/FreeCAD/Mod/freecad.robotcad`;
 - Python-зависимости RobotCAD: `urdf_parser_py`, `xmltodict`, `pycollada`, `PyQt5`, `lxml`;
 - `ros-jazzy-ros2-controllers` — контроллеры для RobotCAD.
 
@@ -102,6 +102,7 @@ freecad_check.sh
 | Верстак RobotCAD не виден | Addon не загрузился | `freecad_check.sh`, проверить `~/.local/share/FreeCAD/Mod/freecad.robotcad` |
 | `No module named xacro` | Не подключён ROS2 | Запускайте через `freecad` (обёртка подключает ROS2) |
 | Ошибки pip при старте RobotCAD | Нет сети или зависимость отсутствует | Пересобрать образ; зависимости уже ставятся в Dockerfile |
+| `list index out of range` / `Not suited object (Assembly_robot001)` при NewRobot | Старый RobotCAD v9.6.0 не понимает формат Assembly-ссылок FreeCAD 1.1 | Обновить образ: в Dockerfile зафиксирован RobotCAD main `d2e3a3b`; выполнить **Rebuild Container**, закрыть и заново открыть FreeCAD |
 | Медленный рендер в VNC | Программный OpenGL | Для скорости используйте `teacher`-профиль с NVIDIA |
 
 ## Примечания

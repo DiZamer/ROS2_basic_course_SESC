@@ -6,7 +6,7 @@
 
 ## Предварительные требования
 
-- FreeCAD 1.1.3 и RobotCAD v9.6.0 уже установлены в main-контейнере курса (см. [`../2_knowledge/robotcad.md`](../2_knowledge/robotcad.md)).
+- FreeCAD 1.1.3 и RobotCAD main (v12.10.6) уже установлены в main-контейнере курса (см. [`../2_knowledge/robotcad.md`](../2_knowledge/robotcad.md)).
 - Для плана Б достаточно терминала и статьи [`../2_knowledge/urdf_xacro.md`](../2_knowledge/urdf_xacro.md).
 - ROS2 не устанавливается на хост; генерация кода — задача RobotCAD, запуск в Gazebo — уже в контейнере.
 

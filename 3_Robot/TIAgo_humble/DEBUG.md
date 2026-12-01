@@ -161,7 +161,7 @@ exec: "bash -lc 'source ...'": stat ...: no such file or directory
 - В `.devcontainer/Dockerfile` добавлен multi-stage build: скачивание официального FreeCAD 1.1.3 AppImage с проверкой SHA256, распаковка в `/opt/freecad`.
 - Добавлена обёртка `/usr/local/bin/freecad`: подключает ROS2, передаёт `PYTHONPATH` как `--module-path`, запускает `/opt/freecad/AppRun`.
 - Добавлен `/usr/local/bin/freecadcmd`.
-- RobotCAD v9.6.0 клонируется в `~/.local/share/FreeCAD/Mod/freecad.robotcad`.
+- RobotCAD main (commit `d2e3a3b`, v12.10.6) клонируется в `~/.local/share/FreeCAD/Mod/freecad.robotcad`.
 - В FreeCAD Python предустановлены `urdf_parser_py`, `xmltodict`, `pycollada`, `PyQt5`, `lxml`, чтобы addon не пытался ставить их из сети.
 - `freecad_check.sh` проверяет версию, addon, загрузку `CrossWorkbench` и отдельное окно.
 
@@ -174,6 +174,30 @@ exec: "bash -lc 'source ...'": stat ...: no such file or directory
 **Стоимость.** main-образ вырос примерно до 12 ГБ. FreeCAD добавлен только в main-контейнер, не в TIAgo.
 
 **Статус.** Применено.
+
+---
+
+## 2026-12-01 — RobotCAD NewRobot из Assembly на FreeCAD 1.1.3
+
+**Симптом.**
+```
+File ".../robot_proxy.py", line 1538, in get_assembly_elements
+    if root_grounded_joint_of_root_assembly.ObjectToGround.Name in [r2_name_path[0], r2_name_path[1]]:
+IndexError: list index out of range
+```
+и `Not suited object (Assembly_robot001) to create robot link` при `NewRobot` из Assembly.
+
+**Причина.** RobotCAD v9.6.0 читал `Reference1[1][0]`/`Reference2[1][0]` в формате FreeCAD 1.0. В FreeCAD 1.1 структура Assembly-ссылок изменилась: путь объекта содержит имя объекта-владельца. Без него `split('.')` даёт список из одного элемента, а код обращается к `[1]`.
+
+**Исправление.**
+- RobotCAD обновлён с `v9.6.0` до main `d2e3a3bd6186491db39bc08ec7034a1ce90cd88b` (v12.10.6).
+- В main появилась `get_assembly_reference_as_in_fc_1_0()`, которая для FreeCAD 1.1 собирает ссылку как `Object.Name + '.' + Reference[1][0]`.
+- Dockerfile фиксирует этот commit через `git fetch --depth 1 <sha>`.
+- Проверено: `CrossWorkbench` загружается, `freecad_check.sh` проходит.
+
+**Файлы.** `.devcontainer/Dockerfile`, `RobotCAD_readme.md`, документация занятия 4.
+
+**Статус.** Требует **Rebuild Container**. После пересборки закрыть и заново открыть FreeCAD, затем повторить `NewRobot`.
 
 ---
 

@@ -87,7 +87,7 @@ RUN echo "source /opt/ros/jazzy/setup.bash" >> ~/.bashrc
 
 Как это устроено в курсе:
 
-- `.devcontainer/Dockerfile` (уровень 2) — на базе `osrf/ros:jazzy-desktop`, ставит `git`, `sudo`, `colcon`, `rosdep`, создаёт пользователя `ubuntu`, а также предустанавливает FreeCAD 1.1.3 и RobotCAD v9.6.0.
+- `.devcontainer/Dockerfile` (уровень 2) — на базе `osrf/ros:jazzy-desktop`, ставит `git`, `sudo`, `colcon`, `rosdep`, создаёт пользователя `ubuntu`, а также предустанавливает FreeCAD 1.1.3 и RobotCAD main (v12.10.6).
 - `.devcontainer/devcontainer.json` (уровень 2) — активный конфиг: монтирует папку проекта в `/workspaces/`, задаёт `remoteUser: ubuntu`, выводит GUI через виртуальный дисплей VNC/браузер (`students-vnc.json`, `start_gui.sh`) и ставит расширения VS Code. Профили `students-vnc.json`, `teacher-ubuntu-x11-gpu.json`, `windows-x11.json` лежат в `.devcontainer/profiles/` и переключаются скриптом `scripts/devcontainer-mode.sh`.
 - `3_Robot/TIAgo_humble/.devcontainer/` (уровень 3) — отдельный, более тяжёлый контейнер: образ собирается из `Dockerfile` (с `--network=host`). Логика вынесена в скрипты: `postCreateCommand` вызывает `post_create.sh` (создаёт `src/`, подключает overlay), `postStartCommand` — `post_start.sh` (`vcs import`, `rosdep install`, `colcon build`). GUI выводится через те же профили и `start_gui.sh`.
 

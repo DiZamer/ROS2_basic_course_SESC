@@ -267,7 +267,7 @@ TIAgo использует ту же схему профилей в `3_Robot/TIA
 
 ## 7. FreeCAD и RobotCAD
 
-В main-контейнере Jazzy предустановлены FreeCAD 1.1.3 и RobotCAD v9.6.0. `freecad` использует текущий `DISPLAY`, поэтому работает во всех режимах:
+В main-контейнере Jazzy предустановлены FreeCAD 1.1.3 и RobotCAD main (v12.10.6). `freecad` использует текущий `DISPLAY`, поэтому работает во всех режимах:
 
 ```bash
 # VNC

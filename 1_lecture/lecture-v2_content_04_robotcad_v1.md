@@ -130,7 +130,7 @@ RobotCAD умеет рассчитывать массу и инерционны�
 
 ## Установка и источники
 
-Установку заранее выполняет преподаватель. В main-контейнере курса уже стоят FreeCAD 1.1.3 и RobotCAD v9.6.0; запуск — `freecad`, проверка — `freecad_check.sh`. RobotCAD README описывает также ручную установку через Addon Manager и отдельный Docker workflow; не запускайте установочный скрипт, который может устанавливать Docker/ROS на хост, во время практики.
+Установку заранее выполняет преподаватель. В main-контейнере курса уже стоят FreeCAD 1.1.3 и RobotCAD main (v12.10.6); запуск — `freecad`, проверка — `freecad_check.sh`. RobotCAD README описывает также ручную установку через Addon Manager и отдельный Docker workflow; не запускайте установочный скрипт, который может устанавливать Docker/ROS на хост, во время практики.
 
 - [RobotCAD — upstream README](https://github.com/drfenixion/freecad.robotcad)
 - [RobotCAD — Common Usage Plan](https://github.com/drfenixion/freecad.robotcad/wiki)

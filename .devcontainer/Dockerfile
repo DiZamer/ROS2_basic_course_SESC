@@ -90,11 +90,14 @@ RUN chmod +x /usr/local/bin/start_gui.sh /usr/local/bin/gui_check.sh \
 USER $USERNAME
 
 ARG ROBOTCAD_REPO=https://github.com/drfenixion/freecad.robotcad.git
-ARG ROBOTCAD_REF=v9.6.0
+ARG ROBOTCAD_REF=d2e3a3bd6186491db39bc08ec7034a1ce90cd88b
 
-RUN mkdir -p ~/.local/share/FreeCAD/Mod \
-    && git clone --depth 1 --branch "$ROBOTCAD_REF" \
-        "$ROBOTCAD_REPO" ~/.local/share/FreeCAD/Mod/freecad.robotcad
+RUN mkdir -p ~/.local/share/FreeCAD/Mod/freecad.robotcad \
+    && cd ~/.local/share/FreeCAD/Mod/freecad.robotcad \
+    && git init -q \
+    && git remote add origin "$ROBOTCAD_REPO" \
+    && git fetch --depth 1 origin "$ROBOTCAD_REF" \
+    && git checkout -q FETCH_HEAD
 
 RUN echo "source /opt/ros/jazzy/setup.bash" >> ~/.bashrc
 

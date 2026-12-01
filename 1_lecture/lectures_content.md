@@ -247,7 +247,7 @@ ROS2 не устанавливается на хост. Хост использ�
   5. Связь с курсом: результат RobotCAD — основа модели робота, которую студент доводит через ДЗ (тема 17 возвращается к URDF уже в ROS2).
 - Схемы: Mermaid-диаграмма `CAD (STEP) → RobotCAD (links/joints/LCS) → URDF/Xacro → Gazebo/RViz`.
 - Фрагменты кода: не показывать API; показать структуру сгенерированного пакета (URDF, meshes, launch).
-- CLI-команды: `freecad`, `freecadcmd --version`, `freecad_check.sh`; FreeCAD 1.1.3 и RobotCAD v9.6.0 уже установлены в main-контейнере.
+- CLI-команды: `freecad`, `freecadcmd --version`, `freecad_check.sh`; FreeCAD 1.1.3 и RobotCAD main (v12.10.6) уже установлены в main-контейнере.
 - Источники: [FreeCAD](https://www.freecad.org/), [FreeCAD: External workbenches](https://wiki.freecad.org/External_workbenches), [RobotCAD (freecad.robotcad)](https://github.com/drfenixion/freecad.robotcad).
 - Уровень 2: `2_knowledge/robotcad.md`, `2_practice/04_robotcad.md`.
 - Уровень 3: сравнить с `tiago_description/urdf/` и `meshes/` — реальный URDF, сгенерированный похожим способом.

@@ -65,7 +65,7 @@ flowchart LR
 В main-контейнере курса всё уже установлено:
 
 - FreeCAD 1.1.3 в `/opt/freecad`;
-- RobotCAD v9.6.0 в `~/.local/share/FreeCAD/Mod/freecad.robotcad`;
+- RobotCAD main (v12.10.6) в `~/.local/share/FreeCAD/Mod/freecad.robotcad`;
 - Python-зависимости RobotCAD;
 - `ros-jazzy-ros2-controllers`.
 
