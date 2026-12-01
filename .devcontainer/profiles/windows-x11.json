@@ -1,0 +1,40 @@
+{
+  "name": "ROS2 Jazzy Course",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": "..",
+    "options": [
+      "--network=host"
+    ]
+  },
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspaces/${localWorkspaceFolderBasename},type=bind",
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "remoteUser": "ubuntu",
+  "postCreateCommand": "bash /workspaces/${localWorkspaceFolderBasename}/.devcontainer/post_create.sh ${localWorkspaceFolderBasename}",
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/bin/python3"
+      },
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "ms-vscode.cpptools",
+        "ms-vscode.cpptools-extension-pack",
+        "ms-iot.vscode-ros",
+        "DotJoshJohnson.xml",
+        "mechatoner.rainbow-csv"
+      ]
+    }
+  },
+  "runArgs": [
+    "--shm-size=1g"
+  ],
+  "containerEnv": {
+    "QT_X11_NO_MITSHM": "1",
+    "LIBGL_ALWAYS_SOFTWARE": "1",
+    "DISPLAY": "host.docker.internal:0",
+    "ROS_LOCALHOST_ONLY": "1"
+  },
+  "forwardPorts": []
+}

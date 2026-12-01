@@ -1,1 +1,0 @@
-/workspaces/TIAgo_humble/build/tiago_rgbd_sensors/ament_cmake_environment_hooks/local_setup.bash

@@ -913,27 +913,43 @@ config = get_pal_configuration(
 
 ## 10. Запуск GUI
 
-Проект поддерживает два варианта вывода графических приложений (Gazebo, RViz).
+Профили GUI лежат в `.devcontainer/profiles/` и переключаются скриптом из корня проекта.
 
-### Вариант 1 (по умолчанию): VNC/браузер
+### Режим учеников (по умолчанию): VNC/браузер
 
 Работает на всех ОС без установки X11-сервера.
 
 ```bash
-# Терминал 1: запустить виртуальный дисплей
+./scripts/devcontainer-mode.sh students
+# Rebuild Container
+
+# В контейнере:
 start_gui.sh
 
 # Браузер: http://localhost:6080
 
-# Терминал 2: симуляция
+# Симуляция:
 ros2 launch tiago_gazebo tiago_gazebo.launch.py is_public_sim:=True
 ```
 
-### Вариант 2: прямой X11
+### Режим преподавателя: Ubuntu X11 + NVIDIA
 
-Для Ubuntu (X11 или Wayland/XWayland). Требует `xhost +local:docker`.
+```bash
+./scripts/devcontainer-mode.sh teacher
+# Rebuild Container
 
-См. `.devcontainer/devcontainer.json` (Вариант 2) — `DISPLAY=:1`, `--network=host`.
+glxinfo -B | grep -E 'OpenGL vendor|OpenGL renderer'
+ros2 launch tiago_gazebo tiago_gazebo.launch.py is_public_sim:=True
+```
+
+Используется `DISPLAY=${localEnv:DISPLAY}`, `--gpus all`, PRIME offload NVIDIA. Подробности — [`nvidia_gpu-x11_conf.md`](nvidia_gpu-x11_conf.md).
+
+### Windows + VcXsrv
+
+```powershell
+.\\scripts\\windows-devcontainer-mode.ps1 vcxsrv
+# Rebuild Container
+```
 
 ---
 

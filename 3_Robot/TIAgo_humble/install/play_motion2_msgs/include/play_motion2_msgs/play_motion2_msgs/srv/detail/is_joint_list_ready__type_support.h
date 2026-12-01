@@ -1,1 +1,0 @@
-/workspaces/TIAgo_humble/build/play_motion2_msgs/rosidl_generator_c/play_motion2_msgs/srv/detail/is_joint_list_ready__type_support.h

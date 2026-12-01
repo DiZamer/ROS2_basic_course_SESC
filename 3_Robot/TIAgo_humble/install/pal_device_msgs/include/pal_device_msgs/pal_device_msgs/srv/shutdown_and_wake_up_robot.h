@@ -1,1 +1,0 @@
-/workspaces/TIAgo_humble/build/pal_device_msgs/rosidl_generator_c/pal_device_msgs/srv/shutdown_and_wake_up_robot.h

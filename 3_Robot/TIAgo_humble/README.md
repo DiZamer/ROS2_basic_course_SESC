@@ -235,17 +235,28 @@ Gazebo и RViz появятся в браузере на странице noVNC.
 
 ## Работа с GUI (Gazebo, RViz)
 
-Контейнер использует **виртуальный дисплей (Xvfb)** с доступом через VNC/браузер. Это работает на всех ОС без установки X11-сервера на хосте.
+Контейнер использует **виртуальный дисплей (Xvfb)** с доступом через VNC/браузер. Это режим по умолчанию для всех учеников, включая Windows.
 
-В `devcontainer.json` заложены 5 вариантов настройки — по умолчанию активен **Вариант 1 (VNC/браузер)**. Образ собирается из `Dockerfile` автоматически при первом запуске (с `--network=host`), отдельный образ `tiago_humble:gpu` больше не нужен. Чтобы переключиться на прямой X11 (Варианты 2–5), откройте `.devcontainer/devcontainer.json`, **закомментируйте** блок `runArgs` / `containerEnv` / `forwardPorts` Варианта 1, **раскомментируйте** нужный вариант (и блок `mounts`, если он есть), затем выполните **Rebuild Container**.
+Профили лежат в `.devcontainer/profiles/` и переключаются скриптом из корня проекта:
+
+```bash
+./scripts/devcontainer-mode.sh students   # ученики, VNC
+./scripts/devcontainer-mode.sh teacher    # Ubuntu X11 + NVIDIA dGPU
+./scripts/devcontainer-mode.sh windows    # Windows + VcXsrv
+./scripts/devcontainer-mode.sh status
+```
+
+После переключения выполните **Dev Containers: Rebuild Container**.
 
 > **Файлы конфигурации:**
-> - `devcontainer.json` — активный: все 5 вариантов, включён **Вариант 1 (VNC/браузер)**
-> - `devcontainer_prod.json` — копия активного (эталон)
+> - `devcontainer.json` — активный конфиг, по умолчанию `students-vnc.json`
+> - `.devcontainer/profiles/students-vnc.json` — VNC/браузер для всех ОС
+> - `.devcontainer/profiles/teacher-ubuntu-x11-gpu.json` — Ubuntu X11 + NVIDIA
+> - `.devcontainer/profiles/windows-x11.json` — Windows + VcXsrv
 > - `post_create.sh` — одноразовая подготовка окружения (`postCreateCommand`)
 > - `post_start.sh` — клонирование, зависимости, `colcon build` (`postStartCommand`)
 > - `start_gui.sh`, `novnc_index.html` — виртуальный дисплей Xvfb/VNC и стартовая страница noVNC
-> - остальные варианты (2–5) — в комментариях `devcontainer.json`
+> - `gui_check.sh` — диагностика GUI
 
 ---
 
@@ -385,117 +396,69 @@ docker ps                       # на хосте: проброшены 6080-608
 
 ### Прямой вывод на хост (без VNC)
 
-Окна Gazebo и RViz появляются прямо на хосте, как обычные приложения. **Быстрее и удобнее**, но требует X11-сервера на хосте и переключения варианта в `devcontainer.json`.
+Окна Gazebo и RViz появляются прямо на хосте. Для Ubuntu с дискретной NVIDIA используется профиль `teacher-ubuntu-x11-gpu.json`, для Windows — `windows-x11.json`.
 
-**Как переключиться:**
-1. Откройте `.devcontainer/devcontainer.json`
-2. **Закомментируйте** блок `containerEnv` + `runArgs` + `forwardPorts` **Варианта 1**
-3. **Раскомментируйте** блок `containerEnv` + `runArgs` + `forwardPorts` **и блок `mounts`** (`/tmp/.X11-unix`) для своей ОС
-4. Выполните **Rebuild Container**
+#### Ubuntu + NVIDIA dGPU
 
-#### Ubuntu (X11) — Docker Desktop или native Docker Engine
-
-Проверено на Ubuntu 24.04 + Docker Desktop 29.6.0. Работает и с native Docker Engine.
-
-1. Проверьте номер дисплея на **хосте**:
-   ```bash
-   echo $DISPLAY
-   # :1 — если Docker Desktop (он занимает :0 под свой X-сервер)
-   # :0 — если native Docker Engine или нет конфликта дисплеев
-   ```
-
-2. Разрешите контейнеру подключаться к X-серверу (**хост**, один раз):
-   ```bash
-   xhost +local:docker
-   ```
-
-3. Откройте `.devcontainer/devcontainer.json`, раскомментируйте **Вариант 2**.
-   Если `echo $DISPLAY` показал не `:1` — исправьте значение `DISPLAY` в `containerEnv`.
-
-4. **Rebuild Container**. После пересборки проверьте X11:
-   ```bash
-   gedit
-   # Должно открыться окно gedit на хосте
-   ```
-
-5. Запуск симуляции — без `start_gui.sh`:
-   ```bash
-   ros2 launch tiago_gazebo tiago_gazebo.launch.py is_public_sim:=True
-   # Gazebo и RViz появляются как обычные окна на хосте
-   ```
-
-**Типичные ошибки:**
-- `cannot open display :1` → забыли `xhost +local:docker`
-- `cannot open display :0` → Docker Desktop, нужно `DISPLAY=:1`
-
-#### Ubuntu (Wayland)
-
-Gazebo и RViz используют X11 API и автоматически работают через **XWayland** —
-встроенный X11-совместимый слой, присутствующий в каждом Wayland-окружении.
-Поэтому настройка полностью идентична разделу «Ubuntu (X11)» — выполните
-те же шаги с `xhost +local:docker`, проверкой `echo $DISPLAY`
-и раскомментированием Варианта 2.
-
-Нативные Wayland-приложения из контейнера на хост не пробросить, но для
-Gazebo/RViz/Rviz2 это не требуется — все они используют X11.
-
-#### Windows (VcXsrv)
-
-1. Скачайте и установите [VcXsrv](https://sourceforge.net/projects/vcxsrv/) (бесплатно, open source)
-2. Запустите **XLaunch**:
-   - `Multiple windows`
-   - `Display number: -1`
-   - `Start no client`
-   - Отметьте `Disable access control`
-3. Сохраните конфигурацию для быстрого запуска в следующий раз
-
-#### macOS (XQuartz)
-
-1. Скачайте и установите [XQuartz](https://www.xquartz.org/) (бесплатно)
-2. XQuartz → **Preferences → Security** → отметьте `Allow connections from network clients`
-3. Перезапустите XQuartz
-4. В терминале хоста (один раз):
 ```bash
-xhost +localhost
+./scripts/devcontainer-mode.sh teacher
+# В VS Code: Dev Containers: Rebuild Container
 ```
 
-#### Ubuntu + NVIDIA GPU (Вариант 5)
+Скрипт проверяет `DISPLAY`, `nvidia-smi` и NVIDIA runtime, выполняет `xhost +local:` и копирует профиль. После пересборки:
 
-Для владельцев NVIDIA-видеокарт — аппаратный рендеринг Gazebo (60 FPS вместо 5).
-
-**Требования:**
-- Native Docker Engine (`docker-ce`), не Docker Desktop
-- NVIDIA-драйвер и `nvidia-container-toolkit` на хосте
-
-**Настройка хоста (однократно):**
 ```bash
-# Установить nvidia-container-toolkit
-curl -fsSL https://nvidia.github.io/libnvidia-container/gpgkey | \
-  sudo gpg --dearmor -o /usr/share/keyrings/nvidia-container-toolkit-keyring.gpg
-curl -s -L https://nvidia.github.io/libnvidia-container/stable/deb/nvidia-container-toolkit.list | \
-  sed 's#deb https://#deb [signed-by=/usr/share/keyrings/nvidia-container-toolkit-keyring.gpg] https://#g' | \
-  sudo tee /etc/apt/sources.list.d/nvidia-container-toolkit.list
-sudo apt update && sudo apt install -y nvidia-container-toolkit
-sudo nvidia-ctk runtime configure --runtime=docker
-sudo systemctl restart docker
-
-# Переключиться на native Docker Engine
-docker context use default
-
-# Проверить GPU-проброс
-docker run --rm --gpus all nvidia/cuda:12.8.0-runtime-ubuntu22.04 nvidia-smi
+glxinfo -B | grep -E 'OpenGL vendor|OpenGL renderer'
+# OpenGL vendor string: NVIDIA Corporation
+# OpenGL renderer string: NVIDIA GeForce RTX ...
+nvidia-smi
 ```
 
-**В devcontainer.json:**
-1. Закомментируйте блок **Варианта 1**
-2. Раскомментируйте блок **Варианта 5** вместе с блоком `mounts` (`/tmp/.X11-unix`)
-3. Выполните **Rebuild Container**
+Запуск симуляции — без `start_gui.sh`:
 
-После сборки — прямой X11 на `DISPLAY=:1`, Gazebo рендерится на GPU.
 ```bash
-xhost +local:docker
 ros2 launch tiago_gazebo tiago_gazebo.launch.py is_public_sim:=True
 ```
+
+Для TIAGo `GZ_RENDER_ENGINE` не задаётся: используется Gazebo Classic 11.
+
+Возврат к режиму учеников:
+
+```bash
+./scripts/devcontainer-mode.sh students
+# Rebuild Container
+```
+
+#### Windows + VcXsrv
+
+1. Установите [VcXsrv](https://sourceforge.net/projects/vcxsrv/) и запустите XLaunch:
+   - `Multiple windows`;
+   - `Display number: -1`;
+   - `Start no client`;
+   - `Disable access control`.
+2. Разрешите VcXsrv в Windows Firewall для частных сетей.
+3. В PowerShell из корня проекта:
+   ```powershell
+   .\scripts\windows-devcontainer-mode.ps1 vcxsrv
+   ```
+4. **Rebuild Container**.
+5. Проверка внутри контейнера:
+   ```bash
+   xdpyinfo | head -n 3
+   rviz2
+   ```
+
+Возврат к VNC:
+
+```powershell
+.\scripts\windows-devcontainer-mode.ps1 students
+```
+
+#### Типичные ошибки
+
+- `cannot open display :N` — не выполнен `xhost +local:` или неверный `DISPLAY`.
+- `cannot open display host.docker.internal:0` — VcXsrv не запущен или включён access control.
+- `glxinfo` показывает `llvmpipe`/`Mesa Intel` — проверьте `--gpus all`, `NVIDIA_DRIVER_CAPABILITIES=all`, `__NV_PRIME_RENDER_OFFLOAD=1`, `__GLX_VENDOR_LIBRARY_NAME=nvidia`.
 
 ## Быстрый старт
 После того как вы настроили окружение, проверьте его работу. Все команды выполняются в **контейнере**:

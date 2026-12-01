@@ -145,7 +145,7 @@ WSL2 — слой совместимости, запускающий Linux вн�
 2. Ctrl+Shift+P → «Dev Containers: Reopen in Container».
 3. Первая сборка дольше: контейнер собирает образ, клонирует репозитории TIAGo и собирает workspace (~64 пакета).
 
-Графика (rviz2, Gazebo) выводится через виртуальный дисплей VNC/браузер — по умолчанию Вариант 1 (`start_gui.sh` → `http://localhost:6080`). GPU не обязателен. Подробности и остальные варианты вывода — в `3_Robot/TIAgo_humble/README.md`.
+Графика (rviz2, Gazebo) выводится через виртуальный дисплей VNC/браузер — по умолчанию профиль `students-vnc.json` (`start_gui.sh` → `http://localhost:6080`). GPU не обязателен. Подробности и остальные профили — в [`start_options_and_GUI.md`](../start_options_and_GUI.md).
 
 ## Проверка результата
 

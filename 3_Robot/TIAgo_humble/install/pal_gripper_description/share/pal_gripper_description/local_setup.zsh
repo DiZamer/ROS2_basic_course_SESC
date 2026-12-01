@@ -1,1 +1,0 @@
-/workspaces/TIAgo_humble/build/pal_gripper_description/ament_cmake_environment_hooks/local_setup.zsh

@@ -33,6 +33,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     net-tools \
     x11-utils \
     xterm \
+    mesa-utils \
+    xauth \
+    dbus-x11 \
     && rm -rf /var/lib/apt/lists/* \
     && apt-get update && apt-get install -y --no-install-recommends \
     ros-jazzy-ros-gz \
@@ -60,8 +63,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 # GUI assets for headless VNC/noVNC access
 COPY .devcontainer/start_gui.sh /usr/local/bin/start_gui.sh
+COPY .devcontainer/gui_check.sh /usr/local/bin/gui_check.sh
 COPY .devcontainer/novnc_index.html /usr/share/novnc/index.html
-RUN chmod +x /usr/local/bin/start_gui.sh
+RUN chmod +x /usr/local/bin/start_gui.sh /usr/local/bin/gui_check.sh
 
 USER $USERNAME
 

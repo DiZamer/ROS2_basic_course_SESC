@@ -1,1 +1,0 @@
-/workspaces/TIAgo_humble/build/pal_gazebo_plugins/ament_cmake_environment_hooks/local_setup.bash

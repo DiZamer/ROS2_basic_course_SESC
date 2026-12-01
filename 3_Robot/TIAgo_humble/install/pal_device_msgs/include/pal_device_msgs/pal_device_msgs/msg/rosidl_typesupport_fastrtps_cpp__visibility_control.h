@@ -1,1 +1,0 @@
-/workspaces/TIAgo_humble/build/pal_device_msgs/rosidl_typesupport_fastrtps_cpp/pal_device_msgs/msg/rosidl_typesupport_fastrtps_cpp__visibility_control.h

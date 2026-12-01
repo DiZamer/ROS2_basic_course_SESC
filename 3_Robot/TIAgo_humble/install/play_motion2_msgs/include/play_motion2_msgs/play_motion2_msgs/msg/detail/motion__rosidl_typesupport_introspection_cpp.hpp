@@ -1,1 +1,0 @@
-/workspaces/TIAgo_humble/build/play_motion2_msgs/rosidl_typesupport_introspection_cpp/play_motion2_msgs/msg/detail/motion__rosidl_typesupport_introspection_cpp.hpp

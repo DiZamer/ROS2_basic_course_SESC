@@ -71,10 +71,14 @@ TIAgo_humble/
 ├── .devcontainer/
 │   ├── Dockerfile
 │   ├── devcontainer.json
-│   ├── devcontainer_prod.json
+│   ├── profiles/
+│   │   ├── students-vnc.json
+│   │   ├── teacher-ubuntu-x11-gpu.json
+│   │   └── windows-x11.json
 │   ├── novnc_index.html
 │   ├── post_create.sh
 │   ├── post_start.sh
+│   ├── gui_check.sh
 │   └── start_gui.sh
 ├── .vscode/
 │   ├── c_cpp_properties.json

@@ -1,1 +1,0 @@
-/workspaces/TIAgo_humble/build/pal_device_msgs/rosidl_typesupport_introspection_c/pal_device_msgs/msg/detail/led_effect_via_topic_params__rosidl_typesupport_introspection_c.h

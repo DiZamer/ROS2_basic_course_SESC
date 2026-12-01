@@ -1,1 +1,0 @@
-/workspaces/TIAgo_humble/build/play_motion2_msgs/rosidl_generator_py/play_motion2_msgs/msg/_motion_s.c

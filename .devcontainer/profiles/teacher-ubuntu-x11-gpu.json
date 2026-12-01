@@ -1,0 +1,51 @@
+{
+  "name": "ROS2 Jazzy Course",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": "..",
+    "options": [
+      "--network=host"
+    ]
+  },
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspaces/${localWorkspaceFolderBasename},type=bind",
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "remoteUser": "ubuntu",
+  "postCreateCommand": "bash /workspaces/${localWorkspaceFolderBasename}/.devcontainer/post_create.sh ${localWorkspaceFolderBasename}",
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/bin/python3"
+      },
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "ms-vscode.cpptools",
+        "ms-vscode.cpptools-extension-pack",
+        "ms-iot.vscode-ros",
+        "DotJoshJohnson.xml",
+        "mechatoner.rainbow-csv"
+      ]
+    }
+  },
+  "mounts": [
+    "source=/tmp/.X11-unix,target=/tmp/.X11-unix,type=bind"
+  ],
+  "runArgs": [
+    "--privileged",
+    "--shm-size=1g",
+    "--network=host",
+    "--gpus",
+    "all"
+  ],
+  "containerEnv": {
+    "QT_X11_NO_MITSHM": "1",
+    "DISPLAY": "${localEnv:DISPLAY}",
+    "ROS_LOCALHOST_ONLY": "1",
+    "GZ_RENDER_ENGINE": "ogre2",
+    "NVIDIA_DRIVER_CAPABILITIES": "all",
+    "__NV_PRIME_RENDER_OFFLOAD": "1",
+    "__GLX_VENDOR_LIBRARY_NAME": "nvidia"
+  },
+  "initializeCommand": "bash -lc 'if command -v xhost >/dev/null 2>&1; then xhost +local: >/dev/null 2>&1 || true; fi'",
+  "forwardPorts": []
+}

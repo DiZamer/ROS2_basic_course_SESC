@@ -89,11 +89,15 @@ RUN sudo apt-get update && sudo apt-get install -y --no-install-recommends \
     fluxbox \
     x11-utils \
     xterm \
+    mesa-utils \
+    xauth \
+    dbus-x11 \
     && sudo rm -rf /var/lib/apt/lists/*
 
 # Copy VNC startup script and noVNC index page
 COPY .devcontainer/start_gui.sh /usr/local/bin/start_gui.sh
+COPY .devcontainer/gui_check.sh /usr/local/bin/gui_check.sh
 COPY .devcontainer/novnc_index.html /usr/share/novnc/index.html
-RUN sudo chmod +x /usr/local/bin/start_gui.sh
+RUN sudo chmod +x /usr/local/bin/start_gui.sh /usr/local/bin/gui_check.sh
 
 RUN echo 'source /usr/share/gazebo/setup.sh' >> ~/.bashrc

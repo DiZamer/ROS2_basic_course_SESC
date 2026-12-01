@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# Block pushes that would send the teacher/GPU or Windows-X11 config to students.
+
+set -u
+
+ROOT="$(git rev-parse --show-toplevel)"
+cd "$ROOT" || exit 1
+
+FILES=(
+    ".devcontainer/devcontainer.json"
+    "3_Robot/TIAgo_humble/.devcontainer/devcontainer.json"
+)
+
+if ! bash scripts/devcontainer-mode.sh check >/tmp/devcontainer-mode-check.log 2>&1; then
+    cat /tmp/devcontainer-mode-check.log >&2
+    echo "" >&2
+    echo "Push blocked: the active Dev Container config is not the student/VNC profile." >&2
+    echo "Run: ./scripts/devcontainer-mode.sh students" >&2
+    exit 1
+fi
+
+for file in "${FILES[@]}"; do
+    if git show "HEAD:${file}" 2>/dev/null | grep -qE '"--gpus"|host\.docker\.internal:0|source=/tmp/\.X11-unix'; then
+        echo "Push blocked: HEAD already contains a teacher/Windows config in ${file}." >&2
+        echo "Restore the student/VNC profile, commit the fix, then push." >&2
+        exit 1
+    fi
+done
+
+if git diff --cached -- "${FILES[@]}" | grep -qE '^\+.*("--gpus"|host\.docker\.internal:0|source=/tmp/\.X11-unix)'; then
+    echo "Push blocked: staged changes contain a teacher/Windows config." >&2
+    echo "Run './scripts/devcontainer-mode.sh students', stage the result, then push." >&2
+    exit 1
+fi
+
+exit 0

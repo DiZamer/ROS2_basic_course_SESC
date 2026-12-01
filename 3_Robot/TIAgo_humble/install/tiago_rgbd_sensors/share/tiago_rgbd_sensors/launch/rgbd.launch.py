@@ -1,1 +1,0 @@
-/workspaces/TIAgo_humble/ros2_ws/src/tiago_navigation/tiago_rgbd_sensors/launch/rgbd.launch.py

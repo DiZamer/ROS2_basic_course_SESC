@@ -1,1 +1,0 @@
-/workspaces/TIAgo_humble/build/pmb2_description/ament_cmake_environment_hooks/pythonpath.sh

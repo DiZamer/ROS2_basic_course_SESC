@@ -66,7 +66,7 @@ ros2 launch tiago_gazebo tiago_gazebo.launch.py is_public_sim:=True
 
 - **Уровень 1 (лекция)**: объяснение simulation-first, схема URDF → Gazebo → ros2_control → rviz2.
 - **Уровень 2 (самостоятельно)**: эта статья. Учебный пример — пакет `2_code/gazebo_demo`: простой робот в gz-sim, запуск `ros2 launch gazebo_demo gazebo.launch.py` (GUI через VNC/браузер; GPU не обязателен).
-- **Уровень 3 (робот TIAGo)**: `tiago_gazebo/` — launch-файлы, миры, модели. Контейнер с Gazebo Classic 11; GUI выводится через VNC/браузер (Вариант 1), GPU — опциональная альтернатива (Вариант 5).
+- **Уровень 3 (робот TIAGo)**: `tiago_gazebo/` — launch-файлы, миры, модели. Контейнер с Gazebo Classic 11; GUI выводится через VNC/браузер (`students-vnc.json`) или нативный X11 + NVIDIA (`teacher-ubuntu-x11-gpu.json`).
 
 ### Пример в реальном роботе
 

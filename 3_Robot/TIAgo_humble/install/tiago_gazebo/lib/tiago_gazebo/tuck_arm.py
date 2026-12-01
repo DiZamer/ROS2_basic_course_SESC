@@ -1,1 +1,0 @@
-/workspaces/TIAgo_humble/ros2_ws/src/tiago_simulation/tiago_gazebo/scripts/tuck_arm.py

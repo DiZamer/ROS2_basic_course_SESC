@@ -1,1 +1,0 @@
-/workspaces/TIAgo_humble/build/pal_maps/ament_cmake_core/pal_mapsConfig-version.cmake

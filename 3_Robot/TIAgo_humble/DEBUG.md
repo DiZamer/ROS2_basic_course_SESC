@@ -130,6 +130,29 @@ exec: "bash -lc 'source ...'": stat ...: no such file or directory
 
 ---
 
+## 2026-12-01 — регрессия GUI: активный Вариант 5 и возврат к VNC
+
+**Симптом.** Контейнер не запускается на Windows; на Ubuntu rviz2 не открывается. В `devcontainer.json` активен Вариант 5 (`--gpus all`, `DISPLAY=:1`, X11-mount), хотя документация обещает Вариант 1 (VNC).
+
+**Причина.** Коммит `8119c33` переключил активные `devcontainer.json` на Вариант 5, а `devcontainer_prod.json` и документацию оставил на Варианте 1. Позже конфиги разошлись. Вариант 5 требует Linux + X11 + NVIDIA toolkit и не работает на Windows; VNC-вариант не требует ничего, кроме Docker.
+
+**Исправление.**
+- Активный `devcontainer.json` снова VNC для учеников.
+- Вместо `devcontainer_prod.json` — профили `students-vnc.json`, `teacher-ubuntu-x11-gpu.json`, `windows-x11.json` в `.devcontainer/profiles/`.
+- Добавлен `scripts/devcontainer-mode.sh` (`students` / `teacher` / `windows` / `status` / `check`).
+- Добавлены Windows-скрипты `scripts/windows-devcontainer-mode.*`.
+- Добавлен pre-push hook, блокирующий teacher-конфиг в Git.
+- `teacher`-профиль: `--gpus all`, `--network=host`, X11 mount, `DISPLAY=${localEnv:DISPLAY}`, `NVIDIA_DRIVER_CAPABILITIES=all`, PRIME offload NVIDIA. `MESA_LOADER_DRIVER_OVERRIDE=zink` не используется: на проверенной машине он даёт `DRI3 not available`.
+- Добавлены `gui_check.sh`, `mesa-utils`, `xauth`, `dbus-x11`.
+- `devcontainer_prod.json` удалён; ссылки в документации обновлены.
+- Ошибочно tracked артефакты `3_Robot/TIAgo_humble/build|install|log` удалены из Git.
+
+**Проверено.** VNC: rviz2, turtlesim, `gazebo_demo` с `GZ_RENDER_ENGINE=ogre`. Teacher: `glxinfo` показывает NVIDIA RTX 5060, rviz2 и Gazebo используют GPU (`nvidia-smi`). Windows-эмуляция VcXsrv: rviz2 через `host.docker.internal:0`. TIAgo: VNC rviz2 и Gazebo Classic; teacher-профиль использует NVIDIA.
+
+**Статус.** Применено.
+
+---
+
 ## Дальнейшие шаги
 
 1. **Rebuild Container** — применить `ros-humble-moveit-ros-perception` из Dockerfile.

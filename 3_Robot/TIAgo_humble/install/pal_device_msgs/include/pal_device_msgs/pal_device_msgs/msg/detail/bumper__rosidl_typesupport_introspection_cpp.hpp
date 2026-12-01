@@ -1,1 +1,0 @@
-/workspaces/TIAgo_humble/build/pal_device_msgs/rosidl_typesupport_introspection_cpp/pal_device_msgs/msg/detail/bumper__rosidl_typesupport_introspection_cpp.hpp

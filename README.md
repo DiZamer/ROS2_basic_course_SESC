@@ -55,26 +55,40 @@ ros2 run demo_nodes_cpp talker
 
 ## Работа с GUI
 
-Контейнер выводит графику через **виртуальный дисплей (Xvfb + VNC/noVNC)** — окна видны в браузере, X11-сервер на хосте не нужен. По умолчанию активен **Вариант 1 (VNC/браузер)**, работающий на любой ОС.
-
-**Пример: два экрана (`rviz2` + `turtlesim`):**
+Контейнер выводит графику через **виртуальный дисплей (Xvfb + VNC/noVNC)** — окна видны в браузере, X11-сервер на хосте не нужен. Это режим по умолчанию для всех учеников, в том числе на Windows.
 
 ```bash
-# Терминал 1 (в контейнере): поднять два экрана
-start_gui.sh --displays 2
-
-# Терминал 2: RViz2 на экране 0
-DISPLAY=:99  rviz2
-
-# Терминал 3: turtlesim на экране 1
-DISPLAY=:100 ros2 run turtlesim turtlesim_node
+# Терминал 1 (в контейнере): поднять виртуальный дисплей
+start_gui.sh
 
 # Браузер на хосте:
-#   вкладка 1 → http://localhost:6080 (RViz2)
-#   вкладка 2 → http://localhost:6081 (turtlesim)
+#   http://localhost:6080
 ```
 
-Все варианты запуска (один/несколько экранов, Gazebo, 5 вариантов вывода GUI, переключение на GPU, шпаргалки) — [`start_options_and_GUI.md`](start_options_and_GUI.md). Детали по TIAGo (уровень 3) — в [`3_Robot/TIAgo_humble/README.md`](3_Robot/TIAgo_humble/README.md).
+Пример: два экрана (`rviz2` + `turtlesim`):
+
+```bash
+start_gui.sh --displays 2
+DISPLAY=:99  rviz2
+DISPLAY=:100 ros2 run turtlesim turtlesim_node
+```
+
+Режимы переключаются скриптом:
+
+```bash
+./scripts/devcontainer-mode.sh students   # ученики, VNC
+./scripts/devcontainer-mode.sh teacher    # Ubuntu X11 + NVIDIA dGPU
+./scripts/devcontainer-mode.sh windows    # Windows + VcXsrv
+./scripts/devcontainer-mode.sh status
+```
+
+После переключения выполните **Dev Containers: Rebuild Container**. Перед `git push` верните режим учеников:
+
+```bash
+./scripts/devcontainer-mode.sh students
+```
+
+Все режимы, профили, GPU-настройка и типичные ошибки — [`start_options_and_GUI.md`](start_options_and_GUI.md). Детали по TIAGo (уровень 3) — в [`3_Robot/TIAgo_humble/README.md`](3_Robot/TIAgo_humble/README.md).
 
 ## Свои пакеты и пересборка
 

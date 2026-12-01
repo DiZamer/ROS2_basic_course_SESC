@@ -1,1 +1,0 @@
-/workspaces/TIAgo_humble/build/tiago_bringup/ament_cmake_environment_hooks/local_setup.zsh

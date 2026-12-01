@@ -39,7 +39,7 @@ setup_fluxbox_config() {
     mkdir -p ~/.fluxbox
     cat > ~/.fluxbox/menu << 'FBMENU'
 [begin] (ROS2)
-  [exec] (Terminal) { x-terminal-emulator }
+  [exec] (Terminal) { xterm }
   [exec] (RViz2) { rviz2 }
   [exec] (Gazebo) { gzclient }
   [separator]
