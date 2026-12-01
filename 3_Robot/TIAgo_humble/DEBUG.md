@@ -153,6 +153,30 @@ exec: "bash -lc 'source ...'": stat ...: no such file or directory
 
 ---
 
+## 2026-12-01 — FreeCAD 1.1.3 и RobotCAD в main-контейнере
+
+**Задача.** Нужен рабочий FreeCAD с addon RobotCAD внутри main-контейнера Jazzy, во всех режимах GUI.
+
+**Решение.**
+- В `.devcontainer/Dockerfile` добавлен multi-stage build: скачивание официального FreeCAD 1.1.3 AppImage с проверкой SHA256, распаковка в `/opt/freecad`.
+- Добавлена обёртка `/usr/local/bin/freecad`: подключает ROS2, передаёт `PYTHONPATH` как `--module-path`, запускает `/opt/freecad/AppRun`.
+- Добавлен `/usr/local/bin/freecadcmd`.
+- RobotCAD v9.6.0 клонируется в `~/.local/share/FreeCAD/Mod/freecad.robotcad`.
+- В FreeCAD Python предустановлены `urdf_parser_py`, `xmltodict`, `pycollada`, `PyQt5`, `lxml`, чтобы addon не пытался ставить их из сети.
+- `freecad_check.sh` проверяет версию, addon, загрузку `CrossWorkbench` и отдельное окно.
+
+**Проверено.**
+- VNC: FreeCAD 1.1.3, `CrossWorkbench`, окно, открытие `.FCStd`.
+- Teacher X11 + NVIDIA: `glxinfo` показывает RTX 5060, FreeCAD в `nvidia-smi`.
+- Windows-эмуляция VcXsrv: FreeCAD и RobotCAD через `host.docker.internal:0`.
+- `freecadcmd -c "import freecad.cross"` работает без сети.
+
+**Стоимость.** main-образ вырос примерно до 12 ГБ. FreeCAD добавлен только в main-контейнер, не в TIAgo.
+
+**Статус.** Применено.
+
+---
+
 ## Дальнейшие шаги
 
 1. **Rebuild Container** — применить `ros-humble-moveit-ros-perception` из Dockerfile.

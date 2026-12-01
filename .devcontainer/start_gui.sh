@@ -42,6 +42,7 @@ setup_fluxbox_config() {
   [exec] (Terminal) { xterm }
   [exec] (RViz2) { rviz2 }
   [exec] (Gazebo) { gzclient }
+  [exec] (FreeCAD) { freecad }
   [separator]
   [exec] (Reload config) { fluxbox-remote reconfigure }
   [exec] (Restart fluxbox) { fluxbox-remote restart }

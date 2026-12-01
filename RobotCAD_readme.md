@@ -1,100 +1,115 @@
-# Запуск FreeCAD с RobotCAD в контейнере ROS 2 Jazzy
+# FreeCAD и RobotCAD в Dev Container
 
-## Проблема
+## Что уже установлено
 
-При работе с RobotCAD в связке «FreeCAD AppImage на хосте + ROS 2 в Docker» возникает ошибка при создании controller/broadcaster:
+В main-контейнере уровня 2 (ROS2 Jazzy) предустановлены:
 
-```text
-KeyError: 'type'
-...
-params[param_name]['type_fc'] = wb_constants.ROS2_CONTROLLERS_PARAMS_TO_FRECAD_PROP_MAP[param['type']]
-```
+- **FreeCAD 1.1.3** — официальный Linux AppImage, распакован в `/opt/freecad`;
+- **RobotCAD v9.6.0** — addon в `~/.local/share/FreeCAD/Mod/freecad.robotcad`;
+- Python-зависимости RobotCAD: `urdf_parser_py`, `xmltodict`, `pycollada`, `PyQt5`, `lxml`;
+- `ros-jazzy-ros2-controllers` — контроллеры для RobotCAD.
 
-## Причина
+Отдельно скачивать AppImage и устанавливать addon вручную не нужно.
 
-FreeCAD, запущенный на хосте, не видит Python-модули и конфигурации контроллеров (`ros2_controllers`), которые находятся внутри Docker-контейнера. Официальная документация RobotCAD также указывает, что **FreeCAD AppImage не входит в список поддерживаемых сред** для работы с ROS-функционалом.
+## Запуск
 
-## Решение
-
-Запускать FreeCAD AppImage **внутри** Docker-контейнера, где установлен ROS 2, с явным указанием путей к Python-модулям ROS 2 через параметр `--module-path`.
-
-## Предварительные требования
-
-- Открыт Dev Container курса с ROS 2 Jazzy.
-- В контейнере установлен пакет `ros-jazzy-ros2-controllers`. Он уже добавлен в [`.devcontainer/Dockerfile`](.devcontainer/Dockerfile); после обновления конфигурации выполните **Rebuild Container**.
-- Файл `FreeCAD_1.1.3-Linux-x86_64-py311.AppImage` лежит в корне проекта, в `/workspaces/ROS2_basic_course_SESC/`.
-
-## Шаги
-
-### 1. Проверить AppImage в контейнере
-
-```bash
-cd /workspaces/ROS2_basic_course_SESC
-ls -lh FreeCAD_1.1.3-Linux-x86_64-py311.AppImage
-chmod +x FreeCAD_1.1.3-Linux-x86_64-py311.AppImage
-```
-
-### 2. Активировать окружение ROS 2
-
-```bash
-source /opt/ros/jazzy/setup.bash
-```
-
-Проверьте, что `PYTHONPATH` содержит пути ROS 2:
-
-```bash
-printf '%s\n' "$PYTHONPATH"
-```
-
-### 3. Подготовить GUI для контейнера
-
-Для VNC-варианта запустите виртуальный дисплей:
+### VNC/браузер (ученики, по умолчанию)
 
 ```bash
 start_gui.sh
-export DISPLAY=:99
+freecad
 ```
 
-Если используется прямой X11 или GPU-вариант, шаг с `start_gui.sh` не нужен, но `DISPLAY` должен указывать на рабочий X-сервер.
+Окно FreeCAD появится на виртуальном экране в браузере `http://localhost:6080`.
 
-### 4. Запустить FreeCAD AppImage
+### Ubuntu X11 + NVIDIA dGPU (преподаватель)
 
 ```bash
-cd /workspaces/ROS2_basic_course_SESC
-./FreeCAD_1.1.3-Linux-x86_64-py311.AppImage \
-  --appimage-extract-and-run \
-  --module-path ${PYTHONPATH//:/' --module-path '}
+./scripts/devcontainer-mode.sh teacher
+# Rebuild Container
+freecad
 ```
 
-Что делают параметры:
+Окно появится на хосте, OpenGL идёт через дискретную NVIDIA.
 
-- `--appimage-extract-and-run` — принудительно распаковывает и запускает AppImage, избегая проблем с FUSE и правами доступа;
-- `--module-path ...` — добавляет пути Python-модулей ROS 2 в путь поиска FreeCAD, благодаря чему RobotCAD находит `ros2_controllers` и связанные пакеты.
+### Windows + VcXsrv
 
-После этого окно выбора controller/broadcaster в RobotCAD открывается без ошибок, и становится доступен полный список контроллеров из ROS 2 Jazzy.
+```powershell
+.\scripts\windows-devcontainer-mode.ps1 vcxsrv
+# Rebuild Container
+```
+
+В контейнере:
+
+```bash
+freecad
+```
+
+Окно появится на Windows.
 
 ## Проверка
 
-Убедитесь, что пакеты контроллеров установлены в контейнере:
-
 ```bash
-ros2 pkg list | grep ros2_controllers
+freecad --version
+freecadcmd --version
+freecad_check.sh
 ```
 
-Если после запуска ошибка сохраняется:
+`freecad_check.sh` проверяет:
 
-- проверьте, что `source /opt/ros/jazzy/setup.bash` выполнен в том же терминале;
-- проверьте, что `PYTHONPATH` не пуст;
-- убедитесь, что версия RobotCAD совместима с версией `ros2_controllers` в контейнере;
-- проверьте, что AppImage запускается именно внутри контейнера, а не на хосте.
+- версию FreeCAD;
+- наличие addon RobotCAD;
+- загрузку верстака RobotCAD (`CrossWorkbench`);
+- появление отдельного окна FreeCAD;
+- при передаче файла — открытие проекта:
+  ```bash
+  freecad_check.sh /workspaces/ROS2_basic_course_SESC/3_Robot/Sample_robot/CAD_urdf_car_with_arm.FCStd
+  ```
+
+## Как устроен запуск
+
+`/usr/local/bin/freecad` — обёртка, которая:
+
+1. подключает ROS2 (`/opt/ros/jazzy/setup.bash`);
+2. добавляет пути `PYTHONPATH` как `--module-path` — это нужно RobotCAD для доступа к `ros2_controllers`;
+3. запускает `/opt/freecad/AppRun`.
+
+`/usr/local/bin/freecadcmd` — консольный FreeCAD для проверки версии и скриптов.
+
+Если предустановленного `/opt/freecad` нет, обёртка ищет `FreeCAD*.AppImage` в `/workspaces/*/` и запускает его через `--appimage-extract-and-run`. Это резервный путь для старого контейнера или ручной сборки.
+
+## RobotCAD
+
+Внутри FreeCAD:
+
+1. Откройте выпадающий список верстаков.
+2. Выберите **RobotCAD** (внутреннее имя `CrossWorkbench`).
+3. Если верстак не появился, выполните `freecad_check.sh` и проверьте вывод.
+
+Установка через Addon Manager больше не требуется. Она остаётся запасным вариантом, если нужно обновить RobotCAD вручную:
+
+- Edit → Preferences → Addon Manager Options → Custom repositories;
+- `https://github.com/drfenixion/freecad.robotcad`, branch `main`;
+- Tools → Addon Manager → RobotCAD → Install;
+- перезапустить FreeCAD.
+
+## Типичные ошибки
+
+| Симптом | Причина | Решение |
+| --- | --- | --- |
+| `freecad: command not found` | Контейнер не пересобран после обновления | **Rebuild Container** |
+| `cannot open display` | Не запущен дисплей | VNC: `start_gui.sh`; X11: `xhost +local:` и проверить `DISPLAY` |
+| Верстак RobotCAD не виден | Addon не загрузился | `freecad_check.sh`, проверить `~/.local/share/FreeCAD/Mod/freecad.robotcad` |
+| `No module named xacro` | Не подключён ROS2 | Запускайте через `freecad` (обёртка подключает ROS2) |
+| Ошибки pip при старте RobotCAD | Нет сети или зависимость отсутствует | Пересобрать образ; зависимости уже ставятся в Dockerfile |
+| Медленный рендер в VNC | Программный OpenGL | Для скорости используйте `teacher`-профиль с NVIDIA |
 
 ## Примечания
 
-- AppImage весит около 783 МБ и не коммитится в Git; он исключён через `.gitignore` (`FreeCAD*.AppImage`).
-- Не запускайте FreeCAD на хосте для работы с ROS-функциями RobotCAD: он не увидит модули контейнера.
-- GUI FreeCAD в headless-контейнере требует запущенного дисплея. Для VNC используйте `start_gui.sh` и `DISPLAY=:99`.
-- Для реального робота и TIAGo действуют отдельные правила безопасности: не запускайте команды движения из CAD или RobotCAD.
-- Если AppImage отсутствует, `ls` завершится ошибкой; скачайте файл в корень проекта или укажите фактический путь.
+- FreeCAD AppImage не коммитится в Git: он скачивается в Docker build по официальному URL и проверяется по SHA256.
+- Размер main-образа увеличивается примерно на 2 ГБ.
+- FreeCAD установлен только в main-контейнере Jazzy. В TIAgo-контейнере его нет.
+- Не запускайте команды движения из CAD/RobotCAD на реальном роботе.
 
 ## Связанные материалы
 
@@ -103,9 +118,10 @@ ros2 pkg list | grep ros2_controllers
 - [Практика занятия 4](2_practice/practice-v2_04_robotcad_v1.md)
 - [Домашняя работа занятия 4](2_homework/homework-v2_04_robotcad_v1.md)
 - [Dev Container курса](.devcontainer/Dockerfile)
+- [Все режимы GUI](start_options_and_GUI.md)
 
 ## Источники
 
 - [RobotCAD upstream](https://github.com/drfenixion/freecad.robotcad)
-- [FreeCAD AppImage](https://www.freecad.org/downloads.php)
+- [FreeCAD 1.1.3 release](https://github.com/FreeCAD/FreeCAD/releases/tag/1.1.3)
 - [ROS 2 Jazzy](https://docs.ros.org/en/jazzy/)

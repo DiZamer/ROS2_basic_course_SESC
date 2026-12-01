@@ -34,7 +34,7 @@
 
 | Среда | Контейнер | Состав |
 | --- | --- | --- |
-| **Уровень 2** | общий Dev Container в `.devcontainer/` | ROS2 Jazzy, Ubuntu 24.04, `colcon`, примеры кода из `2_code/`, Gazebo/Ignition для тем, где нужна симуляция |
+| **Уровень 2** | общий Dev Container в `.devcontainer/` | ROS2 Jazzy, Ubuntu 24.04, `colcon`, примеры кода из `2_code/`, Gazebo/Ignition, FreeCAD 1.1.3 + RobotCAD v9.6.0 для темы CAD/URDF |
 | **Уровень 3** | контейнер `3_Robot/TIAgo_humble/` | ROS2 Humble, Ubuntu 22.04, Gazebo Classic 11, Nav2, MoveIt2, workspace робота |
 
 Домашние задания выполняются дома в devcontainer: ROS2 Jazzy для заданий уровня 2 и TIAGo в ROS2 Humble для заданий уровня 3.
@@ -88,7 +88,7 @@ DISPLAY=:100 ros2 run turtlesim turtlesim_node
 ./scripts/devcontainer-mode.sh students
 ```
 
-Все режимы, профили, GPU-настройка и типичные ошибки — [`start_options_and_GUI.md`](start_options_and_GUI.md). Детали по TIAGo (уровень 3) — в [`3_Robot/TIAgo_humble/README.md`](3_Robot/TIAgo_humble/README.md).
+Все режимы, профили, GPU-настройка и типичные ошибки — [`start_options_and_GUI.md`](start_options_and_GUI.md). FreeCAD/RobotCAD уже установлены в main-контейнере: запуск `freecad`, проверка `freecad_check.sh`; подробности — [`RobotCAD_readme.md`](RobotCAD_readme.md). Детали по TIAGo (уровень 3) — в [`3_Robot/TIAgo_humble/README.md`](3_Robot/TIAgo_humble/README.md).
 
 ## Свои пакеты и пересборка
 

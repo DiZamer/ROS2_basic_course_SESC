@@ -1,3 +1,16 @@
+FROM ubuntu:24.04 AS freecad
+
+ARG FREECAD_URL=https://github.com/FreeCAD/FreeCAD/releases/download/1.1.3/FreeCAD_1.1.3-Linux-x86_64-py311.AppImage
+
+# Official SHA256: 3a853eb69ee595f779f2255dbf80a765926981d8ff68903cefee4dfb03a8f5ef
+ADD --checksum=sha256:3a853eb69ee595f779f2255dbf80a765926981d8ff68903cefee4dfb03a8f5ef ${FREECAD_URL} /tmp/freecad.AppImage
+RUN chmod +x /tmp/freecad.AppImage \
+    && cd /tmp \
+    && /tmp/freecad.AppImage --appimage-extract \
+    && rm -rf /opt/freecad \
+    && mv /tmp/squashfs-root /opt/freecad \
+    && rm -f /tmp/freecad.AppImage
+
 FROM osrf/ros:jazzy-desktop
 
 ENV DEBIAN_FRONTEND=noninteractive
@@ -65,9 +78,23 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 COPY .devcontainer/start_gui.sh /usr/local/bin/start_gui.sh
 COPY .devcontainer/gui_check.sh /usr/local/bin/gui_check.sh
 COPY .devcontainer/novnc_index.html /usr/share/novnc/index.html
-RUN chmod +x /usr/local/bin/start_gui.sh /usr/local/bin/gui_check.sh
+COPY .devcontainer/freecad.sh /usr/local/bin/freecad
+COPY .devcontainer/freecad_check.sh /usr/local/bin/freecad_check.sh
+COPY --from=freecad /opt/freecad /opt/freecad
+RUN /opt/freecad/usr/bin/python -m pip install --no-cache-dir \
+        urdf_parser_py xmltodict pycollada PyQt5 lxml
+RUN chmod +x /usr/local/bin/start_gui.sh /usr/local/bin/gui_check.sh \
+             /usr/local/bin/freecad /usr/local/bin/freecad_check.sh \
+    && ln -s /opt/freecad/usr/bin/freecadcmd /usr/local/bin/freecadcmd
 
 USER $USERNAME
+
+ARG ROBOTCAD_REPO=https://github.com/drfenixion/freecad.robotcad.git
+ARG ROBOTCAD_REF=v9.6.0
+
+RUN mkdir -p ~/.local/share/FreeCAD/Mod \
+    && git clone --depth 1 --branch "$ROBOTCAD_REF" \
+        "$ROBOTCAD_REPO" ~/.local/share/FreeCAD/Mod/freecad.robotcad
 
 RUN echo "source /opt/ros/jazzy/setup.bash" >> ~/.bashrc
 

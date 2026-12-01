@@ -265,7 +265,39 @@ TIAgo использует ту же схему профилей в `3_Robot/TIA
 
 ---
 
-## 7. Диагностика
+## 7. FreeCAD и RobotCAD
+
+В main-контейнере Jazzy предустановлены FreeCAD 1.1.3 и RobotCAD v9.6.0. `freecad` использует текущий `DISPLAY`, поэтому работает во всех режимах:
+
+```bash
+# VNC
+start_gui.sh
+DISPLAY=:99 freecad
+
+# Ubuntu X11 + NVIDIA
+./scripts/devcontainer-mode.sh teacher
+# Rebuild Container
+freecad
+
+# Windows + VcXsrv
+.\scripts\windows-devcontainer-mode.ps1 vcxsrv
+# Rebuild Container
+freecad
+```
+
+Проверка:
+
+```bash
+freecad --version
+freecadcmd --version
+freecad_check.sh
+```
+
+`freecad_check.sh` проверяет версию, addon RobotCAD, загрузку верстака `CrossWorkbench` и появление отдельного окна. Подробности — [`RobotCAD_readme.md`](RobotCAD_readme.md).
+
+---
+
+## 8. Диагностика
 
 Общая проверка GUI:
 
@@ -302,7 +334,7 @@ xwininfo -root -tree | head
 
 ---
 
-## 8. Шпаргалка
+## 9. Шпаргалка
 
 ```bash
 # Ученики, VNC
@@ -321,6 +353,10 @@ nvidia-smi
 .\scripts\windows-devcontainer-mode.ps1 vcxsrv
 # Rebuild Container
 rviz2
+
+# FreeCAD + RobotCAD (в любом режиме)
+freecad
+freecad_check.sh
 
 # Перед push
 ./scripts/devcontainer-mode.sh students

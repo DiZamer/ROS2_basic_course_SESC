@@ -62,15 +62,30 @@ flowchart LR
 
 ## Установка
 
-Один из способов установки — через Addon Manager FreeCAD. В актуальном README RobotCAD указана рекомендуемая версия FreeCAD и описан путь с Custom repositories. Совместимость меняется, поэтому до занятия преподаватель должен проверить текущие требования в upstream README. Общая последовательность:
+В main-контейнере курса всё уже установлено:
+
+- FreeCAD 1.1.3 в `/opt/freecad`;
+- RobotCAD v9.6.0 в `~/.local/share/FreeCAD/Mod/freecad.robotcad`;
+- Python-зависимости RobotCAD;
+- `ros-jazzy-ros2-controllers`.
+
+Запуск:
+
+```bash
+freecad
+```
+
+Обёртка `freecad` сама подключает ROS2 и добавляет пути `PYTHONPATH` как `--module-path`, поэтому RobotCAD видит контроллеры.
+
+Если нужно обновить RobotCAD вручную, используйте Addon Manager:
 
 1. Открыть FreeCAD.
-2. Открыть настройки Addon Manager и блок Custom repositories.
-3. Добавить upstream-репозиторий `https://github.com/drfenixion/freecad.robotcad` с веткой `main`.
-4. Tools → Addon Manager → найти RobotCAD → Install.
+2. Edit → Preferences → Addon Manager Options → Custom repositories.
+3. Добавить `https://github.com/drfenixion/freecad.robotcad`, branch `main`.
+4. Tools → Addon Manager → RobotCAD → Install.
 5. Перезапустить FreeCAD.
 
-В upstream есть Docker workflow для FreeCAD/RobotCAD и дополнительных ROS/Gazebo-функций. Некоторые варианты установки могут установить Docker или дополнительные системные зависимости. Используйте их только по отдельной инструкции и после проверки состава действий; на занятии базовая генерация модели не должна требовать установки ROS 2 на хост.
+В upstream есть Docker workflow для FreeCAD/RobotCAD и дополнительных ROS/Gazebo-функций. Не запускайте его на хосте во время занятия: ROS2 и зависимости должны оставаться в контейнере.
 
 ## Пример структуры сгенерированного пакета
 
@@ -132,15 +147,18 @@ my_robot/
 
 ```bash
 freecad --version
+freecadcmd --version
+freecad_check.sh
 ls ~/.local/share/FreeCAD/Mod
 ls ~/.local/share/FreeCAD/Mod/freecad.robotcad 2>/dev/null
 ```
 
-- `freecad --version` проверяет установленную версию;
+- `freecad --version` и `freecadcmd --version` проверяют версию;
+- `freecad_check.sh` проверяет GUI, addon и загрузку верстака RobotCAD;
 - `ls ~/.local/share/FreeCAD/Mod` показывает установленные дополнения;
 - второй `ls` проверяет, что RobotCAD находится среди них.
 
-Установка дополнения выполняется через FreeCAD Addon Manager, а не произвольной командой из интернета. После установки перезапустите FreeCAD и проверьте появление верстака RobotCAD.
+После запуска FreeCAD выберите верстак **RobotCAD** в выпадающем списке. Если его нет — выполните `freecad_check.sh` и проверьте вывод.
 
 ## Связанные темы
 
