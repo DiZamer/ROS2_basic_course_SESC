@@ -8,6 +8,17 @@ ENV PIP_NO_CACHE_DIR=1
 ARG USERNAME=ubuntu
 ARG USER_UID=1000
 ARG USER_GID=$USER_UID
+
+# Work around apt HTTP pipelining/mirror response mixups (seen on Docker Desktop Windows).
+RUN printf '%s\n' \
+        'Acquire::http::Pipeline-Depth "0";' \
+        'Acquire::https::Pipeline-Depth "0";' \
+        'Acquire::http::No-Cache "true";' \
+        'Acquire::https::No-Cache "true";' \
+        'Acquire::Retries "5";' \
+        > /etc/apt/apt.conf.d/99course-apt \
+    && rm -rf /var/lib/apt/lists/*
+
 RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential \
     cmake \

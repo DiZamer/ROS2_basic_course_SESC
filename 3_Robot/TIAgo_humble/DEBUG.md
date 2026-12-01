@@ -201,6 +201,32 @@ IndexError: list index out of range
 
 ---
 
+## 2026-12-01 — Windows build: apt mirror response mixup
+
+**Симптом.** На Windows Docker Desktop сборка падает на `apt-get update`:
+```
+File has unexpected size (19315644 != 1808488). Mirror sync in progress?
+```
+для `noble/main amd64 Packages`, хотя 19.3 МБ — размер `noble/universe Packages`. Похожая ошибка для `packages.ros.org`. Шаг `ADD FreeCAD` при этом отменяется BuildKit.
+
+**Причина.** Сбой HTTP-pipelining/кэширования apt: ответы зеркал перепутались. Это не ошибка FreeCAD и не неверный SHA256.
+
+**Исправление.** В оба Dockerfile добавлен `/etc/apt/apt.conf.d/99course-apt`:
+```
+Acquire::http::Pipeline-Depth "0";
+Acquire::https::Pipeline-Depth "0";
+Acquire::http::No-Cache "true";
+Acquire::https::No-Cache "true";
+Acquire::Retries "5";
+```
+Перед `apt-get update` очищаются `/var/lib/apt/lists/*`.
+
+**Проверено.** `docker build --network=host` на Ubuntu: apt-стадия и установка ROS-пакетов проходят, сборка доходит до FreeCAD/RobotCAD и завершается успешно.
+
+**Статус.** Требует **Rebuild Container** на Windows.
+
+---
+
 ## Дальнейшие шаги
 
 1. **Rebuild Container** — применить `ros-humble-moveit-ros-perception` из Dockerfile.
