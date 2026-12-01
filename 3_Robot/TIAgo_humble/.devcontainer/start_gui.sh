@@ -32,7 +32,56 @@ if ! [[ "$NUM_DISPLAYS" =~ ^[1-9][0-9]*$ ]]; then
     exit 1
 fi
 
+for cmd in Xvfb x11vnc websockify fluxbox xdpyinfo; do
+    if ! command -v "$cmd" >/dev/null 2>&1; then
+        echo "Error: required command not found: $cmd" >&2
+        exit 1
+    fi
+done
+
 ALL_PIDS=""
+
+ensure_x11_socket_dir() {
+    mkdir -p /tmp/.X11-unix 2>/dev/null || true
+    chmod 1777 /tmp/.X11-unix 2>/dev/null || true
+    if [ ! -d /tmp/.X11-unix ]; then
+        echo "Error: cannot create /tmp/.X11-unix" >&2
+        exit 1
+    fi
+}
+
+cleanup() {
+    if [ -n "${ALL_PIDS:-}" ]; then
+        kill $ALL_PIDS 2>/dev/null || true
+    fi
+    wait 2>/dev/null || true
+}
+
+wait_for_display() {
+    local dnum="$1"
+    local _
+    for _ in $(seq 1 50); do
+        if xdpyinfo -display ":$dnum" >/dev/null 2>&1; then
+            return 0
+        fi
+        sleep 0.2
+    done
+    return 1
+}
+
+wait_for_port() {
+    local port="$1"
+    local _
+    for _ in $(seq 1 50); do
+        if command -v netstat >/dev/null 2>&1; then
+            netstat -ltn 2>/dev/null | grep -q ":$port " && return 0
+        else
+            (exec 3<>"/dev/tcp/127.0.0.1/$port") 2>/dev/null && return 0
+        fi
+        sleep 0.2
+    done
+    return 1
+}
 
 # Create fluxbox config once (shared by all displays)
 setup_fluxbox_config() {
@@ -72,7 +121,9 @@ done
 pkill -x fluxbox 2>/dev/null
 sleep 1
 
+ensure_x11_socket_dir
 setup_fluxbox_config
+trap cleanup INT TERM
 
 start_display() {
     local i="$1"
@@ -83,22 +134,45 @@ start_display() {
     # ── Xvfb ──
     echo "[$i] Starting Xvfb on display :$dnum ..."
     mkdir -p "/tmp/xvfb-$dnum"
-    Xvfb ":$dnum" -screen 0 1920x1080x24 -nolisten tcp -fbdir "/tmp/xvfb-$dnum" &
+    Xvfb ":$dnum" -screen 0 1920x1080x24 -nolisten tcp -nolock \
+        -fbdir "/tmp/xvfb-$dnum" >"/tmp/xvfb-$dnum.log" 2>&1 &
     ALL_PIDS="$ALL_PIDS $!"
-    sleep 0.5
+
+    if ! wait_for_display "$dnum"; then
+        echo "Error: Xvfb failed on display :$dnum" >&2
+        sed -n '1,80p' "/tmp/xvfb-$dnum.log" >&2 || true
+        cleanup
+        exit 1
+    fi
 
     # ── x11vnc (-shared: allow several viewers / clean reconnect) ──
     echo "[$i] Starting x11vnc on port $vnc_port ..."
-    x11vnc -display ":$dnum" -forever -shared -nopw -quiet -rfbport "$vnc_port" &
+    x11vnc -display ":$dnum" -forever -shared -nopw -quiet \
+        -rfbport "$vnc_port" >"/tmp/x11vnc-$dnum.log" 2>&1 &
     ALL_PIDS="$ALL_PIDS $!"
+
+    if ! wait_for_port "$vnc_port"; then
+        echo "Error: x11vnc failed on port $vnc_port" >&2
+        sed -n '1,80p' "/tmp/x11vnc-$dnum.log" >&2 || true
+        cleanup
+        exit 1
+    fi
 
     # ── noVNC web proxy ──
     echo "[$i] Starting noVNC on port $web_port (http://localhost:$web_port) ..."
-    websockify --web /usr/share/novnc "$web_port" localhost:"$vnc_port" &
+    websockify --web /usr/share/novnc "$web_port" localhost:"$vnc_port" \
+        >"/tmp/websockify-$dnum.log" 2>&1 &
     ALL_PIDS="$ALL_PIDS $!"
 
+    if ! wait_for_port "$web_port"; then
+        echo "Error: noVNC failed on port $web_port" >&2
+        sed -n '1,80p' "/tmp/websockify-$dnum.log" >&2 || true
+        cleanup
+        exit 1
+    fi
+
     # ── fluxbox window manager ──
-    DISPLAY=":$dnum" fluxbox 2>/dev/null &
+    DISPLAY=":$dnum" fluxbox >"/tmp/fluxbox-$dnum.log" 2>&1 &
     ALL_PIDS="$ALL_PIDS $!"
 }
 
@@ -106,9 +180,6 @@ start_display() {
 for i in $(seq 0 $((NUM_DISPLAYS - 1))); do
     start_display "$i"
 done
-
-# Wait a moment for everything to settle
-sleep 0.5
 
 echo ""
 echo "GUI server ready — $NUM_DISPLAYS display(s)"
@@ -118,13 +189,6 @@ done
 echo ""
 echo "Open the Web URL above (auto-connect, auto-scaling)."
 echo "Press Ctrl+C to stop all"
-
-# Trap Ctrl+C and clean up
-cleanup() {
-    kill $ALL_PIDS 2>/dev/null
-    wait
-}
-trap cleanup INT TERM
 
 # Wait for any process to exit
 wait

@@ -23,6 +23,17 @@ fi
 echo "PASS: X display"
 xdpyinfo | sed -n '1,3p'
 
+if [ "${DISPLAY:-}" = ":99" ]; then
+    echo ""
+    if [ -S /tmp/.X11-unix/X99 ]; then
+        echo "PASS: /tmp/.X11-unix/X99 exists"
+    else
+        echo "FAIL: /tmp/.X11-unix/X99 is missing"
+        echo "Run start_gui.sh and check /tmp/xvfb-99.log."
+        fail=1
+    fi
+fi
+
 if command -v glxinfo >/dev/null 2>&1; then
     echo ""
     echo "OpenGL:"
@@ -67,6 +78,16 @@ rm -f "$log_file"
 
 if [ "${DISPLAY:-}" = ":99" ]; then
     echo ""
+    if command -v netstat >/dev/null 2>&1; then
+        if netstat -ltn 2>/dev/null | grep -q ':5900 '; then
+            echo "PASS: x11vnc is listening on port 5900"
+        else
+            echo "FAIL: x11vnc is not listening on port 5900"
+            echo "Check /tmp/x11vnc-99.log and restart start_gui.sh."
+            fail=1
+        fi
+    fi
+
     if command -v curl >/dev/null 2>&1 && curl -fsS http://localhost:6080/ >/dev/null 2>&1; then
         echo "PASS: noVNC http://localhost:6080"
     else

@@ -95,7 +95,9 @@ RUN /opt/freecad/usr/bin/python -m pip install --no-cache-dir \
         urdf_parser_py xmltodict pycollada PyQt5 lxml
 RUN chmod +x /usr/local/bin/start_gui.sh /usr/local/bin/gui_check.sh \
              /usr/local/bin/freecad /usr/local/bin/freecad_check.sh \
-    && ln -s /opt/freecad/usr/bin/freecadcmd /usr/local/bin/freecadcmd
+    && ln -s /opt/freecad/usr/bin/freecadcmd /usr/local/bin/freecadcmd \
+    && mkdir -p /tmp/.X11-unix \
+    && chmod 1777 /tmp/.X11-unix
 
 USER $USERNAME
 

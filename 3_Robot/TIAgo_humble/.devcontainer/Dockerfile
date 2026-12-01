@@ -57,6 +57,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     chmod 0440 /etc/sudoers.d/$USERNAME && \
     usermod --append --groups video,dialout,plugdev $USERNAME
 
+RUN mkdir -p /tmp/.X11-unix && chmod 1777 /tmp/.X11-unix
+
 # Switch from root to user
 USER $USERNAME
 
