@@ -9,7 +9,8 @@
 # NOTE: no `set -u` — ROS setup.bash references unset variables internally.
 
 WS_BASENAME="${1:-$(basename "$(pwd)")}"
-WS="/workspaces/${WS_BASENAME}"
+WS_ROOT="/workspaces/${WS_BASENAME}"
+WS="${WS_ROOT}/ros2_ws"
 
 echo "=== post_start: workspace ${WS} ==="
 
@@ -49,7 +50,16 @@ else
     echo "=== Workspace already built, skipping colcon build ==="
 fi
 
-grep -qxF "source $WS/install/setup.bash" ~/.bashrc || \
-    echo "source $WS/install/setup.bash" >> ~/.bashrc
+OLD_OVERLAY="source $WS_ROOT/install/setup.bash"
+NEW_OVERLAY="source $WS/install/setup.bash"
+
+if [ -f ~/.bashrc ] && grep -qxF "$OLD_OVERLAY" ~/.bashrc; then
+    echo "=== Removing stale overlay line from ~/.bashrc ==="
+    grep -vxF "$OLD_OVERLAY" ~/.bashrc > "$HOME/.bashrc.tmp" || true
+    mv "$HOME/.bashrc.tmp" ~/.bashrc
+fi
+
+grep -qxF "$NEW_OVERLAY" ~/.bashrc || \
+    echo "$NEW_OVERLAY" >> ~/.bashrc
 
 echo "=== post_start: done ==="

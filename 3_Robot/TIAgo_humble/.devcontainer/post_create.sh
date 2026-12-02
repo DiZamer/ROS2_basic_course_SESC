@@ -7,7 +7,7 @@
 # NOTE: no `set -u` — ROS setup.bash references unset variables internally.
 
 WS_BASENAME="${1:-$(basename "$(pwd)")}"
-WS="/workspaces/${WS_BASENAME}"
+WS="/workspaces/${WS_BASENAME}/ros2_ws"
 
 echo "=== post_create: workspace ${WS} ==="
 

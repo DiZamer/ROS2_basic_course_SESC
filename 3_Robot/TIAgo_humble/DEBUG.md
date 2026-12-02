@@ -256,6 +256,23 @@ rviz2: could not connect to display :99
 
 ---
 
+## 2026-12-02 — Корневые build/install и дубль overlay TIAGo
+
+**Симптом.** В `3_Robot/TIAgo_humble` одновременно существовали `build/`, `install/`, `log/`, `src/` в корне и в `ros2_ws/`. Контейнер мог подключать корневой overlay вместо штатного.
+
+**Причина.** `post_create.sh` и `post_start.sh` вычисляли workspace как корень репозитория и запускали `colcon build` оттуда (`post_start.sh:47`). Colcon рекурсивно находил пакеты в `ros2_ws/src` — это подтверждает `log/build_2026-09-28_17-24-15/logger_all.log:9` и `build/tiago_robot/CMakeCache.txt:296` — и складывал артефакты в корень. Корневой `src/` при этом создавался пустым: `vcs import` не срабатывал, потому что `tiago.repos` уже лежал в `ros2_ws`, а скрипты не использовали `set -e` и продолжали сборку.
+
+**Исправление.**
+- Удалены корневые `build/`, `install/`, `log/`, `src/`.
+- `post_create.sh` и `post_start.sh` теперь используют `WS=/workspaces/$WS_BASENAME/ros2_ws` для `src/`, `install/`, `tiago.repos`, `fetch_external.sh` и `colcon build`.
+- `post_start.sh` идемпотентно удаляет из `~/.bashrc` устаревшую строку `source /workspaces/TIAgo_humble/install/setup.bash` и добавляет строку для `ros2_ws/install/setup.bash`.
+
+**Файлы.** `.devcontainer/post_create.sh`, `.devcontainer/post_start.sh`, `DEBUG.md`.
+
+**Статус.** Применено. Для уже созданного контейнера достаточно перезапуска (сработает `postStartCommand`); при необходимости — Rebuild Container.
+
+---
+
 ## Дальнейшие шаги
 
 1. **Rebuild Container** — применить `ros-humble-moveit-ros-perception` из Dockerfile.
