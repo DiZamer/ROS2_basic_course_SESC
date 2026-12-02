@@ -32,6 +32,10 @@ if ! [[ "$NUM_DISPLAYS" =~ ^[1-9][0-9]*$ ]]; then
     exit 1
 fi
 
+# VS Code may export WAYLAND_DISPLAY for its own Wayland socket.
+# start_gui.sh provides an X11 display, so hide Wayland from child processes.
+unset WAYLAND_DISPLAY XDG_SESSION_TYPE
+
 for cmd in Xvfb x11vnc websockify fluxbox xdpyinfo; do
     if ! command -v "$cmd" >/dev/null 2>&1; then
         echo "Error: required command not found: $cmd" >&2

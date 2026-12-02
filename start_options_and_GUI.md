@@ -64,6 +64,8 @@ start_gui.sh
 http://localhost:6080
 ```
 
+`start_gui.sh` запускается внутри контейнера и только в одном экземпляре. При повторном запуске выводится `Error: start_gui.sh is already running.` — остановите текущий (`Ctrl+C`) и запустите снова.
+
 ### Два экрана
 
 ```bash
@@ -197,23 +199,33 @@ bash scripts/devcontainer-mode.sh students
 1. Установите [VcXsrv](https://sourceforge.net/projects/vcxsrv/).
 2. Запустите **XLaunch**:
    - `Multiple windows`;
-   - `Display number: -1`;
+   - `Display number: 0` (именно `0`: профиль использует `host.docker.internal:0`, порт 6000);
    - `Start no client`;
    - включите `Disable access control`.
 3. Разрешите VcXsrv в Windows Firewall для частных сетей.
 
+Важно: пункты `Multiple windows`, `Display number: 0`, `Start no client`, `Disable access control` выбираются в окне **XLaunch** на Windows, а не вводятся в терминал контейнера. VcXsrv должен оставаться запущенным — при его закрытии GUI-приложения в контейнере перестанут подключаться.
+
 ### Переключение конфигурации
 
-В PowerShell из корня проекта:
+Если проект открыт из WSL (типичный вариант курса), переключение удобнее делать из **WSL-терминала хоста**:
 
-```powershell
-.\scripts\windows-devcontainer-mode.ps1 vcxsrv
+```bash
+bash scripts/devcontainer-mode.sh windows
+bash scripts/devcontainer-mode.sh status
 ```
 
-Или двойным щелчком:
+Если используете Windows PowerShell, запускайте `.cmd`-обёртку (обходит ExecutionPolicy):
 
-```text
-scripts\windows-devcontainer-mode.cmd vcxsrv
+```powershell
+cd \\wsl.localhost\Ubuntu\home\ubuntu\Coding\ROS2_basic_course_SESC
+.\scripts\windows-devcontainer-mode.cmd vcxsrv
+```
+
+При запуске `.ps1` напрямую может потребоваться:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\windows-devcontainer-mode.ps1 vcxsrv
 ```
 
 Затем в VS Code: **Dev Containers: Rebuild Container**.
@@ -221,22 +233,36 @@ scripts\windows-devcontainer-mode.cmd vcxsrv
 Проверка внутри контейнера:
 
 ```bash
-xdpyinfo | head -n 3
+echo $DISPLAY                                  # host.docker.internal:0
+getent hosts host.docker.internal
+DISPLAY=host.docker.internal:0 xdpyinfo | head -n 3
 rviz2
+ros2 run turtlesim turtlesim_node
 ```
 
-Ожидаемо: окно появляется на Windows отдельным окном, `DISPLAY=host.docker.internal:0`.
+Ожидаемо: `xdpyinfo` подключается, окна появляются на Windows отдельными окнами.
 
 ### Возврат к VNC
 
-```powershell
-.\scripts\windows-devcontainer-mode.ps1 students
+Из WSL-терминала хоста:
+
+```bash
+bash scripts/devcontainer-mode.sh students
 ```
+
+Или в Windows PowerShell:
+
+```powershell
+.\scripts\windows-devcontainer-mode.cmd students
+```
+
+Затем в VS Code: **Dev Containers: Rebuild Container**.
 
 ### Если не работает
 
-- `cannot open display host.docker.internal:0` — VcXsrv не запущен или включён access control.
+- `cannot open display host.docker.internal:0` — VcXsrv не запущен, включён access control или выбран другой номер дисплея (нужен `:0`, порт 6000).
 - Окно не появляется — проверьте Windows Firewall и что XLaunch слушает порт 6000.
+- `getent hosts host.docker.internal` не резолвится — проверьте, что используется Docker Desktop и контейнер запущен.
 - Не запускайте контейнер с `--gpus all` на Windows: профиль `windows-x11.json` этого не требует.
 
 ---
@@ -280,7 +306,8 @@ bash scripts/devcontainer-mode.sh teacher
 freecad
 
 # Windows + VcXsrv
-.\scripts\windows-devcontainer-mode.ps1 vcxsrv
+# PowerShell:
+.\scripts\windows-devcontainer-mode.cmd vcxsrv
 # Rebuild Container
 freecad
 ```
@@ -342,6 +369,8 @@ tail -n 50 /tmp/x11vnc-99.log
 tail -n 50 /tmp/websockify-99.log
 ```
 
+x11vnc запускается без `-quiet`, поэтому его ошибки попадают в `/tmp/x11vnc-99.log`. Если появилось `Error: start_gui.sh is already running.`, остановите старый экземпляр (`Ctrl+C`) перед новым запуском.
+
 Если в логе Xvfb:
 
 ```text
@@ -368,6 +397,7 @@ x11vnc не поднялся. Смотрите `/tmp/x11vnc-99.log`; новый 
 | --- | --- | --- |
 | `cannot open display :N` | Нет доступа к X-серверу | `xhost +local:` на хосте, проверить `echo $DISPLAY` |
 | `cannot open display host.docker.internal:0` | VcXsrv не запущен / access control | Запустить XLaunch, включить `Disable access control` |
+| `Wayland display server detected` | VS Code/Wayland экспортирует `WAYLAND_DISPLAY` | Обновить `start_gui.sh` (сбрасывает переменную) или `unset WAYLAND_DISPLAY` перед запуском |
 | `Permission denied` при `./scripts/...` | Нет execute-бита (ZIP, WSL `/mnt/c`) | `bash scripts/devcontainer-mode.sh ...` |
 | `_XSERVTransmkdir: euid != 0` | Нет `/tmp/.X11-unix` | Rebuild с новым `start_gui.sh`; вручную `mkdir -p /tmp/.X11-unix && chmod 1777 /tmp/.X11-unix` |
 | `rviz2 could not connect to display :99` | `start_gui.sh` не запущен | Сначала `start_gui.sh`, затем `rviz2` в другом терминале |
@@ -398,7 +428,7 @@ nvidia-smi
 
 # Windows + VcXsrv
 # PowerShell:
-.\scripts\windows-devcontainer-mode.ps1 vcxsrv
+.\scripts\windows-devcontainer-mode.cmd vcxsrv
 # Rebuild Container
 rviz2
 

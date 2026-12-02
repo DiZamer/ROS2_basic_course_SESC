@@ -45,14 +45,34 @@
 
 | Терминал | Как открыть | Приглашение | Что запускать |
 | --- | --- | --- | --- |
-| **Хост Ubuntu** | GNOME Terminal (`Ctrl+Alt+T`) вне VS Code | `dizamer@lenleger:~/Coding/...` | `bash scripts/devcontainer-mode.sh ...`, `git`, `nvidia-smi`, `echo $DISPLAY` |
+| **Хост (Ubuntu/WSL/Windows)** | GNOME Terminal, WSL-терминал или PowerShell — вне VS Code | `dizamer@lenleger:~/Coding/...` | `bash scripts/devcontainer-mode.sh ...`, `git`, `nvidia-smi`, `echo $DISPLAY` |
 | **Контейнер** | VS Code → Terminal → New Terminal | `ubuntu@<container-id>:/workspaces/...` | `start_gui.sh`, `rviz2`, `ros2`, `freecad`, `gui_check.sh` |
 
 Скрипты `scripts/devcontainer-mode.sh` запускаются **в терминале хоста**, не в контейнере: они меняют `.devcontainer/devcontainer.json` и проверяют GPU/DISPLAY хоста. Запускайте их через `bash` (см. ниже). После переключения нажмите в VS Code **Dev Containers: Rebuild Container**.
 
 `start_gui.sh` запускается **в контейнере** и работает в foreground. Не вводите следующие команды в тот же терминал — он занят. Откройте второй и третий терминалы контейнера через `Terminal → New Terminal` или `Ctrl+Shift+5`.
 
-Windows: терминал хоста — PowerShell в папке проекта; команды вида `.\scripts\windows-devcontainer-mode.ps1 vcxsrv`.
+Для проекта, открытого из WSL (типичный вариант курса), профиль VcXsrv переключается из **WSL-терминала хоста**:
+
+```bash
+bash scripts/devcontainer-mode.sh windows
+bash scripts/devcontainer-mode.sh status
+```
+
+Если вы запускаете переключение из Windows PowerShell (проект в WSL доступен по UNC-пути), используйте `.cmd`-обёртку — она обходит ExecutionPolicy:
+
+```powershell
+cd \\wsl.localhost\Ubuntu\home\ubuntu\Coding\ROS2_basic_course_SESC
+.\scripts\windows-devcontainer-mode.cmd vcxsrv
+```
+
+Запуск `.ps1` напрямую может блокироваться политикой выполнения; тогда:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\windows-devcontainer-mode.ps1 vcxsrv
+```
+
+Не запускайте эти скрипты внутри контейнера.
 
 ### Если скрипт не запускается: Permission denied
 
@@ -107,6 +127,8 @@ start_gui.sh
 # Браузер на хосте:
 #   http://localhost:6080
 ```
+
+`start_gui.sh` запускается **внутри контейнера**, в отдельном терминале. Запускайте его только один раз: при повторном запуске появится `Error: start_gui.sh is already running.` — остановите старый (`Ctrl+C`) и запустите снова. Скрипты `scripts/devcontainer-mode.sh` и `scripts/windows-devcontainer-mode.ps1`, наоборот, выполняются **на хосте**, не в контейнере.
 
 Пример: два экрана (`rviz2` + `turtlesim`):
 
@@ -211,25 +233,43 @@ freecad
 
 #### Режим windows — Windows + VcXsrv
 
-**PowerShell на Windows, из корня проекта:**
+**Переключение профиля.** Если проект открыт из WSL (типичный вариант), из WSL-терминала хоста:
+
+```bash
+bash scripts/devcontainer-mode.sh windows
+bash scripts/devcontainer-mode.sh status
+```
+
+Если используете Windows PowerShell, запускайте `.cmd`-обёртку:
 
 ```powershell
-.\scripts\windows-devcontainer-mode.ps1 vcxsrv
+cd \\wsl.localhost\Ubuntu\home\ubuntu\Coding\ROS2_basic_course_SESC
+.\scripts\windows-devcontainer-mode.cmd vcxsrv
+```
+
+Запуск `.ps1` напрямую может блокироваться ExecutionPolicy; тогда:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\windows-devcontainer-mode.ps1 vcxsrv
 ```
 
 Запустите VcXsrv через XLaunch:
 
 - `Multiple windows`
-- `Display number: -1`
+- `Display number: 0` (профиль использует `host.docker.internal:0`, порт 6000)
 - `Start no client`
 - `Disable access control`
+
+VcXsrv должен оставаться запущенным. Разрешите его в Windows Firewall для частных сетей.
 
 VS Code: **Rebuild Container**.
 
 **Терминал контейнера:**
 
 ```bash
-xdpyinfo | head -n 3
+echo $DISPLAY                 # host.docker.internal:0
+getent hosts host.docker.internal
+DISPLAY=host.docker.internal:0 xdpyinfo | head -n 3
 rviz2
 ros2 launch gazebo_demo gazebo.launch.py
 freecad_check.sh
@@ -240,11 +280,13 @@ freecad
 
 #### Возврат в students
 
-**Хост Ubuntu:**
+**Хост Ubuntu/WSL:**
 
 ```bash
 bash scripts/devcontainer-mode.sh students
 ```
+
+Для Windows PowerShell: `.\scripts\windows-devcontainer-mode.cmd students`.
 
 VS Code: **Rebuild Container**. После этого снова используйте `start_gui.sh`.
 
@@ -292,9 +334,35 @@ colcon build
 | `_XSERVTransmkdir: euid != 0` | Нет `/tmp/.X11-unix` | Rebuild с новым `start_gui.sh`; вручную: `mkdir -p /tmp/.X11-unix && chmod 1777 /tmp/.X11-unix` |
 | `rviz2 could not connect to display :99` | `start_gui.sh` ещё не запущен | Сначала `start_gui.sh`, потом `rviz2` в другом терминале |
 | `Failed to connect to localhost:5900` | x11vnc не поднялся | Смотреть `/tmp/x11vnc-99.log`; Rebuild с новым `start_gui.sh` |
+| `Error: start_gui.sh is already running` | Запущено несколько экземпляров | Остановить старый `Ctrl+C`, запустить один раз |
+| `Multiple windows: command not found` | Пункты мастера XLaunch введены в терминал | Настроить VcXsrv в Windows (XLaunch), а не в контейнере |
+| `cannot open display host.docker.internal:0` | VcXsrv не установлен/не запущен | Установить и запустить VcXsrv либо остаться в VNC |
+| `Wayland display server detected` в `/tmp/x11vnc-99.log` | Терминал VS Code экспортирует `WAYLAND_DISPLAY` | Rebuild с новым `start_gui.sh`; вручную `unset WAYLAND_DISPLAY` перед запуском |
 | `code 404` в websockify | Браузер запрашивает favicon/статику | Не критично, если WebSocket подключается |
 | `rviz2`/`turtlesim` не появляются | Команды введены в терминал, где работает `start_gui.sh` | Оставить `start_gui.sh` в Терминале 1, запускать приложения в Терминалах 2 и 3 |
 | `cannot open display :99` в teacher/windows | Использован старый `DISPLAY` или не сделан Rebuild | Открыть новый терминал контейнера; в teacher/windows не задавать `DISPLAY=:99` |
+| `docker version` показывает `"Server": null` | Docker engine не запущен/упал | См. «Если Docker Desktop не запускается или заполнен `C:`» ниже |
+
+### Если Docker Desktop не запускается или заполнен `C:`
+
+Симптомы:
+
+- `docker version` показывает `"Server": null`;
+- `docker: The command 'docker' could not be found in this WSL 2 distro`;
+- в логах Docker Desktop: `wsl-bootstrap ... bus error` / `SIGBUS`;
+- на `C:` почти не осталось свободного места.
+
+Причина: диск Docker (`docker_data.vhdx`) на системном диске разросся и заполнил `C:`; WSL/containerd падает, движок не поднимается.
+
+Временное восстановление (потеряются образы, контейнеры и build cache; файлы проекта не затрагиваются):
+
+1. Закрыть Docker Desktop.
+2. Выполнить `wsl --shutdown` (WSL-дистрибутивы завершатся — после этого заново откройте VS Code/opencode).
+3. Удалить `C:\Users\<user>\AppData\Local\Docker\wsl\disk\docker_data.vhdx`.
+4. Запустить Docker Desktop и дождаться `docker info`.
+5. Пересобрать devcontainer.
+
+Надёжное решение: перенести Docker disk image на отдельный диск (`Settings → Resources → Advanced → Disk image location`) или заранее освободить место под `C:`. Для курса с большим образом рекомендуется отдельный раздел/диск под Docker.
 
 ## Структура проекта
 

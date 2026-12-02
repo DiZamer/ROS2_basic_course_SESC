@@ -2,6 +2,7 @@
 # Start virtual displays for headless GUI access via VNC/noVNC.
 # Allows GUI applications (RViz2, Gazebo, etc.) to render without a physical X11 display.
 #
+# A lock file prevents two concurrent instances from killing each other's display.
 # Idempotent: stale Xvfb/x11vnc/websockify/fluxbox for the requested displays
 # are stopped first, so re-running the script does not pile up duplicate processes.
 #
@@ -32,12 +33,25 @@ if ! [[ "$NUM_DISPLAYS" =~ ^[1-9][0-9]*$ ]]; then
     exit 1
 fi
 
-for cmd in Xvfb x11vnc websockify fluxbox xdpyinfo; do
+# VS Code may export WAYLAND_DISPLAY for its own Wayland socket.
+# start_gui.sh provides an X11 display, so hide Wayland from child processes.
+unset WAYLAND_DISPLAY XDG_SESSION_TYPE
+
+for cmd in Xvfb x11vnc websockify fluxbox xdpyinfo flock; do
     if ! command -v "$cmd" >/dev/null 2>&1; then
         echo "Error: required command not found: $cmd" >&2
         exit 1
     fi
 done
+
+# Prevent two concurrent instances from killing each other's display.
+LOCK_FILE="/tmp/start_gui.lock"
+exec 9>"$LOCK_FILE"
+if ! flock -n 9; then
+    echo "Error: start_gui.sh is already running." >&2
+    echo "Stop the existing GUI server first (Ctrl+C in its terminal)." >&2
+    exit 1
+fi
 
 ALL_PIDS=""
 
@@ -54,6 +68,10 @@ cleanup() {
     if [ -n "${ALL_PIDS:-}" ]; then
         kill $ALL_PIDS 2>/dev/null || true
     fi
+    local i
+    for i in $(seq 0 $((NUM_DISPLAYS - 1))); do
+        rm -f "/tmp/.X$((99 + i))-lock" 2>/dev/null || true
+    done
     wait 2>/dev/null || true
 }
 
@@ -71,12 +89,16 @@ wait_for_display() {
 
 wait_for_port() {
     local port="$1"
+    local pid="${2:-}"
     local _
-    for _ in $(seq 1 50); do
+    for _ in $(seq 1 150); do
         if command -v netstat >/dev/null 2>&1; then
             netstat -ltn 2>/dev/null | grep -q ":$port " && return 0
         else
             (exec 3<>"/dev/tcp/127.0.0.1/$port") 2>/dev/null && return 0
+        fi
+        if [ -n "$pid" ] && ! kill -0 "$pid" 2>/dev/null; then
+            return 1
         fi
         sleep 0.2
     done
@@ -113,6 +135,7 @@ stop_display() {
     pkill -f "websockify --web /usr/share/novnc ${web_port} " 2>/dev/null
     pkill -f "x11vnc -display :${dnum}" 2>/dev/null
     pkill -f "Xvfb :${dnum} " 2>/dev/null
+    rm -f "/tmp/.X${dnum}-lock" 2>/dev/null || true
 }
 
 echo "Stopping previous GUI server (displays: $NUM_DISPLAYS) ..."
@@ -131,11 +154,12 @@ start_display() {
     local dnum="$((99 + i))"
     local vnc_port="$((5900 + i))"
     local web_port="$((6080 + i))"
+    local vnc_pid web_pid
 
     # ── Xvfb ──
     echo "[$i] Starting Xvfb on display :$dnum ..."
     mkdir -p "/tmp/xvfb-$dnum"
-    Xvfb ":$dnum" -screen 0 1920x1080x24 -nolisten tcp -nolock \
+    Xvfb ":$dnum" -screen 0 1920x1080x24 -nolisten tcp \
         -fbdir "/tmp/xvfb-$dnum" >"/tmp/xvfb-$dnum.log" 2>&1 &
     ALL_PIDS="$ALL_PIDS $!"
 
@@ -148,11 +172,12 @@ start_display() {
 
     # ── x11vnc (-shared: allow several viewers / clean reconnect) ──
     echo "[$i] Starting x11vnc on port $vnc_port ..."
-    x11vnc -display ":$dnum" -forever -shared -nopw -quiet \
+    x11vnc -display ":$dnum" -forever -shared -nopw \
         -rfbport "$vnc_port" >"/tmp/x11vnc-$dnum.log" 2>&1 &
-    ALL_PIDS="$ALL_PIDS $!"
+    vnc_pid=$!
+    ALL_PIDS="$ALL_PIDS $vnc_pid"
 
-    if ! wait_for_port "$vnc_port"; then
+    if ! wait_for_port "$vnc_port" "$vnc_pid"; then
         echo "Error: x11vnc failed on port $vnc_port" >&2
         sed -n '1,80p' "/tmp/x11vnc-$dnum.log" >&2 || true
         cleanup
@@ -163,9 +188,10 @@ start_display() {
     echo "[$i] Starting noVNC on port $web_port (http://localhost:$web_port) ..."
     websockify --web /usr/share/novnc "$web_port" localhost:"$vnc_port" \
         >"/tmp/websockify-$dnum.log" 2>&1 &
-    ALL_PIDS="$ALL_PIDS $!"
+    web_pid=$!
+    ALL_PIDS="$ALL_PIDS $web_pid"
 
-    if ! wait_for_port "$web_port"; then
+    if ! wait_for_port "$web_port" "$web_pid"; then
         echo "Error: noVNC failed on port $web_port" >&2
         sed -n '1,80p' "/tmp/websockify-$dnum.log" >&2 || true
         cleanup
